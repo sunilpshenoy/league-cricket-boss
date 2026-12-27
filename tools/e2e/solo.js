@@ -1,0 +1,8 @@
+const C=require('./common'),L=require('./lib');C.run('solo',5710,async(b,port,log,ok)=>{const p=await L.phone(b,port,'uidA');p.on('console',m=>m.type()==='error'&&log('console',m.text().slice(0,200)));const code=await L.host(p,'Mumbai','Ann');await C.toSeason([p]);
+await C.play(p,port,'ai');let s=await L.wait(p,/won the toss/);ok(/Waiting for them/.test(s),'AI won toss, I wait');s=await L.wait(p,/Playing XI/,9000);ok(1,'AI made its toss choice');await L.xi(p);await L.wait(p,/INNINGS/);
+for(let i=0;i<14;i++){const t=await L.wait(p,/Choose your shot|Pick bowler|delivery/i);await (/Choose your shot/i.test(t)?L.click(p,'Balanced'):p.locator('button:not(:has-text("Exit"))').first().click());await p.waitForTimeout(120)}
+log((await L.txt(p)).slice(0,300).replace(/\n/g,' | '));
+await p.reload();s=await L.wait(p,/INNINGS/,15000);ok(1,'reload returns to the match');
+await L.click(p,'Quick Sim');await L.wait(p,/Match Over|YOU WON|Match Tied/,60000);await L.wait(p,/Continue to Season/);log((await L.txt(p)).slice(0,120).replace(/\n/g,' | '));await L.click(p,'Continue');await L.wait(p,/MY FIXTURES/);
+await C.play(p,port,'me');await L.wait(p,/What will you do/);await L.click(p,'Bowl First');s=await L.wait(p,/Playing XI/);ok(/last XI/i.test(s),'match 2 asks for XI again, last one preloaded');
+p.on('dialog',d=>d.accept());await L.click(p,'Exit game');s=await L.wait(p,/Host a Game/);ok(/Resume game/.test(s),'can exit mid-match; resume offered');await p.reload();await L.wait(p,/Host a Game/);await L.click(p,/Resume game/);await L.wait(p,/Playing XI/);ok(1,'resume works after exit + reload');ok(!p.errs.length,'no errors',p.errs.join())});

@@ -5,10 +5,7 @@
 //
 // Usage: node test_auction_distribution.js
 
-const teamDB = require('./mp_team_database_extracted.js');
-const Q = Object.fromEntries(Object.entries(teamDB).map(([t, l]) => [t, {
-  ...l, id: t, players: l.p.map(([a, e, n, u, i, c]) => ({ name: a, role: e, bat: n, bowl: u, form: i, price: c }))
-}]));
+const { Q } = require('./load_engine.js'); // the real, current player list
 const Za = 120;
 const mt = Object.keys(Q);
 const g1 = new Set(["Rasheed Khan","Varun Chakravarthi","Noor Ahamed","Kuldeep Yadaw","Ravi Bishnoy","Yuzvendra Chahall","Rahul Chaahar"]);
@@ -31,7 +28,7 @@ async function vo(path) { return getPath(store, path) }
 async function yt(path, patch) { const existing = getPath(store, path) || {}; setPath(store, path, { ...existing, ...patch }); return true }
 
 // IMPORTANT: keep this function's body identical to the real bowlerPool()/auction-completion
-// logic in bundle.readable.js. When you change the production logic, update this test to match,
+// logic in mp/src/10-app.js. When you change the production logic, update this test to match,
 // re-run it, and only then deploy. Never trust "the code looks right" alone.
 async function ensureMinSquads(code, teamIds) {
   const squads = await vo(`sessions/${code}/squads`) || {};

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "description": "Plays the multiplayer game end to end. Run: npm install && node run.js",
+  "dependencies": {
+    "firebase": "7.24.0",
+    "firebase-server": "1.1.0",
+    "firebase9": "npm:firebase@9.23.0"
+  }
+}

@@ -4,6 +4,28 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 
 ---
 
+> **Updated 27 December 2026.** The multiplayer match engine, season, playoffs and
+> awards were rebuilt. Where the older notes below disagree with this box, this box wins.
+>
+> - **Source:** edit `mp/src/` only, then run `node mp/build.js`. That writes the
+>   published `LeagueCricketBoss_MP_v1.5.html`. Never edit the published file by hand.
+>   `00-lib.js` React, `10-app.js` screens and player data, `20-engine.js` the rules of
+>   cricket (no screens, no database), `30-live.js` match screens and saving.
+> - **Build marker:** `mp/BUILD.txt`. Change it on every publish.
+> - **Data:** each match is `sessions/{code}/matches/{id}`; `live/{team}` says which match
+>   a coach is in. League table, caps and playoff bracket are worked out from saved
+>   results, never stored separately. Every change to a match is a database transaction,
+>   so a ball cannot be played twice.
+> - **Names:** Firebase refuses `. # $ / [ ]` in keys. A player called "T. Nataraajan"
+>   froze every match he bowled in. Never put those characters in a player name.
+> - **Section 5 rule still holds:** a ball needs the shot, the bowler and the delivery.
+>   Look for `function ball(` in `20-engine.js`.
+> - **Tests:** `node tools/test_engine.js` (seconds). Whole seasons in real browsers:
+>   `cd tools/e2e && npm install && node run.js` (a few minutes, private database).
+> - **Not known:** the live Firebase security rules cannot be seen from the code.
+
+---
+
 ## 1. What this project is
 
 Two related but separate browser-based cricket management games, both single-file React apps (no build step — React loaded from CDN, JSX compiled inline) deployed as static HTML on GitHub Pages under `sunilpshenoy.github.io`.
@@ -21,18 +43,18 @@ Both are IPL-style T20 franchise games: auction → squad building → season of
 
 ```
 /mp/
-  LeagueCricketBoss_MP_v1.5.DEPLOY.html   <- THE production file. Deploy this, unmodified in structure, to GitHub Pages.
-  bundle.readable.js                       <- The same JS, pretty-printed (js-beautify) for reading/editing. NOT deployable as-is (it's just the script content, not full HTML).
-  raw-bundle.js                            <- The exact minified JS as it exists in DEPLOY.html, unformatted. Useful for exact diffing.
-  shell.head.html / shell.tail.html        <- The HTML wrapper (styles, meta, CDN script tags) split out from the JS bundle.
+  src/                                     <- The source. Edit here.
+  build.js                                 <- Builds the published page from src.
+  BUILD.txt                                <- Build marker shown on the splash screen.
+  shell.head.html / shell.tail.html        <- The HTML wrapper.
 
 /sp/
-  (same structure, for the single-player version)
+  raw-bundle.js, bundle.readable.js, shells, DEPLOY copy (unchanged)
 
 /tools/
   test_auction_distribution.js             <- Reusable Node test harness (mock Firebase) for the auction/squad-distribution logic.
-  test_player_stat_tracking.js             <- Reusable Node test for per-ball batting/bowling stat accumulation.
-  mp_team_database_extracted.js            <- MP's full player roster, extracted as a plain JS module (189 players, 10 teams).
+  test_engine.js                           <- Checks the real match engine over 1,500 matches.
+  e2e/                                     <- Plays whole seasons in real browsers.
   sp_team_database_extracted.js            <- SP's full player roster (180 players, 10 teams).
 
 /docs/
