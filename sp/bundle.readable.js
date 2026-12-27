@@ -12935,8 +12935,21 @@ You and your squad against the world. This is what you were built for.`,
     })
   }
 
-  function mv({
-    playerTeamId: e,
+  // Champions League: a level knockout goes to the side that finished higher in its
+// group (then more group points, then the first-named side).
+// A visiting Champions League side in the same shape as a league team, so the
+// match screens can show it. Its coach has no reputation score.
+function lcbVisitor(team,id){return{...team,id,players:team.players||[],coach:typeof team.coach==="string"?{name:team.coach,rating:"\u2014"}:team.coach}}
+function lcbGroupHigher(a,b,results,me){
+const rank=t=>{const id=t===me?"IPL_CHAMP":t,g=cr.A.includes(id)?"A":"B",pts=x=>Object.values(results?.[g]||{}).reduce((n,r)=>n+(r.winner===x?2:!r.winner&&r.result&&(r.t1===x||r.t2===x)?1:0),0);
+return[[...cr[g]].sort((x,z)=>pts(z)-pts(x)).indexOf(id),-pts(id)]};
+const x=rank(a),z=rank(b);return(x[0]-z[0]||x[1]-z[1])<=0?a:b}
+// Records one knockout result; the final is set once both semi-finals are known.
+function lcbKnockout(bracket,key,row){
+let n={...bracket,[key]:row};
+if(key!=="final"&&n.sf1?.winner&&n.sf2?.winner)n.final={t1:n.sf1.winner,t2:n.sf2.winner,winner:null,result:null,mom:null};
+return n}
+function mv({playerTeamId:e,
     clTeamsResolved: t,
     groupResults: n,
     onUpdateResults: l,
@@ -12983,9 +12996,7 @@ You and your squad against the world. This is what you were built for.`,
       return Object.entries(k).forEach(([m, B]) => {
         if (B && B.winner) {
           z[B.winner].w++, z[B.winner].pts += 2;
-          let C = B.t1 === B.winner ? B.t2 : B.t1;
-          z[C] && z[C].l++
-        }
+          let C=B.t1===B.winner?B.t2:B.t1;z[C]&&z[C].l++}else B&&B.result&&[B.t1,B.t2].forEach(C=>{z[C]&&z[C].pts++})
       }), Object.values(z).sort((m, B) => B.pts - m.pts || B.nrr - m.nrr)
     }
 
@@ -13386,8 +13397,7 @@ You and your squad against the world. This is what you were built for.`,
           }
         },
         H = g === "sf1" ? T : C.sf1?.winner,
-        $ = g === "sf2" ? T : C.sf2?.winner;
-      H && $ && (C.final = {
+        $=g==="sf2"?T:C.sf2?.winner;g!=="final"&&H&&$&&(C.final={
         t1: H,
         t2: $,
         winner: null,
@@ -14740,7 +14750,7 @@ You and your squad against the world. This is what you were built for.`,
             letterSpacing: 1,
             marginBottom: 14
           },
-          children: "BUILD 2026-12-27-D \xB7 tied playoffs settled"
+          children: "BUILD 2026-12-27-E \xB7 Champions League fixed"
         }), (0, a.jsx)("button", {
           style: {
             ...y.btn(`linear-gradient(135deg,${s.gold},#E8870A)`, "#000"),
@@ -17100,7 +17110,7 @@ You and your squad against the world. This is what you were built for.`,
                 color: s.muted,
                 marginTop: 2
               },
-              children: ["GRP ", ud.includes(m.id) ? "A" : "B"]
+              children:e.clMatch?e.clGrp?["GROUP ",e.clGrp]:"KNOCKOUT":["GRP ",ud.includes(m.id)?"A":"B"]
             }), m.coach && (0, a.jsxs)("div", {
               style: {
                 fontSize: 10,
@@ -24920,8 +24930,21 @@ function Cv({
       f(U), g(j), W(oe), b(S), t("prematch")
     }
 
-    function st(S) {
-      let U = R.home === i ? R.away : R.home,
+    function lcbLeaveCL(){
+let S=R?.home===i?R?.away:R?.home,U=R?.clBracketKey;
+S&&S!==i&&gt[S]&&!ur[S]&&delete M[S],b(null),W(null),t(U?"clbracket":"clgroup")}
+// A Champions League match you played: it counts towards that tournament only,
+// never the league table, fixtures or season statistics.
+function lcbFinishCL(S){
+let U=S.winner,j=S.result;
+Oy([il(S.inn1.overHistory),il(S.inn2.overHistory)]),ev(i);
+if(!U&&R.clBracketKey)U=lcbGroupHigher(R.home,R.away,Se,i),j=`Match tied \u2014 ${M[U]?.name||U} go through (higher group finish)`;
+let ee=Z1(S.inn1,S.inn2,S.bat1,S.bat2,U?M[U]?.short:null)?.name||"",oe=ae=>R.clBracketKey||ae!==i?ae:"IPL_CHAMP",
+ge={t1:oe(R.home),t2:oe(R.away),winner:U?oe(U):null,result:j,mom:ee};
+if(R.clBracketKey){let ae=R.clBracketKey;Oe(Ye=>lcbKnockout(Ye,ae,ge))}
+else{let ae=R.clGrp,Ye=R.clKey;G(Ze=>({...Ze,[ae]:{...Ze?.[ae],[Ye]:ge}}))}
+x({...S,winner:U,result:j,report:null}),t("postmatch")}
+function st(S){if(R.clMatch)return lcbFinishCL(S);let U=R.home===i?R.away:R.home,
         j = S.firstBatTeamId || (R.batFirst === "opp" ? U : i),
         ee = j === R.home ? S.inn1 : S.inn2,
         oe = j === R.home ? S.inn2 : S.inn1,
@@ -25116,7 +25139,7 @@ function Cv({
         captainName: m,
         onQuickSim: xe,
         injuryNote: $,
-        onCancel: () => t("season"),
+        onCancel:()=>R.clMatch?lcbLeaveCL():t("season"),
         onStart: ({
           batFirst: S,
           oppTeamId: U
@@ -25298,27 +25321,17 @@ function Cv({
             ge = oe === i ? ae : oe;
           if (gt[ge]) {
             let Ze = Q?.[ge] || gt[ge];
-            M[ge] = {
-              ...Ze,
-              id: ge,
-              players: Ze.players || []
-            }
+            M[ge]=lcbVisitor(Ze,ge)
           }
           let Ye = {
             id: `cl_${S}_${ee}`,
-            home: oe,
-            away: ae,
-            clMatch: !0,
-            clGrp: S,
+            home:oe,away:ae,venue:M[oe]?.ground,clMatch:!0,clGrp:S,
             clKey: ee
           };
           b(Ye), f(Ll(M[i].players)), g([]), B(M[i].captain), t("prematch")
         },
         onAdvance: (S, U) => {
-          let j = S[0]?.id === i ? i : S[0]?.id,
-            ee = S[1]?.id === i ? i : S[1]?.id,
-            oe = U[0]?.id === i ? i : U[0]?.id,
-            ae = U[1]?.id === i ? i : U[1]?.id;
+          let Ye=Ze=>Ze?.id==="IPL_CHAMP"?i:Ze?.id,j=Ye(S[0]),ee=Ye(S[1]),oe=Ye(U[0]),ae=Ye(U[1]);
           Oe({
             sf1: {
               t1: j,
@@ -25353,18 +25366,9 @@ function Cv({
             ee = U === i ? j : U;
           if (gt[ee]) {
             let oe = Q?.[ee] || gt[ee];
-            M[ee] = {
-              ...oe,
-              id: ee,
-              players: oe.players || []
-            }
+            M[ee]=lcbVisitor(oe,ee)
           }
-          b({
-            ...S,
-            home: U,
-            away: j,
-            clMatch: !0
-          }), f(Ll(M[i].players)), g([]), B(M[i].captain), t("prematch")
+          b({...S,home:U,away:j,venue:S.clBracketKey==="final"?"Gujarat International Ground":M[U]?.ground,clMatch:!0}), f(Ll(M[i].players)), g([]), B(M[i].captain), t("prematch")
         },
         onSeasonEnd: S => {
           pn(S), J(!1), Z(null), G(null), Oe(null), ot("GROUP"), t("retention")

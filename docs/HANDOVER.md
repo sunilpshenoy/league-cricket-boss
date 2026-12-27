@@ -28,8 +28,11 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 >   `tools/e2e/invite.js`.
 > - **Single-player tied playoffs:** `lcbSettle()` sends the higher league finisher through
 >   and repairs older stuck saves.
-> - **Known, not fixed:** in single player, pressing Play on a Champions League match
->   crashes when it ends (the opponent is not in the league table). Simulate works.
+> - **Champions League (single player):** a match you play finishes in `lcbFinishCL()` and
+>   counts only there. In group results the player's team is stored as `IPL_CHAMP`; in the
+>   knockouts it must be the real team id. Test: `tools/e2e/sp-champions-league.js`.
+> - **Known, not fixed:** reloading the page during the Champions League restarts that
+>   tournament from the group stage. League titles and the season are kept.
 > - **Not known:** the live Firebase security rules cannot be seen from the code.
 
 ---
