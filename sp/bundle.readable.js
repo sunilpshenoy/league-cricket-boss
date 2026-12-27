@@ -14740,7 +14740,7 @@ You and your squad against the world. This is what you were built for.`,
             letterSpacing: 1,
             marginBottom: 14
           },
-          children: "BUILD 2026-12-27-A \xB7 chases and Sim All fixed"
+          children: "BUILD 2026-12-27-B \xB7 season recap fixed"
         }), (0, a.jsx)("button", {
           style: {
             ...y.btn(`linear-gradient(135deg,${s.gold},#E8870A)`, "#000"),
@@ -24754,7 +24754,7 @@ You and your squad against the world. This is what you were built for.`,
     let [e, t] = (0, D.useState)("splash"), [n, l] = (0, D.useState)("real"), [i, o] = (0, D.useState)(null), [r, u] = (0, D.useState)(""), [d, f] = (0, D.useState)(null), [c, g] = (0, D.useState)([]), [h, v] = (0, D.useState)([]), [A, w] = (0, D.useState)(So()), [R, b] = (0, D.useState)(null), [p, x] = (0, D.useState)(null), [T, E] = (0, D.useState)({}), [z, k] = (0, D.useState)(null), [m, B] = (0, D.useState)(null), [C, H] = (0, D.useState)("Pro"), [$, W] = (0, D.useState)(null), [Y, K] = (0, D.useState)({}), [re, V] = (0, D.useState)(null), [X, ce] = (0, D.useState)(!1), [be, Ie] = (0, D.useState)(!1), [Qe, ie] = (0, D.useState)(null), [Ue, ze] = (0, D.useState)(!1), [de, Yt] = (0, D.useState)(!1), [fe, nn] = (0, D.useState)(1), [Mt, te] = (0, D.useState)([]), [Ae, De] = (0, D.useState)(Object.fromEntries(Object.keys(M).map(S => [S, {
       season: [],
       cumulative: 0
-    }]))), [Ee, at] = (0, D.useState)(null), [fi, xn] = (0, D.useState)([]), [Wl, An] = (0, D.useState)(0), [Hl, Ct] = (0, D.useState)(null), [it, Kt] = (0, D.useState)("QF1"), [N, q] = (0, D.useState)(0), [I, J] = (0, D.useState)(!1), [Q, Z] = (0, D.useState)(null), [Se, G] = (0, D.useState)(null), [F, Oe] = (0, D.useState)(null), [Ve, ot] = (0, D.useState)("GROUP"), [wn, pn] = (0, D.useState)(null);
+    }]))), [Ee, at] = (0, D.useState)(null), [fi, xn] = (0, D.useState)([]), [Wl, An] = (0, D.useState)(0), [Hl, Ct] = (0, D.useState)(null), [it, Kt] = (0, D.useState)("QF1"), [N, q] = (0, D.useState)(0), [I, J] = (0, D.useState)(!1), [Q, Z] = (0, D.useState)(null), [Se, G] = (0, D.useState)(null), [F, Oe] = (0, D.useState)(null), [Ve, ot] = (0, D.useState)("GROUP"), [wn, pn] = (0, D.useState)(null), [lcbPrev, setLcbPrev] = (0, D.useState)(null);
     (0, D.useEffect)(() => {
       try {
         let S = av();
@@ -25039,9 +25039,9 @@ You and your squad against the world. This is what you were built for.`,
         resumeState: Qe,
         seasonYear: fe,
         lastSeasonStats: fe > 1 && (Mt.length > 0 ? Mt[Mt.length - 1] : T) || null,
-        lastTable: fe > 1 ? A : null,
-        lastChampion: fe > 1 && Ee?.champion || null,
-        lastFinalist: fe > 1 && Ee?.finalist || null,
+        lastTable: fe > 1 && lcbPrev?.table || null,
+        lastChampion: fe > 1 && lcbPrev?.champion || null,
+        lastFinalist: fe > 1 && lcbPrev?.finalist || null,
         playerRetainedNames: fe > 1 ? fi : null,
         playerRetainedObjects: fe > 1 && M[i]?._retainedObjects || null,
         onExit: () => {
@@ -25275,7 +25275,11 @@ You and your squad against the world. This is what you were built for.`,
         onConfirm: (S, U, j) => {
           xn(S), te(oe => [...oe, JSON.parse(JSON.stringify(T))]), lv(S, i, T, j);
           let ee = fe >= 3 ? 1 : fe + 1;
-          nn(ee), w(So()), E({}), v([]), V(null), at(null), Ct(null), Kt("QF1"), An(0), K({}), k(null), B(null), f(null), g([]), W(null), t("briefing")
+          setLcbPrev({
+            table: A,
+            champion: Ee?.champion,
+            finalist: Ee?.finalist
+          }), nn(ee), w(So()), E({}), v([]), V(null), at(null), Ct(null), Kt("QF1"), An(0), K({}), k(null), B(null), f(null), g([]), W(null), t("briefing")
         }
       }), e === "clbriefing" && Q && i && (0, a.jsx)(pv, {
         playerTeamId: i,
