@@ -6,7 +6,7 @@ let bad = 0; const ok = (c, t, x = "") => { if (!c) bad++; console.log((c ? "ok 
 const a = src.indexOf("// === AUCTION RULES"), z = src.indexOf("// === END AUCTION RULES");
 if (a < 0) { ok(false, "Pass does nothing in this version"); process.exit(1) }
 const cut = (from, to) => { const i = src.indexOf(from); return src.slice(i, src.indexOf(to, i)) };
-const G = new Function("mt", "Za", cut("function Ct(t)", "// Invite links") + cut("function Ka(t)", "function Em(") + cut("var Mm = {", "// === AUCTION RULES") + src.slice(a, z) + ";return{LOT_MS,lotState,settleAI,aiMax,aiKeen,nextBid,Vl}")(Object.keys(Q), 120);
+const G = new Function("mt", "Za", cut("function Ct(t)", "// Invite links") + cut("function Ka(t)", "function Em(") + cut("var Mm = {", "// === AUCTION RULES") + src.slice(a, z) + ";return{LOT_MS,lotState,settleAI,aiMax,aiKeen,nextBid,Vl,unsold,shareOut}")(Object.keys(Q), 120);
 const star = { name: "x", bat: 90, bowl: 10, price: 16, baseP: 2 }, cheap = { name: "y", bat: 50, bowl: 10, price: .3, baseP: .2 };
 const H = ["MUM", "CHN"], on = () => false, S = {}, lot = o => ({ idx: 0, bid: 2, bidder: null, bidAt: 1000, ...o }), st = (o, now = 1000, p = star, sq = S, away = on) => G.lotState(lot(o), p, H, sq, away, now);
 ok(G.LOT_MS === 120000 && st({}).wait === 120000, "two minutes to decide");
@@ -20,4 +20,22 @@ r = st({ passed: { MUM: true } }, 1000, star, S, t => t === "CHN"); ok(r.wait ==
 let hi = 0, wrong = 0; for (let i = 0; i < 2000; i++) { const x = G.settleAI(lot({}), star, Object.keys(Q).filter(t => !H.includes(t)), S); if (!x.bidder || H.includes(x.bidder) || x.bid > G.aiMax(x.bidder, star, S[x.bidder]) || x.bid > 120) wrong++; if (G.aiKeen(x, star, Object.keys(Q).filter(t => !H.includes(t)), S).length) wrong++; hi = Math.max(hi, x.bid) }
 ok(!wrong && hi > 2, "computer teams never exceed their limit and stop only when nobody wants more", [wrong, hi]);
 const u = G.settleAI(lot({ bid: .2 }), cheap, Object.keys(Q).filter(t => !H.includes(t)), S); ok(u.bidder === null, "a player nobody wants goes unsold", u);
+const all = Object.values(Q).flatMap(t => t.players), AI = Object.keys(Q).filter(t => !H.includes(t));
+ok(new Set(all.map(p => p.name)).size === all.length, "no player is listed twice");
+ok(Object.values(Q).every(t => t.players.length >= 18), "every club still lists at least 18");
+const pool = all.map(p => ({ ...p, baseP: G.Vl(p) }));
+ok(G.unsold({ pool: [star, star, cheap], idx: 3, log: [{ name: "y" }] }).length === 1, "an older auction with a double entry hands it out once");
+ok(G.unsold({ pool: [star, cheap], idx: 1, log: [] }).length === 1, "players still to come are not counted as unsold");
+let off = 0; for (let i = 0; i < 300; i++) {
+  const left = pool.filter(() => Math.random() < i / 300), start = {}; // from nothing unsold to nearly everyone
+  pool.filter(p => !left.includes(p)).forEach(p => { const t = AI[Math.floor(Math.random() * 8)], q = start[t] = start[t] || { players: [], purse: 40 }; q.players.push({ ...p, paid: 0 }) });
+  const before = JSON.stringify(start), o = G.shareOut(left, AI, start), got = Object.values(o.squads).flatMap(q => q.players);
+  if (got.length !== pool.length || new Set(got.map(p => p.name)).size !== pool.length || o.log.length !== left.length || JSON.stringify(start) !== before) off++;
+  if (Object.keys(o.squads).some(t => H.includes(t)) || Object.values(o.squads).some(q => !(q.purse >= 0))) off++;
+  for (const t of AI) { const was = start[t] ? start[t].purse : 120, paid = o.log.filter(l => l.team === t).reduce((n, l) => n + l.price, 0); if (Math.abs(was - paid - o.squads[t].purse) > .06 * (1 + o.log.length)) off++ }
+}
+ok(!off, "unsold players all go to computer teams, once each, and nobody overspends", off);
+const e = G.shareOut(pool, AI, {}).squads, n = Object.values(e).map(q => q.players.length);
+ok(Math.max(...n) - Math.min(...n) <= 2 && Object.values(e).every(q => q.players.some(p => /^WK/.test(p.role)) && q.players.filter(p => p.role === "BOWL" || p.bowl >= 55).length >= 5), "shared evenly, each team with a keeper and bowlers", n);
+ok(!G.shareOut(pool, [], {}).log.length, "ten coaches and no computer team: nothing breaks");
 process.exit(bad ? 1 : 0);

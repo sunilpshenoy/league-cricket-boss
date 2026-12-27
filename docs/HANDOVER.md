@@ -30,8 +30,11 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 >   timed on the server's clock. Pass is saved in `auction/passed/{team}`; once nobody else
 >   can bid, the player is sold at once. An offline coach holds things up for about 12
 >   seconds. The host's phone does the selling, in `sell()`. Tests: `tools/test_mp_auction.js`,
->   `tools/e2e/auction.js`. Known: four names (David Millar, Nandre Burgar, Ravi Bishnoy,
->   Liam Livingstonne) are listed in two teams, so each comes up for auction twice.
+>   `tools/e2e/auction.js`.
+> - **Unsold players:** a player nobody buys is skipped, then `finish()` shares all of them
+>   among the computer teams at base price (`unsold()`, `shareOut()`). They are worked out
+>   from the pool and the sales log, not stored. Each of the 185 players must be listed in
+>   one team only. Test: `tools/e2e/auction-unsold.js`.
 > - **Single-player tied playoffs:** `lcbSettle()` sends the higher league finisher through
 >   and repairs older stuck saves.
 > - **Champions League (single player):** a match you play finishes in `lcbFinishCL()` and
@@ -98,7 +101,7 @@ Both are IPL-style T20 franchise games: auction → squad building → season of
 ### Implemented and working (as of last testing round)
 - Host/join flow, lobby with ready-check, host-triggered auction start
 - Auction: manual bidding, host-only auto-complete-rest-of-auction, purse/role-aware distribution guaranteeing fair squad sizes (tested — see `test_auction_distribution.js`)
-- Full 18-per-team roster for both SP and MP (MP's roster was recently expanded from 130 to 189 total players to match/exceed SP)
+- Full 18-per-team roster for both SP and MP (MP's roster was recently expanded from 130 to 189, now 185 after removing four duplicates, total players to match/exceed SP)
 - Squad-of-18 floor guarantee with real-player-first, synthetic-reserve-fallback logic
 - Playing XI selection: exactly 11 players, capped and enforced in the UI, with Impact Player restricted to the 7 non-XI players
 - Season hub: fixtures, points table, squad view, bulk AI-vs-AI simulation, human-fixture play

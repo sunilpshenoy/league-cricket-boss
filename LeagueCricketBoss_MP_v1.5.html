@@ -223,7 +223,6 @@ Error generating stack: `+e.message+`
           ["Virat Kohali", "BAT", 95, 10, 5, 21],
           ["Rajat Patidaar", "BAT", 80, 10, 4, 11],
           ["Phil Saltt", "WKB", 82, 5, 4, 11.5],
-          ["Liam Livingstonne", "AR", 78, 65, 3, 8.75],
           ["Josh Hazelwood", "BOWL", 14, 84, 4, 12.5],
           ["Bhuvneshver Kumar", "BOWL", 20, 78, 3, 10.75],
           ["Yash Dayyal", "BOWL", 12, 74, 3, 5],
@@ -256,7 +255,6 @@ Error generating stack: `+e.message+`
           ["Washington Sundarr", "AR", 55, 72, 3, 6.5],
           ["Shah Rukh Khaan", "BAT", 70, 15, 3, 7.4],
           ["Manav Suthaar", "BOWL", 28, 82, 5, 4.5],
-          ["Nandre Burgar", "BOWL", 14, 72, 2, 2],
           ["Gurnoor Braar", "BOWL", 15, 75, 4, 6],
           ["Arshad Khan", "BOWL", 14, 70, 2, 3.4],
           ["Praful Hingee", "BOWL", 10, 68, 3, 3],
@@ -330,9 +328,7 @@ Error generating stack: `+e.message+`
         p: [
           ["Rishabh Paant", "WKB", 88, 10, 5, 27],
           ["Nicholas Poohraan", "WKB", 84, 5, 4, 21],
-          ["Ravi Bishnoy", "BOWL", 20, 78, 4, 11],
           ["Avesh Khaan", "BOWL", 15, 74, 3, 10],
-          ["David Millar", "BAT", 80, 10, 4, 7.5],
           ["Mitchell Marrsh", "AR", 78, 72, 4, 14],
           ["Mohsin Khaan", "BOWL", 14, 72, 3, 4],
           ["Abdul Samaad", "BAT", 70, 45, 3, 4.25],
@@ -600,6 +596,35 @@ Error generating stack: `+e.message+`
     const grace = open.length ? Math.max(0, AWAY_MS - gone) : 0;
     if (humans.includes(lot.bidder) && aiKeen(lot, p, ai, squads).length) return { open, wait: Math.max(0, LOT_MS - gone), settle: !1 };
     return { open, wait: Math.max(grace, 900), settle: !humans.includes(lot.bidder) }
+  }
+  // Players nobody bought. An auction already under way may still list a name twice.
+  function unsold(auc) {
+    const gone = new Set(Object.values(auc.log || []).map(x => x.name));
+    return (auc.pool || []).slice(0, auc.idx).filter(p => !gone.has(p.name) && gone.add(p.name))
+  }
+
+  // Shares them among the computer teams at base price: first to a team short of
+  // a keeper or bowlers, otherwise to the team with the fewest players.
+  function shareOut(left, ai, squads) {
+    const out = {}, log = [];
+    if (!ai.length) return { squads: out, log };
+    ai.forEach(t => out[t] = { players: [...((squads[t] || {}).players || [])], purse: purseOf(squads[t]) });
+    const wk = p => p.role === "WK" || p.role === "WKB",
+      bowls = p => p.role === "BOWL" || p.bowl >= 55,
+      best = p => Math.max(p.bat, p.bowl);
+    [...left].sort((a, b) => best(b) - best(a)).forEach(p => {
+      const rank = t => {
+        const sq = out[t].players;
+        return (out[t].purse >= p.baseP ? 0 : 1e4) + (wk(p) && !sq.some(wk) || bowls(p) && sq.filter(bowls).length < 6 ? 0 : 1e3) + sq.length
+      };
+      const low = Math.min(...ai.map(rank)),
+        can = ai.filter(t => rank(t) === low),
+        team = can[Math.floor(Math.random() * can.length)],
+        price = Ct(Math.min(p.baseP, out[team].purse));
+      out[team].players.push({ ...p, paid: price }), out[team].purse = Ct(out[team].purse - price);
+      log.push({ name: p.name, team, price, late: !0 })
+    });
+    return { squads: out, log }
   }
   // === END AUCTION RULES ===
 
@@ -1807,14 +1832,16 @@ Error generating stack: `+e.message+`
               w = K[_.idx];
             if (!w) break;
             let squadsNow = await vo(`sessions/${t}/squads`) || {};
-            let affordable = mt.filter(cand => (squadsNow[cand]?.purse || Za) >= w.baseP);
-            let pool2 = affordable.length ? affordable : mt;
-            let zt = [...pool2].sort((a, b) => ((squadsNow[a]?.players || []).length) - ((squadsNow[b]?.players || []).length) || Math.random() - .5)[0];
+            // Never hand a player to a coach who passed on them.
+            let free = mt.filter(cand => !(_.passed || {})[cand]);
+            let affordable = free.filter(cand => purseOf(squadsNow[cand]) >= w.baseP);
+            let pool2 = affordable.length ? affordable : free.length ? free : mt;
+            let zt = _.bidder || [...pool2].sort((a, b) => ((squadsNow[a]?.players || []).length) - ((squadsNow[b]?.players || []).length) || Math.random() - .5)[0];
             let Tt = squadsNow[zt] || {
               players: [],
               purse: Za
             };
-            let ct = Math.min(w.baseP, Tt.purse || 0);
+            let ct = Math.min(_.bidder ? _.bid : w.baseP, Tt.purse || 0);
             await yt(`sessions/${t}/squads/${zt}`, {
               players: [...Tt.players || [], {
                 ...w,
@@ -1828,17 +1855,9 @@ Error generating stack: `+e.message+`
                 price: ct
               }],
               Jl = (_.idx || 0) + 1;
-            if (Jl >= K.length) {
-              await ensureMinSquads(t, mt, y);
-              await yt(`sessions/${t}/auction`, {
-                done: !0,
-                log: Aa
-              });
-              break
-            }
             await yt(`sessions/${t}/auction`, {
               idx: Jl,
-              bid: K[Jl]?.baseP,
+              bid: K[Jl]?.baseP || null,
               bidder: null,
               bidAt: srvNow(),
               passed: null,
@@ -1929,8 +1948,20 @@ Error generating stack: `+e.message+`
         children: "Moving to season\u2026"
       })]
     });
-    // Everyone has been sold or passed over: top up short squads and move on.
+    // Every player has been offered. The unsold ones go to the computer teams,
+    // short squads are topped up, and the season starts. Safe to run again.
     async function finish() {
+      const auc = (await Kn(`sessions/${t}/auction`).get()).val(),
+        squads = (await Kn(`sessions/${t}/squads`).get()).val() || {},
+        left = unsold(auc),
+        share = shareOut(left, mt.filter(T => !y.has(T)), squads);
+      if (share.log.length) {
+        const up = {
+          "auction/log": [...auc.log || [], ...share.log]
+        };
+        Object.keys(share.squads).forEach(T => up[`squads/${T}`] = share.squads[T]);
+        await ytStrict(`sessions/${t}`, up)
+      }
       await ensureMinSquads(t, mt, y);
       await ytStrict(`sessions/${t}/auction`, {
         done: !0
@@ -1985,7 +2016,7 @@ Error generating stack: `+e.message+`
         textAlign: "center",
         color: d.muted
       },
-      children: "Loading next player\u2026"
+      children: n.idx >= z.length ? "Sharing out the unsold players\u2026" : "Loading next player\u2026"
     });
     let D = n.bid || S.baseP,
       N = n.bidder,
@@ -2042,6 +2073,7 @@ Error generating stack: `+e.message+`
       who = T => Object.values(e).find(w => w.teamId === T)?.name || Q[T]?.name,
       waiting = lotState(n, S, humans, s, isAway, srvNow()).open.filter(T => T !== a).map(who),
       out = humans.filter(T => T !== a && T !== N && (n.passed || {})[T]).map(who),
+      over = unsold(n).length,
       status = (N === a || passed) && waiting.length ? `${passed ? "You passed" : "You\u2019re leading"}. Waiting for ${waiting.join(", ")} to bid or pass.` : passed ? "You passed. Selling\u2026" : out.length ? `${out.join(", ")} passed on this player.` : "";
     return (0, f.jsxs)("div", {
       style: {
@@ -2230,6 +2262,14 @@ Error generating stack: `+e.message+`
             marginBottom: 12
           },
           children: status
+        }), over > 0 && (0, f.jsx)("div", {
+          style: {
+            fontSize: 12,
+            color: d.soft,
+            textAlign: "center",
+            marginBottom: 12
+          },
+          children: `${over} unsold ${over === 1 ? "player" : "players"} so far. The computer teams get them at the end.`
         }), M && (0, f.jsx)("button", {
           onClick: () => m(!0),
           disabled: r,
@@ -5463,7 +5503,7 @@ Error generating stack: `+e.message+`
           fontSize: 10,
           letterSpacing: 1
         },
-        children: "BUILD 2026-12-27-C · 2-minute auction clock, Pass works"
+        children: "BUILD 2026-12-27-D · unsold players go to computer teams"
       }), o === "connecting" && (0, f.jsx)("div", {
         style: {
           color: d.muted,
