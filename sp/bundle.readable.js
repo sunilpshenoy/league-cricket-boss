@@ -14750,7 +14750,7 @@ function mv({playerTeamId:e,
             letterSpacing: 1,
             marginBottom: 14
           },
-          children: "BUILD 2026-12-27-E \xB7 Champions League fixed"
+          children: "BUILD 2026-12-27-F \xB7 Champions League saves itself"
         }), (0, a.jsx)("button", {
           style: {
             ...y.btn(`linear-gradient(135deg,${s.gold},#E8870A)`, "#000"),
@@ -24791,9 +24791,7 @@ function Cv({
       return {
         v: 2,
         mode: n,
-        playerTeamId: i,
-        screen: e,
-        difficulty: C,
+        playerTeamId:i,screen:e,clScreen:/^cl(briefing|group|bracket)$/.test(e)?e:R?.clMatch?R.clBracketKey?"clbracket":"clgroup":null,difficulty:C,
         records: Y,
         rosters: Object.fromEntries(Object.keys(M).map(S => [S, M[S].players])),
         captains: Object.fromEntries(Object.keys(M).map(S => [S, M[S].captain])),
@@ -24824,11 +24822,11 @@ function Cv({
         }))
       }
     }(0, D.useEffect)(() => {
-      if ((e === "season" || e === "playoffs" || e === "postmatch" || e === "awards" || e === "retention" || e === "briefing") && i && d) {
+      if ((e === "season" || e === "playoffs" || e === "postmatch" || e === "awards" || e==="retention"||e==="briefing"||e==="clbriefing"||e==="clgroup"||e==="clbracket")&&i&&d) {
         let S = ar(0, Nn(), "Autosave");
         ce(S || nl().some(U => U.has)), ze(!S)
       }
-    }, [e, h, A, T, d, c, m, z, Wl]);
+    }, [e,h,A,T,d,c,m,z,Wl,Se,F]);
 
     function _l(S) {
       if (!S) return !1;
@@ -24853,7 +24851,7 @@ function Cv({
           date: j.date ? new Date(j.date) : new Date
         })));
         let U = (S.fixtures || []).length > 0 && (S.fixtures || []).every(j => j.result);
-        return t(S.screen === "playoffs" || U ? "playoffs" : "season"), !0
+        return t(S.clScreen&&S.clTeams&&S.clBracket?S.clScreen:S.screen==="retention"&&S.clChampion?"retention":S.screen==="playoffs"||U?"playoffs":"season"),!0
       } catch {
         return !1
       }

@@ -31,8 +31,8 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 > - **Champions League (single player):** a match you play finishes in `lcbFinishCL()` and
 >   counts only there. In group results the player's team is stored as `IPL_CHAMP`; in the
 >   knockouts it must be the real team id. Test: `tools/e2e/sp-champions-league.js`.
-> - **Known, not fixed:** reloading the page during the Champions League restarts that
->   tournament from the group stage. League titles and the season are kept.
+>   Saves carry `clScreen`, so a reload returns to the tournament where it was left. A
+>   match in progress is not saved part-way; it is played again from the start.
 > - **Not known:** the live Firebase security rules cannot be seen from the code.
 
 ---

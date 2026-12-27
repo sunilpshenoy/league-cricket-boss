@@ -17,4 +17,6 @@ b = K(b, "final", w("MUM", "DVI", "MUM")); ok(b.final.winner === "MUM", "the fin
 ok(src.includes('g!=="final"&&H&&$&&(C.final={'), "simulating the final keeps its result");
 ok(src.includes('Ze?.id==="IPL_CHAMP"?i:Ze?.id'), "my team enters the semi-finals as itself, with its players");
 ok(src.includes("if(R.clMatch)return lcbFinishCL(S);") && src.includes('R.clMatch?lcbLeaveCL():t("season")'), "finishing or leaving a match returns to the tournament");
+ok(src.includes('e==="clbriefing"||e==="clgroup"||e==="clbracket")&&i&&d)') && src.includes("Wl,Se,F]"), "the tournament saves itself after every result");
+ok(src.includes("S.clScreen&&S.clTeams&&S.clBracket?S.clScreen:"), "a saved tournament is reopened where it was left");
 process.exit(bad ? 1 : 0);
