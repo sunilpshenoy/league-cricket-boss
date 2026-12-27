@@ -23,6 +23,13 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 >   Look for `function ball(` in `20-engine.js`.
 > - **Tests:** `node tools/test_engine.js` (seconds). Whole seasons in real browsers:
 >   `cd tools/e2e && npm install && node run.js` (a few minutes, private database).
+> - **Invites:** links are `LeagueCricketBoss_MP_v1.5.html?game=CODE`. The code is read once
+>   and removed from the address. The host can remove a player in the lobby; test:
+>   `tools/e2e/invite.js`.
+> - **Single-player tied playoffs:** `lcbSettle()` sends the higher league finisher through
+>   and repairs older stuck saves.
+> - **Known, not fixed:** in single player, pressing Play on a Champions League match
+>   crashes when it ends (the opponent is not in the league table). Simulate works.
 > - **Not known:** the live Firebase security rules cannot be seen from the code.
 
 ---

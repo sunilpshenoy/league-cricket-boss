@@ -81,7 +81,9 @@
       if (!t || !l || !a) return;
       let e = null,
         n = null,
-        u = null;
+        u = null,
+        w = null,
+        up = !1;
       try {
         let {
           fbDb: i
@@ -89,15 +91,19 @@
         if (!i) return;
         e = i.ref(`sessions/${t}/presence/${a}`), n = i.ref(".info/connected"), u = n.on("value", c => {
           try {
-            c.val() === !0 && (e.set("ONLINE"), e.onDisconnect().set("OFFLINE"))
+            up = c.val() === !0, up && (e.set("ONLINE"), e.onDisconnect().set("OFFLINE"))
           } catch {}
+        }), w = e.on("value", c => {
+          // Someone else's phone (a removed player's, or an old tab) switched
+          // this team off while we are here: switch it back on.
+          up && c.val() === "OFFLINE" && e.set("ONLINE")
         })
       } catch {
         return
       }
       return () => {
         try {
-          n && u && n.off("value", u)
+          n && u && n.off("value", u), e && w && e.off("value", w)
         } catch {}
         try {
           e && e.set("OFFLINE")
@@ -395,6 +401,21 @@
   function Ct(t) {
     return Math.round(t * 10) / 10
   }
+
+  // Invite links look like ...html?game=ABC234. The code is taken out of the
+  // address once read, so a later reload returns to the saved game as usual.
+  var INVITE = (() => {
+    try {
+      let c = (new URLSearchParams(location.search).get("game") || "").trim().toUpperCase();
+      if (!c) return null;
+      history.replaceState(null, "", location.pathname);
+      return /^[A-Z0-9]{6}$/.test(c) ? c : null
+    } catch {
+      return null
+    }
+  })();
+  var inviteLink = c => `${location.origin}${location.pathname}?game=${c}`,
+    inviteText = c => `\u{1F3CF} Join my League Cricket Boss game! Tap the link and pick your team:\n${inviteLink(c)}\n\nGame code: ${c}`;
 
   function Tm() {
     let t = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789",
@@ -939,9 +960,15 @@
 
   function xm({
     uid: t,
-    onJoined: l
+    onJoined: l,
+    invite: inv,
+    onBack: back
   }) {
-    let [a, e] = (0, R.useState)("code"), [n, u] = (0, R.useState)(""), [i, c] = (0, R.useState)(null), [o, h] = (0, R.useState)(null), [g, p] = (0, R.useState)(""), [r, m] = (0, R.useState)(""), [O, A] = (0, R.useState)(!1);
+    let [a, e] = (0, R.useState)("code"), [n, u] = (0, R.useState)(inv || ""), [i, c] = (0, R.useState)(null), [o, h] = (0, R.useState)(null), [g, p] = (0, R.useState)(""), [r, m] = (0, R.useState)(""), [O, A] = (0, R.useState)(!1);
+    // Opened from an invite link: look the game up straight away.
+    (0, R.useEffect)(() => {
+      inv && x()
+    }, []);
     async function x() {
       let v = n.trim().toUpperCase();
       if (v.length < 6) {
@@ -952,7 +979,7 @@
       try {
         let b = await Kn(`sessions/${v}`).get();
         if (!b.exists()) {
-          m("Not found"), A(!1);
+          m("Game not found. Check the code with your friend."), A(!1);
           return
         }
         let M = b.val();
@@ -965,7 +992,7 @@
           return
         }
         if (M.meta.status !== "lobby") {
-          m("Game already started"), A(!1);
+          m("This game has already started, so new players can\u2019t join it."), A(!1);
           return
         }
         c(M), e("team")
@@ -1047,13 +1074,20 @@
           padding: "12px 16px",
           borderTop: `1px solid ${d.border}`
         },
-        children: (0, f.jsx)("button", {
+        children: [(0, f.jsx)("button", {
+          style: {
+            ...B.btn(d.card, d.soft),
+            fontSize: 14
+          },
+          onClick: back,
+          children: "\u2190 Back"
+        }, "back"), (0, f.jsx)("button", {
           style: {
             ...B.btn(`linear-gradient(135deg,${d.blue},#2355A8)`, "#fff", n.length === 6 && !O ? 1 : .4)
           },
           onClick: x,
           children: O ? "Checking\u2026" : "Find Game \u2192"
-        })
+        }, "find")]
       })]
     }) : a === "team" ? (0, f.jsxs)("div", {
       style: {
@@ -1222,6 +1256,7 @@
     let a = Nt(`sessions/${t}`, [t]),
       [e, n] = (0, R.useState)(""),
       [dbgErr, setDbgErr] = (0, R.useState)(""),
+      [copied, setCopied] = (0, R.useState)(!1),
       u = a?.players || {},
       i = a?.teams || {},
       o = (a?.meta || {}).hostUid === l,
@@ -1232,12 +1267,37 @@
     async function m(A) {
       try {
         setDbgErr("");
-        await yt(`sessions/${t}/players/${l}`, {
+        // Only if still in the game: a plain save here could bring back half an
+        // entry for someone the host has just removed.
+        await Kn(`sessions/${t}/players/${l}`).transaction(q => q ? {
+          ...q,
           ready: A
-        })
+        } : q)
       } catch (err) {
         setDbgErr("Ready toggle failed: " + (err && err.message ? err.message : String(err)))
       }
+    }
+    // Host only. Frees the team so the AI, or another friend, can take it.
+    async function remove(team, uid, name) {
+      if (!window.confirm(`Remove ${name} from this game? They can join again with the link.`)) return;
+      try {
+        setDbgErr("");
+        await ytStrict(`sessions/${t}`, {
+          [`players/${uid}`]: null,
+          [`teams/${team}/humanUid`]: null,
+          [`presence/${team}`]: null
+        })
+      } catch (err) {
+        setDbgErr(`Couldn\u2019t remove ${name}: ` + (err && err.message ? err.message : String(err)))
+      }
+    }
+    async function copyLink() {
+      let link = inviteLink(t),
+        done = !1;
+      try {
+        await navigator.clipboard.writeText(link), done = !0
+      } catch {}
+      done ? (setCopied(!0), setTimeout(() => setCopied(!1), 2500)) : window.prompt("Copy this invite link", link)
     }
     async function O() {
       try {
@@ -1265,7 +1325,7 @@
       children: [(0, f.jsxs)("div", {
         style: {
           ...B.hdr,
-          background: `linear-gradient(180deg,${d.gold}22,#07090F)`,
+          background: `linear-gradient(180deg,${d.gold}22,#07090F), #07090F`,
           borderBottom: `1px solid ${d.gold}44`
         },
         children: [(0, f.jsxs)("div", {
@@ -1309,8 +1369,41 @@
               color: d.gold,
               textAlign: "center"
             },
-            children: "\u{1F3CF} Share code \xB7 AI fills empty slots \xB7 Start with 1+ human"
+            children: "\u{1F3CF} Invite friends \xB7 AI fills empty slots \xB7 Start with 1+ human"
           })
+        }), (0, f.jsxs)("div", {
+          style: {
+            display: "flex",
+            gap: 8,
+            marginTop: 10
+          },
+          children: [(0, f.jsx)("a", {
+            href: `https://wa.me/?text=${encodeURIComponent(inviteText(t))}`,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            style: {
+              ...B.btn("#1FA855", "#fff"),
+              flex: 1.4,
+              fontSize: 14,
+              padding: "12px 8px",
+              marginBottom: 0,
+              textAlign: "center",
+              textDecoration: "none",
+              boxSizing: "border-box"
+            },
+            children: "Invite on WhatsApp"
+          }), (0, f.jsx)("button", {
+            onClick: copyLink,
+            style: {
+              ...B.btn(d.card, d.text),
+              flex: 1,
+              fontSize: 14,
+              padding: "12px 8px",
+              marginBottom: 0,
+              border: `1px solid ${d.border}`
+            },
+            children: copied ? "\u2713 Copied" : "Copy link"
+          })]
         })]
       }), (0, f.jsx)("div", {
         style: {
@@ -1365,6 +1458,19 @@
                 fontSize: 10
               },
               children: v?.ready ? "Ready" : "Waiting"
+            }), o && !M && !b && (0, f.jsx)("button", {
+              onClick: () => remove(A, s, v?.name || "this player"),
+              style: {
+                background: "transparent",
+                border: `1px solid ${d.red}66`,
+                borderRadius: 8,
+                color: d.red,
+                fontSize: 12,
+                fontWeight: 700,
+                padding: "8px 10px",
+                cursor: "pointer"
+              },
+              children: "Remove"
             })]
           }, A)
         })
@@ -2993,6 +3099,17 @@
       g(z)
     }, [c]);
     // Let finalists see how their final ended before the awards take over.
+    // (Wait until we know, or the awards flash up and give the result away.)
+    if (!liveId.ok) return (0, f.jsx)("div", {
+      style: {
+        ...B.app,
+        padding: 24,
+        textAlign: "center",
+        color: d.muted,
+        paddingTop: 80
+      },
+      children: "Loading\u2026"
+    });
     if (liveId.v === "final") return (0, f.jsx)(LiveMatch, {
       code: t,
       id: "final",
@@ -4229,7 +4346,7 @@
   }
 
   function Nm() {
-    let [t, l] = (0, R.useState)("splash"), [a, e] = (0, R.useState)(null), [n, u] = (0, R.useState)(null), [i, c] = (0, R.useState)(null), [o, h] = (0, R.useState)("connecting"), [g, p] = (0, R.useState)(""), [w, W] = (0, R.useState)(!1), [ne, setNe] = (0, R.useState)(null), r = Nt(n ? `sessions/${n}/meta` : null, [n]), m = Nt(n ? `sessions/${n}/players` : null, [n]), [resuming, setResuming] = (0, R.useState)(!1), [note, setNote] = (0, R.useState)(""), [lastCode, setLastCode] = (0, R.useState)(null);
+    let [t, l] = (0, R.useState)("splash"), [a, e] = (0, R.useState)(null), [n, u] = (0, R.useState)(null), [i, c] = (0, R.useState)(null), [o, h] = (0, R.useState)("connecting"), [g, p] = (0, R.useState)(""), [w, W] = (0, R.useState)(!1), [ne, setNe] = (0, R.useState)(null), r = Nt(n ? `sessions/${n}/meta` : null, [n]), m = Nt(n ? `sessions/${n}/players` : null, [n]), [resuming, setResuming] = (0, R.useState)(!1), [note, setNote] = (0, R.useState)(""), [lastCode, setLastCode] = (0, R.useState)(null), [invite, setInvite] = (0, R.useState)(INVITE);
     (0, R.useEffect)(() => {
       let M = !1,
         {
@@ -4262,7 +4379,10 @@
       try {
         const read = p => Promise.race([Kn(`sessions/${code}/${p}`).get(), new Promise((_, no) => setTimeout(() => no(new Error("No answer from the server")), 12e3))]);
         const player = (await read(`players/${a}`)).val(), meta = (await read("meta")).val();
-        if (!player || !meta || (meta.v || 1) < 2) {
+        if (!player && meta && meta.status === "lobby") {
+          localStorage.removeItem("lcb_session"), localStorage.removeItem("lcb_last"), setLastCode(null);
+          setNote("You\u2019re no longer in that game. Tap the invite link to join again.")
+        } else if (!player || !meta || (meta.v || 1) < 2) {
           localStorage.removeItem("lcb_session"), localStorage.removeItem("lcb_last"), setLastCode(null);
           setNote(meta && player ? "Your previous game was made with an older version and can\u2019t be continued. Please start a new one." : "Your previous game no longer exists.")
         } else enter(code, player.teamId, {
@@ -4302,8 +4422,22 @@
       try {
         setLastCode(localStorage.getItem("lcb_last")), saved = JSON.parse(localStorage.getItem("lcb_session") || "null")
       } catch {}
-      saved && saved.code && resume(saved.code)
+      if (INVITE && saved?.code !== INVITE) {
+        // Tapped a friend's link. Any other game in progress stays one tap away.
+        if (saved?.code) try {
+          localStorage.setItem("lcb_last", saved.code), localStorage.removeItem("lcb_session"), setLastCode(saved.code)
+        } catch {}
+        l("join")
+      } else saved && saved.code && resume(saved.code)
     }, [a]);
+    (0, R.useEffect)(() => {
+      // The host removed this player from the lobby.
+      if (!n || !a || !m || m[a] || t !== "lobby" && t !== "briefing") return;
+      try {
+        localStorage.removeItem("lcb_session")
+      } catch {}
+      setNote("The host removed you from the game. Tap the invite link to join again."), u(null), c(null), l("splash")
+    }, [m, n, a, t]);
     (0, R.useEffect)(() => {
       // Global listener for the "lcb:writeError" event yt() broadcasts on
       // any failed Firebase write, mounted once at the app root so it
@@ -4353,7 +4487,11 @@
       onCreated: v
     }) : t === "join" && a ? (0, f.jsx)(xm, {
       uid: a,
-      onJoined: b
+      onJoined: b,
+      invite,
+      onBack: () => {
+        setInvite(null), l("splash")
+      }
     }) : t === "briefing" && n && s ? (0, f.jsx)(ChairmanBriefing, {
       teamId: s,
       onContinue: () => l("lobby")
