@@ -26,6 +26,12 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 > - **Invites:** links are `LeagueCricketBoss_MP_v1.5.html?game=CODE`. The code is read once
 >   and removed from the address. The host can remove a player in the lobby; test:
 >   `tools/e2e/invite.js`.
+> - **Multiplayer auction:** two minutes per player (`LOT_MS`), restarted by every bid and
+>   timed on the server's clock. Pass is saved in `auction/passed/{team}`; once nobody else
+>   can bid, the player is sold at once. An offline coach holds things up for about 12
+>   seconds. The host's phone does the selling, in `sell()`. Tests: `tools/test_mp_auction.js`,
+>   `tools/e2e/auction.js`. Known: four names (David Millar, Nandre Burgar, Ravi Bishnoy,
+>   Liam Livingstonne) are listed in two teams, so each comes up for auction twice.
 > - **Single-player tied playoffs:** `lcbSettle()` sends the higher league finisher through
 >   and repairs older stuck saves.
 > - **Champions League (single player):** a match you play finishes in `lcbFinishCL()` and
