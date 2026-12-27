@@ -14740,7 +14740,7 @@ You and your squad against the world. This is what you were built for.`,
             letterSpacing: 1,
             marginBottom: 14
           },
-          children: "BUILD 2026-12-27-B \xB7 season recap fixed"
+          children: "BUILD 2026-12-27-C \xB7 auction saves your whole career"
         }), (0, a.jsx)("button", {
           style: {
             ...y.btn(`linear-gradient(135deg,${s.gold},#E8870A)`, "#000"),
@@ -20927,10 +20927,7 @@ You and your squad against the world. This is what you were built for.`,
     lastTable: r,
     lastChampion: u,
     lastFinalist: d,
-    playerRetainedNames: f,
-    playerRetainedObjects: c
-  }) {
-    let g = M[e],
+    playerRetainedNames:f,playerRetainedObjects:c,lcbCareer:lcbCareer}){let g=M[e],
       h = (0, D.useRef)(null);
     if (!h.current) {
       if (n) h.current = {
@@ -20988,16 +20985,12 @@ You and your squad against the world. This is what you were built for.`,
         }
       }
     }
-    let [v, A] = (0, D.useState)(null), [w, R] = (0, D.useState)(!1), [b, p] = (0, D.useState)(!1), [x, T] = (0, D.useState)(e), [, E] = (0, D.useState)(0), z = () => E(N => N + 1), [k, m] = (0, D.useState)(!n), [B, C] = (0, D.useState)(null), [H, $] = (0, D.useState)(!1), [W, Y] = (0, D.useState)(""), K = (0, D.useRef)(!1), re = (0, D.useRef)(null), V = (0, D.useRef)(null);
+    let [v, A] = (0, D.useState)(null), [w, R] = (0, D.useState)(!1), [b, p] = (0, D.useState)(!1), [x, T] = (0, D.useState)(e), [, E] = (0, D.useState)(0), z = () => E(N => N + 1), [lcbMsg,lcbSetMsg]=(0,D.useState)(""),[k,m]=(0,D.useState)(!n),[B,C]= (0, D.useState)(null), [H, $] = (0, D.useState)(!1), [W, Y] = (0, D.useState)(""), K = (0, D.useRef)(!1), re = (0, D.useRef)(null), V = (0, D.useRef)(null);
     (0, D.useEffect)(() => {
       k || Ie(h.current.idx || 0)
     }, [k]);
 
-    function X() {
-      try {
-        let N = h.current;
-        return N ? (by({
-          playerTeamId: e,
+    function X(){try{let N=h.current;return N?(by({career:lcbCareer&&lcbCareer(),playerTeamId:e,
           pool: N.pool,
           idx: N.idx,
           teams: N.teams,
@@ -21034,11 +21027,7 @@ You and your squad against the world. This is what you were built for.`,
 
     function Ie(N) {
       let q = h.current;
-      if (N >= q.pool.length) {
-        de();
-        return
-      }
-      q.idx = N;
+      if(N>=q.pool.length){q.idx=N;de();return}q.idx=N,X();
       let I = q.pool[N],
         J = dr(I),
         Q = be(I),
@@ -21115,10 +21104,7 @@ You and your squad against the world. This is what you were built for.`,
         try {
           N.unsold = K1(N.teams, N.unsold, e)
         } catch (q) {
-          console.warn("aucAutoFill error:", q)
-        }
-        fe(!1), R(!0)
-      }
+          console.warn("aucAutoFill error:",q)}X(),fe(!1),R(!0)}
     }
     let [Yt, fe] = (0, D.useState)(!1), nn = (0, D.useRef)(!1);
 
@@ -22065,7 +22051,7 @@ You and your squad against the world. This is what you were built for.`,
               ...y.btn("linear-gradient(135deg,#F4A200,#E8870A)", "#000")
             },
             onClick: () => {
-              X1(h.current.teams), cv(), t()
+              X1(h.current.teams),t()
             },
             children: "\u2713 Confirm Squad \u2192 Build XI"
           })
@@ -22254,13 +22240,9 @@ You and your squad against the world. This is what you were built for.`,
               border: `1px solid ${s.green}55`
             },
             onClick: () => {
-              let N = X();
-              setMsg(N ? "\u2713 Auction saved" : "Save failed"), setTimeout(() => setMsg(""), 2e3)
+              let N=X();lcbSetMsg(N?"\u2713 Saved":"Save failed"),setTimeout(()=>lcbSetMsg(""),2e3)
             },
-            children: "\u{1F4BE} Save"
-          })]
-        }), (() => {
-          let N = o && o[Ee.name],
+            children:lcbMsg||"\u{1F4BE} Save"})]}),(()=>{let N=o&&o[Ee.name],
             q = (i || 1) > 1 && N && (N.runs > 0 || N.wkts > 0),
             I = (() => {
               let Z = Ee.role || "BAT";
@@ -24765,7 +24747,15 @@ You and your squad against the world. This is what you were built for.`,
 
     function da() {
       let S = uv();
-      S && (or(), o(S.playerTeamId), ie(S), t("auction"))
+      if (!S) return;
+      if (!S.career && Object.values(S.teams || {}).some(U => (U.retained || []).length)) {
+        window.alert("This auction was saved by an older version, which did not store your season or titles. To keep your career safe it cannot be continued. Tap Continue Saved Season instead, then start the auction again.");
+        return
+      }
+      // Clear whatever was in memory, then put the saved career back.
+      or(), nn(1), te([]), xn([]), q(0), J(!1), Z(null), G(null), Oe(null), ot("GROUP"), pn(null), Ct(null), Kt("QF1"), at(null), V(null);
+      if (S.career && !_l(S.career)) return;
+      setLcbPrev(S.career?.prev || null), o(S.playerTeamId), ie(S), t("auction")
     }
 
     function Wt(S) {
@@ -24889,10 +24879,7 @@ You and your squad against the world. This is what you were built for.`,
       B(j ? j.name : null);
       let ee = F1(),
         oe = ld(ee, So(), i, {});
-      v(oe.fixtures), w(oe.table), E(oe.stats), t("season")
-    }
-
-    function Re() {
+      v(oe.fixtures), w(oe.table), E(oe.stats),(n==="auction"||fe>1)&&(cv(),Ie(!1)),t("season")}function Re() {
       let S = ld(h, A, i, T);
       v(S.fixtures), w(S.table), E(S.stats)
     }
@@ -25036,8 +25023,7 @@ You and your squad against the world. This is what you were built for.`,
         onCoachNameChange: u
       }), e === "auction" && i && (0, a.jsx)(Ov, {
         playerTeamId: i,
-        resumeState: Qe,
-        seasonYear: fe,
+        resumeState:Qe,lcbCareer:()=>({...Nn(),prev:lcbPrev}),seasonYear:fe,
         lastSeasonStats: fe > 1 && (Mt.length > 0 ? Mt[Mt.length - 1] : T) || null,
         lastTable: fe > 1 && lcbPrev?.table || null,
         lastChampion: fe > 1 && lcbPrev?.champion || null,
@@ -25047,9 +25033,7 @@ You and your squad against the world. This is what you were built for.`,
         onExit: () => {
           Ie(!0), ie(null), t("mode")
         },
-        onComplete: () => {
-          ie(null), Ie(!1), t("xi")
-        }
+        onComplete:()=>{ie(null),Ie(!0),t("xi")}
       }), e === "grandmission" && i && (0, a.jsx)(gv, {
         teamId: i,
         onBegin: () => t("briefing")
