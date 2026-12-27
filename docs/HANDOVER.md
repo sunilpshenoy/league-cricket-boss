@@ -49,7 +49,7 @@ Both are IPL-style T20 franchise games: auction → squad building → season of
   shell.head.html / shell.tail.html        <- The HTML wrapper.
 
 /sp/
-  raw-bundle.js, bundle.readable.js, shells, DEPLOY copy (unchanged)
+  raw-bundle.js, bundle.readable.js, shells, DEPLOY copy (edit all four together; no build step yet)
 
 /tools/
   test_auction_distribution.js             <- Reusable Node test harness (mock Firebase) for the auction/squad-distribution logic.

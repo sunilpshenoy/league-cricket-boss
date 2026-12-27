@@ -10995,7 +10995,7 @@ Error generating stack: ` + l.message + `
       b = n,
       p = l,
       x = t;
-    for (let T = 1; T <= 6 && !(r + R >= 10 || d !== null && u + w > d); T++) {
+    for (let T = 1; T <= 6 && !(r + R >= 10 || d !== null && u + w >= d); T++) {
       let E = zy(b, i, o, f, c, g, h, v);
       A.push({
         b: T,
@@ -11024,7 +11024,7 @@ Error generating stack: ` + l.message + `
       v = [],
       A = {},
       w = null;
-    for (let R = 1; R <= 20 && !(h >= 10 || i !== null && g > i); R++) {
+    for (let R = 1; R <= 20 && !(h >= 10 || i !== null && g >= i); R++) {
       let b = rd(t, A, R, w);
       A[b.name] = (A[b.name] || 0) + 1, w = b.name;
       let p = Ey(u, c, d, f, b, R, h, g, i, l, "Balanced", o, r);
@@ -11036,7 +11036,7 @@ Error generating stack: ` + l.message + `
           total: g,
           totalWkts: h,
           balls: p.balls
-        }), h >= 10 || i !== null && g > i) break
+        }), h >= 10 || i !== null && g >= i) break
     }
     return {
       total: g,
@@ -13067,7 +13067,7 @@ You and your squad against the world. This is what you were built for.`,
                   marginLeft: 8,
                   fontWeight: 500
                 },
-                children: ["Match Day ", Math.ceil((R + 1) / 2), " of 3"]
+                children: ["Match Day ", Math.ceil((R + 1) / 4), " of 3"]
               })]
             })]
           }), !b && (0, a.jsx)("button", {
@@ -17642,7 +17642,7 @@ You and your squad against the world. This is what you were built for.`,
           milestones: jl,
           ballType: P || null
         },
-        Ot = Ul >= 10 || j >= 20 || ae !== null && fa > ae;
+        Ot = Ul >= 10 || j >= 20 || ae !== null && fa >= ae;
       return {
         ...O,
         striker: ne.nextStriker,
@@ -17699,7 +17699,7 @@ You and your squad against the world. This is what you were built for.`,
         batter: xe.name,
         ballType: O
       }], ae = Re, ge = He, Ye = xe, Ze = Me, pt = ln;
-      if (ee.r === "W" ? (ge++, S.wickets + ge < 10 && pt < S.order.length && (Ye = S.order[pt], pt++)) : (ae += ee.runs, ee.runs % 2 === 1 && ([Ye, Ze] = [Ze, Ye])), P >= 6 || S.wickets + ge >= 10 || S.target !== null && S.total + ae > S.target) {
+      if (ee.r === "W" ? (ge++, S.wickets + ge < 10 && pt < S.order.length && (Ye = S.order[pt], pt++)) : (ae += ee.runs, ee.runs % 2 === 1 && ([Ye, Ze] = [Ze, Ye])), P >= 6 || S.wickets + ge >= 10 || S.target !== null && S.total + ae >= S.target) {
         let ne = ae,
           rt = ge;
         [Ye, Ze] = [Ze, Ye];
@@ -17756,7 +17756,7 @@ You and your squad against the world. This is what you were built for.`,
             milestones: [],
             ballType: "ball-by-ball"
           },
-          kt = xt >= 10 || S.overNum >= 20 || S.target !== null && Ul > S.target,
+          kt = xt >= 10 || S.overNum >= 20 || S.target !== null && Ul >= S.target,
           Gl = {
             ...S,
             striker: Ye,
@@ -24961,7 +24961,7 @@ You and your squad against the world. This is what you were built for.`,
         oe = Ll(M[U].players),
         ae = Math.random() < .5,
         ge = fr(ae ? ee : oe, ae ? oe : ee, 1, j, null, ae ? 0 : ll, ae ? ll : 0),
-        Ye = fr(ae ? oe : ee, ae ? ee : oe, 2, j, ge.total, ae ? ll : 0, ae ? 0 : ll),
+        Ye = fr(ae ? oe : ee, ae ? ee : oe, 2, j, ge.total + 1, ae ? ll : 0, ae ? 0 : ll),
         Ze = ae ? M[i].short : M[U].short,
         pt = ae ? M[U].short : M[i].short,
         we, ne;
