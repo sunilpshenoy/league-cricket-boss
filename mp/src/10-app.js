@@ -1676,7 +1676,8 @@
       [seasonWriteState, setSeasonWriteState] = (0, R.useState)("not attempted"),
       [seasonConfirmed, setSeasonConfirmed] = (0, R.useState)(!1),
       [i, c] = (0, R.useState)(""),
-      [o, h] = (0, R.useState)(!1),
+      [autoLot, h] = (0, R.useState)(null),
+      o = !!n && autoLot === n.idx, // auto-bid belongs to one player only
       [g, p] = (0, R.useState)(""),
       [r, m] = (0, R.useState)(!1),
       O = (0, R.useRef)(null),
@@ -1701,6 +1702,9 @@
         });
       return () => ref.off("value", cb)
     }, []);
+    (0, R.useEffect)(() => {
+      h(null), c(""), p(""), O.current = null
+    }, [n?.idx]);
     if ((0, R.useEffect)(() => {
         if (!n || !o || !O.current) return;
         let _ = n.pool?.[n.idx];
@@ -1722,7 +1726,7 @@
               [a]: null
             }
           }
-        }) : (h(!1), p("Purse limit \u2014 auto-bid off")))
+        }) : (h(null), p("Purse limit \u2014 auto-bid off")))
       }, [n?.bid, n?.bidder, o]), (0, R.useEffect)(() => {
         if (!n || !M) return;
         let _ = n.pool?.[n.idx];
@@ -2003,7 +2007,7 @@
     }
     // Out of the bidding for this player, unless you bid again before it is sold.
     async function pass() {
-      h(!1);
+      h(null);
       const {
         committed: _
       } = await yo(`sessions/${t}/auction`, K => {
@@ -2239,7 +2243,7 @@
               ...B.label,
               marginBottom: 8
             },
-            children: "AUTO-BID"
+            children: "AUTO-BID (THIS PLAYER ONLY)"
           }), (0, f.jsxs)("div", {
             style: {
               display: "flex",
@@ -2264,7 +2268,7 @@
                   p("Set max above current bid");
                   return
                 }
-                h(!0), O.current = i, p("Auto-bidding on")
+                h(n.idx), O.current = i, p("Auto-bidding on")
               },
               style: {
                 background: o ? `${d.gold}22` : `${d.blue}22`,

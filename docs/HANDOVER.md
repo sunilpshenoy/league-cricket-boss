@@ -35,6 +35,8 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 >   among the computer teams at base price (`unsold()`, `shareOut()`). They are worked out
 >   from the pool and the sales log, not stored. Each of the 185 players must be listed in
 >   one team only. Test: `tools/e2e/auction-unsold.js`.
+> - **Auto-bid (multiplayer):** belongs to the player it was set on (`autoLot`) and switches
+>   off when the next one comes up. Test: `tools/e2e/auction-autobid.js`.
 > - **Single-player tied playoffs:** `lcbSettle()` sends the higher league finisher through
 >   and repairs older stuck saves.
 > - **Champions League (single player):** a match you play finishes in `lcbFinishCL()` and
