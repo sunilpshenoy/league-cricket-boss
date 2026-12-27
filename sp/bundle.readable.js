@@ -14740,7 +14740,7 @@ You and your squad against the world. This is what you were built for.`,
             letterSpacing: 1,
             marginBottom: 14
           },
-          children: "BUILD 2026-12-27-C \xB7 auction saves your whole career"
+          children: "BUILD 2026-12-27-D \xB7 tied playoffs settled"
         }), (0, a.jsx)("button", {
           style: {
             ...y.btn(`linear-gradient(135deg,${s.gold},#E8870A)`, "#000"),
@@ -19618,7 +19618,21 @@ You and your squad against the world. This is what you were built for.`,
     })
   }
 
-  function Cv({
+  // Playoffs cannot end level: a tie goes to the team that finished higher in the
+// league. Also repairs brackets saved before this rule, which had no winner.
+function lcbSettle(p,x,order,name){
+const higher=(a,b)=>order.indexOf(a)<=order.indexOf(b)?a:b;
+const done=m=>m&&m.t1&&m.t2&&m.result&&!m.winner?{...m,winner:higher(m.t1,m.t2),result:`Match tied \u2014 ${name(higher(m.t1,m.t2))} go through (higher league finish)`}:m;
+let q={...p,qf1:done(p.qf1),eli:done(p.eli)},stage=x;
+if(q.qf1.winner&&q.eli.winner){
+const loser=q.qf1.winner===q.qf1.t1?q.qf1.t2:q.qf1.t1;
+if(q.qf2.t1!==loser||q.qf2.t2!==q.eli.winner){q.qf2={t1:loser,t2:q.eli.winner,winner:null,result:null};q.final={t1:null,t2:null,winner:null,result:null};stage="QF2"}
+}
+q.qf2=done(q.qf2);
+if(q.qf1.winner&&q.qf2.winner&&(q.final.t1!==q.qf1.winner||q.final.t2!==q.qf2.winner)){q.final={t1:q.qf1.winner,t2:q.qf2.winner,winner:null,result:null};stage="FINAL"}
+q.final=done(q.final);
+return[q,stage]}
+function Cv({
     table: e,
     playerTeamId: t,
     playerXI: n,
@@ -19671,10 +19685,7 @@ You and your squad against the world. This is what you were built for.`,
           result: null
         }
       },
-      p = d || b,
-      x = f || "QF1";
-
-    function T(V) {
+      [p,x]=lcbSettle(d||b,f||"QF1",A,V=>M[V]?.name||V);function lcbWin(V,X,ce){if(ce.winner)return ce;let Ie=A.indexOf(V)<=A.indexOf(X)?V:X;return{...ce,winner:Ie,result:`Match tied \u2014 ${M[Ie]?.name||Ie} go through (higher league finish)`}}function T(V) {
       let X = typeof V == "function" ? V(p) : V;
       r?.(X, x)
     }
@@ -19698,8 +19709,7 @@ You and your squad against the world. This is what you were built for.`,
         onDone: ce
       });
       else {
-        let be = Cy(V, X, M[V].ground);
-        ce(be.winner, be.result)
+        let be=lcbWin(V,X,Cy(V,X,M[V].ground));ce(be.winner,be.result)
       }
     }
 
@@ -19782,8 +19792,7 @@ You and your squad against the world. This is what you were built for.`,
         batFirst: "player",
         oppTeamId: V ? z.t2id : z.t1id,
         onComplete: X => {
-          let ce = z.onDone;
-          ce(X.winner, X.result), B(X), k(null)
+          let ce=z.onDone;X=lcbWin(z.t1id,z.t2id,X),ce(X.winner,X.result),B(X),k(null)
         }
       })
     }

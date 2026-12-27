@@ -7,7 +7,7 @@ const T=()=>p.locator('#root').innerText();const st=()=>p.evaluate(()=>JSON.pars
 const tap=async re=>{const l=p.locator('button:enabled',{hasText:re});if(!await l.count())return false;return l.first().click({timeout:800}).then(()=>true,()=>false)};
 const wait=async(re,ms=6000)=>{const t=Date.now();while(Date.now()-t<ms){const s=await T();if(re.test(s))return s;await p.waitForTimeout(40)}throw Error('timeout '+re+' '+(await T()).slice(0,200))};
 // plays with ordinary taps until stop() is true
-const go=async(stop,ms=50000)=>{const t0=Date.now();while(Date.now()-t0<ms){const s=await T();if(/T20 PLAYOFFS/.test(s)&&/Match tied/.test(s)){log('TIED PLAYOFF - dead end, rerun');process.exit(9)}if(await stop(s))return s;
+const go=async(stop,ms=50000)=>{const t0=Date.now();while(Date.now()-t0<ms){const s=await T();if(await stop(s))return s;
  if(/PICK YOUR FRANCHISE/.test(s)){await p.getByText('Mumbai',{exact:true}).first().click();await p.waitForTimeout(150);continue}
  if(/NAME 4 IMPACT/.test(s)&&!/4\/4/.test(s)){await p.getByText('+',{exact:true}).first().click({timeout:800}).catch(()=>{});continue}
  if(/PICK BOWLER — Over/.test(s)&&!/Bring in an extra/.test(s)){if(!await tap(/^🎳 Bowl /))await p.getByText('▼ select').first().click({timeout:700}).catch(()=>{});await p.waitForTimeout(15);continue}
