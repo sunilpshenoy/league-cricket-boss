@@ -11,7 +11,8 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 >   published `LeagueCricketBoss_MP_v1.5.html`. Never edit the published file by hand.
 >   `00-lib.js` React, `10-app.js` screens and player data, `20-engine.js` the rules of
 >   cricket (no screens, no database), `30-live.js` match screens and saving.
-> - **Build marker:** `mp/BUILD.txt`. Change it on every publish.
+> - **Build marker:** multiplayer `mp/BUILD.txt`; single player, the "BUILD ..." text in the
+>   four SP files. Change it on every publish.
 > - **Data:** each match is `sessions/{code}/matches/{id}`; `live/{team}` says which match
 >   a coach is in. League table, caps and playoff bracket are worked out from saved
 >   results, never stored separately. Every change to a match is a database transaction,

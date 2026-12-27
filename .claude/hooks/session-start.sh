@@ -19,7 +19,7 @@ if ! node tools/check_syntax.js; then
   status=1
 fi
 
-for t in "test_engine.js" "test_build.js" "test_auction_distribution.js" "test_sp_prematch_cancel.js" "test_sp_chase.js"; do
+for t in "test_engine.js" "test_build.js" "test_auction_distribution.js" "test_sp_prematch_cancel.js" "test_sp_chase.js" "test_sp_simall.js"; do
   echo ""
   echo "-- $t --"
   if node "tools/$t"; then

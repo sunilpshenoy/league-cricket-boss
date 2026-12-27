@@ -14733,6 +14733,14 @@ You and your squad against the world. This is what you were built for.`,
             lineHeight: 1.6
           },
           children: ["3 seasons \xB7 Fictional squads \xB7 Interactive matches", (0, a.jsx)("br", {}), "Coach Points \xB7 International Champions League"]
+        }), (0, a.jsx)("div", {
+          style: {
+            color: s.gold,
+            fontSize: 10,
+            letterSpacing: 1,
+            marginBottom: 14
+          },
+          children: "BUILD 2026-12-27-A \xB7 chases and Sim All fixed"
         }), (0, a.jsx)("button", {
           style: {
             ...y.btn(`linear-gradient(135deg,${s.gold},#E8870A)`, "#000"),
@@ -25282,7 +25290,10 @@ You and your squad against the world. This is what you were built for.`,
         },
         onUpdateResults: (S, U) => G(j => ({
           ...j,
-          [S]: U
+          [S]: {
+            ...j?.[S],
+            ...U
+          }
         })),
         onPlayMatch: (S, U, j, ee) => {
           let oe = U === "IPL_CHAMP" ? i : U,
