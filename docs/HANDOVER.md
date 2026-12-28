@@ -4,6 +4,19 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 
 ---
 
+> **2027 players (28 December 2026).** Both games offer a 2027 list (249 players) beside the
+> 2026 list. The 2027 list is `look/roster27.js`, shared by both builds. Multiplayer keeps the
+> host's choice in `meta.year`; single player keeps it in the save as `year`. Nothing stored
+> means 2026, so older games and saves are unchanged. Squads, prices, overseas flags, captains
+> and coaches come from the official 2027 squad lists (December 2026); names are altered and
+> ratings are estimates (existing ratings nudged by 2024-26 records). Prices of strong players
+> sold cheaply are raised in the list so that computer teams bid sensibly. With more players
+> than places, single-player computer teams skip players rated under 70 until squads are filled
+> at the end. Tests: `tools/test_roster27.js`, `tools/e2e/years.js`, and `YEAR=2026` or
+> `YEAR=2027` in front of any other test or playthrough.
+> Single player also had a freeze: if the only regular bowler with overs left had just bowled,
+> nobody could be picked. `bowlChoices` now offers the other players (`tools/test_sp_bowlers.js`).
+>
 > **Updated 27 December 2026.** The multiplayer match engine, season, playoffs and
 > awards were rebuilt. Where the older notes below disagree with this box, this box wins.
 >

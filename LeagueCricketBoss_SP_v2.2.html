@@ -11364,6 +11364,12 @@ Error generating stack: ` + l.message + `
     } : n)
   }
 
+  // Who may bowl the next over. Nobody bowls two in a row, so when the only regular
+  // bowler with overs left has just bowled, the other players are offered instead.
+  function bowlChoices(xi, overs, last) {
+    return sd(xi.filter(p => p.name !== last), overs)
+  }
+
   function sd(e, t) {
     let n = new Set,
       l = [];
@@ -18338,7 +18344,7 @@ function mv({playerTeamId:e,
       playerBowls: Oe,
       impactUsed: Ve,
       phase: ot
-    } = te, wn = sd(te.bowlXI, Se).filter(O => O.name !== te.currentBowler?.name), pn = V1(te.bowlXI, Se), da = te.order.slice(te.nextBatIdx).filter(O => O.name !== I?.name && O.name !== J?.name), Wt = te.bowlXI.filter(O => (Se[O.name] || 0) === 0 && O.name !== I?.name && O.name !== J?.name), Nn = q - 1, _l = Nn > 0 ? (it / Nn).toFixed(2) : "0.00", gi = Math.max(0, (21 - q) * 6), hi = G ? Math.max(0, G - it) : null, mr = hi !== null && gi > 0 ? (hi * 6 / gi).toFixed(2) : null, zo = F ? f.short : c.short;
+    } = te, wn = bowlChoices(te.bowlXI, Se, te.currentBowler?.name), pn = V1(te.bowlXI, Se), da = te.order.slice(te.nextBatIdx).filter(O => O.name !== I?.name && O.name !== J?.name), Wt = te.bowlXI.filter(O => (Se[O.name] || 0) === 0 && O.name !== I?.name && O.name !== J?.name), Nn = q - 1, _l = Nn > 0 ? (it / Nn).toFixed(2) : "0.00", gi = Math.max(0, (21 - q) * 6), hi = G ? Math.max(0, G - it) : null, mr = hi !== null && gi > 0 ? (hi * 6 / gi).toFixed(2) : null, zo = F ? f.short : c.short;
     return (0, a.jsxs)("div", {
       style: {
         ...y.app,
