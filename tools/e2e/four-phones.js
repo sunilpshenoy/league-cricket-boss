@@ -1,0 +1,21 @@
+// Four people, two head-to-head matches running at the same time.
+const C=require('./common'),L=require('./lib');C.run('four-phones',5840,async(b,port,log,ok)=>{
+const T=['Mumbai','Chennai','Kolkata','Delhi'],N=['Ann','Bob','Cat','Dan'];const ps=[];for(const i of[0,1,2,3]){const x=await L.phone(b,port,'uid'+N[i]);x.on('dialog',d=>d.accept());ps.push(x)}
+const code=await L.host(ps[0],T[0],N[0]);for(const i of[1,2,3])await L.join(ps[i],code,T[i],N[i]);await C.toSeason(ps);
+const [ann,bob,cat,dan]=ps;const pair=(d,x,y)=>Object.values(d.fixtures).filter(f=>!f.result&&[f.home,f.away].includes(x)&&[f.home,f.away].includes(y)).sort((a,b)=>a.id-b.id)[0];
+let d=await L.db(port);const f1=pair(d,'MUM','CHN'),f2=pair(d,'KOL','DEL');ok(f1&&f2,'the schedule has both meetings');
+// tap the button that belongs to that fixture
+const open=async(p,team,f)=>{for(let i=0;i<30;i++){const l=p.locator('#root button:enabled',{hasText:/Start H2H|Play H2H/});const n=await l.count();for(let k=0;k<n;k++){await l.nth(k).click();await p.waitForTimeout(500);const id=(await L.db(port)).live?.[team];if(id==='f'+f.id)return;if(id)for(const t of Object.keys((await L.db(port)).live))await L.set(ps[0],`sessions/${code}/live`,{[t]:null})}await p.waitForTimeout(100)}throw Error('no button for fixture '+f.id)};
+await open(ann,'MUM',f1);await open(cat,'KOL',f2);d=await L.db(port);ok(d.live.MUM==='f'+f1.id&&d.live.CHN===d.live.MUM&&d.live.KOL==='f'+f2.id&&d.live.DEL===d.live.KOL,'each pair is in its own match',JSON.stringify(d.live));
+const start=async(x,y)=>{const s=await Promise.race([L.wait(x,/What will you do/).then(()=>x),L.wait(y,/What will you do/).then(()=>y)].map(q=>q.catch(()=>new Promise(()=>{}))));await L.click(s,'Bat First');await Promise.all([L.xi(x),L.xi(y)])};await Promise.all([start(ann,bob),start(cat,dan)]);
+const bl=m=>m.inn1.overs*6+(m.inn1.curBallInOver||0);const get=async f=>(await L.db(port)).matches['f'+f.id];
+const ball=async(x,y)=>{let bat=null;for(let i=0;i<50&&!bat;i++){for(const p of[x,y])if(/Choose your shot/i.test(await L.txt(p)))bat=p;if(!bat)await x.waitForTimeout(100)}const bowl=bat===x?y:x;await L.click(bat,'Balanced');const t=await L.wait(bowl,/Pick bowler|this ball.s delivery/i);if(/Pick bowler/i.test(t)){await bowl.locator('button',{hasText:'BWL'}).first().click();await L.wait(bowl,/this ball.s delivery/i)}await bowl.locator('button',{hasText:/Yorker|Seam|Tossed|Flat|Arm/}).first().click();await x.waitForTimeout(200)};
+// one match plays 7 balls while the other plays 3
+await Promise.all([(async()=>{for(let i=0;i<7;i++)await ball(ann,bob)})(),(async()=>{for(let i=0;i<3;i++)await ball(cat,dan)})()]);const a=bl(await get(f1)),c=bl(await get(f2));ok(a===7&&c===3,'7 balls in one, 3 in the other: neither moves the other on',a+' '+c);
+// first match finishes; the second must be untouched
+const before=JSON.stringify(await get(f2));await L.click(ann,'Quick Sim');await L.click(bob,'Quick Sim');for(const p of[ann,bob]){await L.wait(p,/Match Over|YOU WON|Match Tied/,60000);await L.click(p,'Continue to Season');await L.wait(p,/MY FIXTURES/)}
+d=await L.db(port);const done=()=>Object.values(d.fixtures).filter(f=>f.result);ok(done().length===1&&done()[0].id===f1.id,'the first result is saved on its own');ok(JSON.stringify(d.matches['f'+f2.id])===before,'the other match is exactly as it was');ok(/INNINGS/.test(await L.txt(cat))&&/INNINGS/.test(await L.txt(dan)),'Cat and Dan are still playing');
+await ball(cat,dan);ok(bl(await get(f2))===4,'the second match carries on');
+await L.click(cat,'Quick Sim');await L.click(dan,'Quick Sim');for(const p of[cat,dan]){await L.wait(p,/Match Over|YOU WON|Match Tied/,60000);await L.click(p,'Continue to Season');await L.wait(p,/MY FIXTURES/)}
+d=await L.db(port);ok(done().length===2,'both results saved');const st=[];for(const p of ps){await p.locator('button',{hasText:/Table|Standings/i}).first().click();await p.waitForTimeout(300);st.push((await L.txt(p)).replace(/\s+/g,' ').split(/POINTS TABLE/i)[1])}
+ok(st.every(s=>s&&s===st[0])&&(st[0].match(/1P 1W/g)||[]).length===2,'all four phones show the same table',st.join(' || ').slice(0,500));log(st[0].slice(0,260));ok(ps.every(p=>!p.errs.length),'no errors',ps.map(p=>p.errs).join())},100000);
