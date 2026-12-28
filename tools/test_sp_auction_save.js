@@ -2,7 +2,7 @@
 // resuming a Season 2 or 3 auction after a reload reset the career to Season 1.
 // (Full reload playthroughs: tools/e2e/sp-auction-reload.js)
 const fs = require("fs"), path = require("path");
-const src = fs.readFileSync(process.argv[2] || path.join(__dirname, "../LeagueCricketBoss_SP_v2.2.html"), "utf8");
+const src = require("./sp_code.js").read(process.argv[2]);
 let bad = 0; const ok = (t, ...need) => { const c = need.every(x => src.includes(x)); if (!c) bad++; console.log((c ? "ok    " : "WRONG ") + t) };
 ok("each auction save includes the career", "by({career:lcbCareer&&lcbCareer(),playerTeamId:e,", "lcbCareer:()=>({...Nn(),prev:lcbPrev})");
 ok("the auction saves itself at every player and at the end", "q.idx=N,X();", "X(),fe(!1),R(!0)");

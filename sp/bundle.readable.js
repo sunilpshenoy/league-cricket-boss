@@ -9544,8 +9544,8 @@ Error generating stack: ` + l.message + `
       MUM: {
         name: "Mumbai",
         short: "MUM",
-        color: "#1A6BB5",
-        dark: "#001C38",
+        color: "#4AA3FF",
+        dark: "#0B57B8",
         captain: "Hardik Pandey",
         ground: "Mumbai Central Ground",
         city: "Mumbai",
@@ -9579,8 +9579,8 @@ Error generating stack: ` + l.message + `
       CHN: {
         name: "Chennai",
         short: "CHN",
-        color: "#D4B000",
-        dark: "#3A2C00",
+        color: "#FFC82E",
+        dark: "#D98200",
         captain: "Ruturaj Gaikwaad",
         ground: "Chennai Cricket Ground",
         city: "Chennai",
@@ -9614,8 +9614,8 @@ Error generating stack: ` + l.message + `
       BNG: {
         name: "Bengaluru",
         short: "BNG",
-        color: "#C41E28",
-        dark: "#3A0002",
+        color: "#FF5964",
+        dark: "#A50F26",
         captain: "Rajat Patidaar",
         ground: "Bengaluru Cricket Ground",
         city: "Bengaluru",
@@ -9649,8 +9649,8 @@ Error generating stack: ` + l.message + `
       GJ: {
         name: "Gujarat",
         short: "GJ",
-        color: "#2E3B5E",
-        dark: "#0A0E20",
+        color: "#3CC0DE",
+        dark: "#14617F",
         captain: "Shubhman Gill",
         ground: "Gujarat International Ground",
         city: "Gujarat",
@@ -9684,8 +9684,8 @@ Error generating stack: ` + l.message + `
       KOL: {
         name: "Kolkata",
         short: "KOL",
-        color: "#432268",
-        dark: "#1C0A30",
+        color: "#B983FF",
+        dark: "#5F2BA0",
         captain: "Ajinkya Raahane",
         ground: "Kolkata Cricket Ground",
         city: "Kolkata",
@@ -9719,8 +9719,8 @@ Error generating stack: ` + l.message + `
       DEL: {
         name: "Delhi",
         short: "DEL",
-        color: "#1E50B0",
-        dark: "#061430",
+        color: "#6C96FF",
+        dark: "#D8323C",
         captain: "Axar Patell",
         ground: "Delhi Cricket Ground",
         city: "Delhi",
@@ -9754,8 +9754,8 @@ Error generating stack: ` + l.message + `
       LKO: {
         name: "Lucknow",
         short: "LKO",
-        color: "#B01E52",
-        dark: "#38001C",
+        color: "#74E3F5",
+        dark: "#1788B0",
         captain: "Rishabh Paant",
         ground: "Lucknow Cricket Ground",
         city: "Lucknow",
@@ -9789,8 +9789,8 @@ Error generating stack: ` + l.message + `
       PJB: {
         name: "Punjab",
         short: "PJB",
-        color: "#C01C20",
-        dark: "#3A0002",
+        color: "#FF7A86",
+        dark: "#B8142B",
         captain: "Shreyas Aiyer",
         ground: "Punjab Cricket Ground",
         city: "Punjab",
@@ -9824,8 +9824,8 @@ Error generating stack: ` + l.message + `
       RJN: {
         name: "Rajasthan",
         short: "RJN",
-        color: "#2E52B8",
-        dark: "#0E1C40",
+        color: "#FF7DB8",
+        dark: "#C22673",
         captain: "Riyan Paarag",
         ground: "Rajasthan Cricket Ground",
         city: "Rajasthan",
@@ -9859,8 +9859,8 @@ Error generating stack: ` + l.message + `
       HYD: {
         name: "Hyderabad",
         short: "HYD",
-        color: "#E8641E",
-        dark: "#3A1600",
+        color: "#FF9345",
+        dark: "#C94A00",
         captain: "Pat Cummans",
         ground: "Hyderabad Cricket Ground",
         city: "Hyderabad",
@@ -10025,7 +10025,7 @@ Error generating stack: ` + l.message + `
       short: "SCO",
       league: "Australia League",
       country: "Australia",
-      color: "#FF6B00",
+      color: "#FF8A33",
       dark: "#8B3000",
       ground: "Perth Cricket Ground",
       city: "Perth",
@@ -10054,7 +10054,7 @@ Error generating stack: ` + l.message + `
       short: "SEC",
       league: "South Africa League",
       country: "South Africa",
-      color: "#FF4500",
+      color: "#FF7A4D",
       dark: "#8B1A00",
       ground: "Cape Town Cricket Ground",
       city: "Gqeberha",
@@ -10112,7 +10112,7 @@ Error generating stack: ` + l.message + `
       short: "DVI",
       league: "UAE League",
       country: "UAE",
-      color: "#C0392B",
+      color: "#FF7A6B",
       dark: "#6B1A13",
       ground: "Sharjah International Ground",
       city: "Sharjah",
@@ -10141,7 +10141,7 @@ Error generating stack: ` + l.message + `
       short: "TKR",
       league: "West Indies League",
       country: "West Indies",
-      color: "#7B2D8B",
+      color: "#D98BEA",
       dark: "#3D1245",
       ground: "Trinidad Cricket Ground",
       city: "Port of Spain",
@@ -10170,7 +10170,7 @@ Error generating stack: ` + l.message + `
       short: "MINY",
       league: "USA League",
       country: "USA",
-      color: "#006DB7",
+      color: "#5CC0FF",
       dark: "#003A66",
       ground: "New York Cricket Ground",
       city: "New York",
@@ -11627,155 +11627,158 @@ Error generating stack: ` + l.message + `
     }
   }
   var s = {
-      bg: "#05070E",
-      card: "#0C1422",
-      cardHi: "#111C30",
-      border: "#1A2840",
-      borderHi: "#243650",
-      gold: "#F5A623",
-      goldDim: "#B87B10",
-      green: "#0FD99A",
+      bg: "#1D1030",
+      card: "#3A2180",
+      cardHi: "#4B2E9E",
+      border: "#1D1030",
+      borderHi: "#1D1030",
+      gold: "#FFC83D",
+      goldDim: "#FF9A3D",
+      green: "#6BE585",
       greenDim: "#0A9E70",
-      red: "#FF4D4D",
+      red: "#FF8080",
       redDim: "#B52A2A",
-      blue: "#4F8EF7",
+      blue: "#6CC8FF",
       blueDim: "#2355A8",
-      purple: "#A855F7",
+      purple: "#CFA6FF",
       purpleDim: "#6B21A8",
-      muted: "#546480",
-      text: "#E8EEF8",
-      soft: "#8FA3BF",
-      faint: "#2A3A52"
+      muted: "#C3B2EC",
+      text: "#FFFFFF",
+      soft: "#DDD2F7",
+      faint: "#6C50B8"
     },
     y = {
       app: {
-        fontFamily: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif",
-        background: s.bg,
+        fontFamily: "Baloo,system-ui,sans-serif",
+        fontWeight: 700,
+        lineHeight: 1.25,
         minHeight: "100dvh",
         color: s.text,
         maxWidth: 480,
         margin: "0 auto"
       },
       hdr: {
-        background: "linear-gradient(180deg,#0B1020 0%,#070C18 100%)",
-        padding: "14px 18px 10px",
-        borderBottom: `1px solid ${s.border}`,
+        background: "linear-gradient(180deg,#4B2E9E,#2F1A70)",
+        padding: "12px 16px 10px",
+        borderBottom: `4px solid ${s.border}`,
         position: "sticky",
         top: 0,
-        zIndex: 20,
-        backdropFilter: "blur(8px)"
+        zIndex: 20
       },
       card: {
         background: `linear-gradient(145deg,${s.cardHi},${s.card})`,
-        border: `1px solid ${s.border}`,
-        borderRadius: 16,
+        border: `3px solid ${s.border}`,
+        borderRadius: 20,
+        boxShadow: `0 5px 0 ${s.border}`,
         padding: 14,
-        marginBottom: 10,
-        boxShadow: "0 2px 12px rgba(0,0,0,.35)"
+        marginBottom: 14
       },
       cardGlow: e => ({
-        background: `linear-gradient(145deg,${e}14,${s.card})`,
-        border: `1px solid ${e}44`,
-        borderRadius: 16,
+        background: `linear-gradient(145deg,${e}30,${s.card})`,
+        backgroundColor: s.card,
+        border: `3px solid ${s.border}`,
+        borderRadius: 20,
+        boxShadow: `0 5px 0 ${s.border}`,
         padding: 14,
-        marginBottom: 10,
-        boxShadow: `0 2px 20px ${e}20`
+        marginBottom: 14
       }),
-      btn: (e, t, n = 1) => ({
-        display: "block",
-        width: "100%",
-        padding: "13px 18px",
-        borderRadius: 12,
-        border: "none",
-        cursor: n < 1 ? "not-allowed" : "pointer",
-        fontSize: 16,
-        fontWeight: 700,
-        fontFamily: "inherit",
-        letterSpacing: .6,
-        transition: "all .18s",
-        background: e,
-        color: t,
-        opacity: n,
-        boxShadow: n === 1 && e.includes("gradient") ? "0 4px 16px rgba(0,0,0,.4)" : "none"
-      }),
+      // One chunky button everywhere. The first palette colour in e picks its paint;
+      // anything else (cards, greys) becomes the cream secondary button.
+      btn: (e, t, n = 1) => {
+        const l = [["#E2382D", "#fff", s.red], ["#FFC83D", s.bg, s.gold + ",", "#F4A200", "#F5A623"], ["#5FD86A", s.bg, s.green, "#059669"], ["#5CC8FF", s.bg, s.blue, "#3B82F6"], ["#B68CFF", s.bg, s.purple, "#A855F7"]].find(i => i.slice(2).some(o => e.includes(o)) || e === i[0]),
+          i = !l && /^linear/.test(e) && (e.match(/#[0-9a-fA-F]{6}/) || [])[0];
+        return {
+          display: "block",
+          width: "100%",
+          padding: "11px 16px",
+          borderRadius: 16,
+          border: `3px solid ${s.border}`,
+          boxShadow: `0 5px 0 ${s.border},inset 0 4px 0 #ffffff55`,
+          cursor: n < 1 ? "not-allowed" : "pointer",
+          fontSize: 18,
+          fontWeight: 400,
+          lineHeight: 1.15,
+          fontFamily: "Lilita,Baloo,system-ui",
+          background: l ? l[0] : i || "#FFF4D9",
+          color: l ? l[1] : s.bg,
+          filter: n < 1 ? "saturate(.4) brightness(.82)" : "none",
+          marginBottom: 5
+        }
+      },
       tag: e => ({
-        background: e + "28",
+        background: e + "33",
         color: e,
-        border: `1px solid ${e}55`,
-        borderRadius: 8,
-        padding: "3px 10px",
-        fontSize: 12,
+        border: `2px solid ${e}88`,
+        borderRadius: 9,
+        padding: "2px 9px",
+        fontSize: 13,
         fontWeight: 700,
-        display: "inline-block",
-        letterSpacing: .3
+        display: "inline-block"
       }),
       label: {
-        fontSize: 10,
-        letterSpacing: 2.5,
+        fontSize: 12,
+        letterSpacing: 1.2,
         color: s.muted,
         fontWeight: 700,
         textTransform: "uppercase"
       },
       overCard: {
-        background: "linear-gradient(145deg,#0E1A28,#0B1320)",
-        border: `1px solid ${s.border}`,
-        borderRadius: 12,
-        padding: "10px 12px",
-        marginBottom: 7,
-        boxShadow: "0 1px 8px rgba(0,0,0,.3)"
+        background: `linear-gradient(145deg,${s.cardHi},${s.card})`,
+        border: `3px solid ${s.border}`,
+        borderRadius: 16,
+        padding: "9px 11px",
+        marginBottom: 9,
+        boxShadow: `0 4px 0 ${s.border}`
       },
-      ballChip: e => {
-        let t = e === "W" ? s.red : e === "6" ? s.gold : e === "4" ? s.green : e === "\xB7" ? s.faint : s.soft;
-        return {
-          width: 28,
-          height: 28,
-          borderRadius: 8,
-          background: t + "2A",
-          border: `1.5px solid ${t}66`,
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: 13,
-          fontWeight: 700,
-          color: t,
-          boxShadow: `0 0 6px ${t}22`
-        }
-      },
+      ballChip: e => ({
+        width: 29,
+        height: 29,
+        borderRadius: "50%",
+        background: { W: "#E2382D", 6: "#FFC83D", 4: "#4FC3FF" }[e] || "#FFF4D9",
+        border: `3px solid ${s.border}`,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: 15,
+        fontWeight: 400,
+        fontFamily: "Lilita,Baloo,system-ui",
+        color: e === "W" ? "#fff" : s.bg
+      }),
       modal: {
         position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        background: "rgba(0,0,0,.88)",
+        inset: 0,
+        background: "#1D1030CC",
         zIndex: 100,
         display: "flex",
         alignItems: "flex-end",
         justifyContent: "center"
       },
       modalBox: {
-        background: "linear-gradient(180deg,#0F1A2A,#0A1220)",
-        borderTop: `2px solid ${s.borderHi}`,
-        borderRadius: "22px 22px 0 0",
-        padding: 20,
+        background: "linear-gradient(180deg,#56268C,#2F1A70)",
+        border: `4px solid ${s.border}`,
+        borderBottom: "none",
+        borderRadius: "26px 26px 0 0",
+        padding: 16,
         width: "100%",
         maxWidth: 480,
-        maxHeight: "80vh",
+        maxHeight: "86dvh",
         overflowY: "auto"
       },
       divider: {
-        height: 1,
-        background: `linear-gradient(90deg,transparent,${s.border},transparent)`,
+        height: 3,
+        borderRadius: 2,
+        background: s.border,
         margin: "10px 0"
       },
       statBox: {
         background: s.card,
-        border: `1px solid ${s.border}`,
-        borderRadius: 12,
-        padding: "10px 14px",
+        border: `3px solid ${s.border}`,
+        borderRadius: 14,
+        padding: "9px 12px",
         textAlign: "center"
       }
     };
+  // @LOOK-CODE@
 
   function Ao(e) {
     return {
@@ -11792,38 +11795,7 @@ Error generating stack: ` + l.message + `
     } [e] || "\u{1F3CF}"
   }
 
-  function lt({
-    id: e,
-    size: t = 34,
-    ring: n = !1
-  }) {
-    let l = M[e];
-    if (!l) return null;
-    let i = Math.max(9, Math.round(t * .32));
-    return (0, a.jsx)("div", {
-      style: {
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: `2px ${Math.round(t*.28)}px`,
-        borderRadius: 6,
-        flexShrink: 0,
-        background: `${l.color}1A`,
-        border: `1.5px solid ${l.color}${n?"CC":"55"}`,
-        boxShadow: n ? `0 0 8px ${l.color}66` : void 0
-      },
-      children: (0, a.jsx)("span", {
-        style: {
-          fontSize: i,
-          fontWeight: 800,
-          color: l.color,
-          letterSpacing: .5,
-          fontFamily: "system-ui,-apple-system,sans-serif"
-        },
-        children: l.short
-      })
-    })
-  }
+  const lt = LCB.Crest;
 
   function gv({
     teamId: e,
@@ -11912,7 +11884,8 @@ You and your squad against the world. This is what you were built for.`,
         }), (0, a.jsx)("div", {
           style: {
             fontSize: 24,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.gold,
             marginBottom: 16,
             lineHeight: 1.3,
@@ -11946,7 +11919,6 @@ You and your squad against the world. This is what you were built for.`,
             ...y.btn(`linear-gradient(135deg,${s.gold},${s.goldDim})`, "#000"),
             fontSize: 18,
             letterSpacing: .5,
-            boxShadow: `0 8px 32px ${s.gold}44`
           },
           onClick: t,
           children: "\u{1F3CF} Begin Season 1 \u2192"
@@ -12001,14 +11973,14 @@ You and your squad against the world. This is what you were built for.`,
         style: {
           ...y.hdr,
           background: `linear-gradient(180deg,${s.card},${s.bg})`,
-          borderBottom: `1px solid ${s.border}`,
+          borderBottom: `2px solid ${s.border}`,
           textAlign: "center",
           padding: "20px 18px 16px"
         },
         children: [(0, a.jsx)("div", {
           style: {
-            fontSize: 11,
-            letterSpacing: 3,
+            fontSize: 13,
+            letterSpacing: 1,
             color: s.muted,
             fontWeight: 700
           },
@@ -12016,7 +11988,8 @@ You and your squad against the world. This is what you were built for.`,
         }), (0, a.jsx)("div", {
           style: {
             fontSize: 22,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.text,
             marginTop: 4
           },
@@ -12044,7 +12017,8 @@ You and your squad against the world. This is what you were built for.`,
           }), (0, a.jsxs)("div", {
             style: {
               fontSize: 32,
-              fontWeight: 800,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: l >= 2 ? s.gold : l === 1 ? s.soft : s.muted
             },
             children: [l, " / 3 T20L", l !== 1 ? "s" : "", " won"]
@@ -12145,7 +12119,7 @@ You and your squad against the world. This is what you were built for.`,
       }), (0, a.jsx)("div", {
         style: {
           padding: "16px 18px 24px",
-          borderTop: `1px solid ${s.border}`
+          borderTop: `3px solid ${s.border}`
         },
         children: (0, a.jsx)("button", {
           style: {
@@ -12217,7 +12191,7 @@ You and your squad against the world. This is what you were built for.`,
       children: [(0, a.jsxs)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(180deg,${f.color}28,#07090F)`,
+          background: `linear-gradient(180deg,${f.color}28,#2F1A70)`,
           borderBottom: `1px solid ${f.color}55`,
           flexShrink: 0
         },
@@ -12259,7 +12233,8 @@ You and your squad against the world. This is what you were built for.`,
             }), (0, a.jsxs)("div", {
               style: {
                 fontSize: 17,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: f.color,
                 marginTop: 1
               },
@@ -12272,9 +12247,9 @@ You and your squad against the world. This is what you were built for.`,
             },
             children: [(0, a.jsx)("div", {
               style: {
-                fontSize: 9,
+                fontSize: 11.5,
                 color: s.muted,
-                letterSpacing: 1.5
+                letterSpacing: 1
               },
               children: "BOARD TONE"
             }), (0, a.jsxs)("div", {
@@ -12320,23 +12295,24 @@ You and your squad against the world. This is what you were built for.`,
           }), (0, a.jsxs)("div", {
             children: [(0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted,
-                letterSpacing: 1.5,
+                letterSpacing: 1,
                 fontWeight: 600
               },
               children: w.title.toUpperCase()
             }), (0, a.jsx)("div", {
               style: {
                 fontSize: 16,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.text,
                 marginTop: 2
               },
               children: w.name
             }), (0, a.jsxs)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: b,
                 marginTop: 2,
                 fontWeight: 600
@@ -12356,7 +12332,8 @@ You and your squad against the world. This is what you were built for.`,
           children: [(0, a.jsxs)("div", {
             style: {
               fontSize: 17,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: b,
               lineHeight: 1.4,
               marginBottom: 12,
@@ -12399,7 +12376,7 @@ You and your squad against the world. This is what you were built for.`,
             style: {
               textAlign: "right",
               marginTop: 6,
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted
             },
             children: ["\u2014 ", w.title, ", ", f.name]
@@ -12422,7 +12399,8 @@ You and your squad against the world. This is what you were built for.`,
             }), (0, a.jsxs)("div", {
               style: {
                 fontSize: 16,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: R >= 70 ? s.green : R >= 45 ? s.gold : s.red
               },
               children: [R, "%"]
@@ -12462,7 +12440,7 @@ You and your squad against the world. This is what you were built for.`,
               display: "flex",
               justifyContent: "space-between",
               marginTop: 4,
-              fontSize: 9,
+              fontSize: 11.5,
               color: s.muted
             },
             children: [(0, a.jsx)("span", {
@@ -12566,7 +12544,7 @@ You and your squad against the world. This is what you were built for.`,
               icon: "\u{1F30D}",
               label: "ICL Qualification",
               detail: "Win this T20L \u2014 second title qualifies you for the International Champions League",
-              col: "#A855F7"
+              col: "#CFA6FF"
             }), t === 3 && C.push({
               icon: "\u{1F4DD}",
               label: "Contract season",
@@ -12595,7 +12573,7 @@ You and your squad against the world. This is what you were built for.`,
                   children: H.label
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.muted
                   },
                   children: H.detail
@@ -12607,16 +12585,19 @@ You and your squad against the world. This is what you were built for.`,
       }), (0, a.jsx)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0,
-          background: s.bg
+          background: "#2F1A70"
         },
         children: (0, a.jsx)("button", {
           style: {
             ...y.btn(`linear-gradient(135deg,${f.color},${f.dark})`, "#fff"),
             fontSize: 16,
             letterSpacing: .5,
-            boxShadow: `0 4px 20px ${f.color}44`
           },
           onClick: o,
           children: "Understood. Let's get to work \u2192"
@@ -12650,7 +12631,7 @@ You and your squad against the world. This is what you were built for.`,
           fontWeight: 800,
           color: l,
           letterSpacing: .5,
-          fontFamily: "system-ui,-apple-system,sans-serif"
+          fontFamily: "Baloo,system-ui"
         },
         children: n.short
       })
@@ -12708,7 +12689,7 @@ You and your squad against the world. This is what you were built for.`,
               children: c ? `${l.name} (You)` : g.name
             }), (0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted
               },
               children: c ? "League Champions" : g.league + " \xB7 " + g.country
@@ -12737,7 +12718,7 @@ You and your squad against the world. This is what you were built for.`,
       children: [(0, a.jsxs)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(180deg,${s.gold}44,#07090F)`,
+          background: `linear-gradient(180deg,${s.gold}44,#2F1A70)`,
           borderBottom: `1px solid ${s.gold}88`,
           flexShrink: 0,
           textAlign: "center",
@@ -12745,8 +12726,8 @@ You and your squad against the world. This is what you were built for.`,
         },
         children: [(0, a.jsx)("div", {
           style: {
-            fontSize: 11,
-            letterSpacing: 3,
+            fontSize: 13,
+            letterSpacing: 1,
             color: s.gold,
             fontWeight: 700,
             marginBottom: 6
@@ -12778,7 +12759,8 @@ You and your squad against the world. This is what you were built for.`,
         }), (0, a.jsx)("div", {
           style: {
             fontSize: 20,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.gold,
             letterSpacing: .5
           },
@@ -12885,7 +12867,7 @@ You and your squad against the world. This is what you were built for.`,
               children: f.player
             }), (0, a.jsxs)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted
               },
               children: ["Stays with you \xB7 ", f.short, " replaced him"]
@@ -12918,7 +12900,11 @@ You and your squad against the world. This is what you were built for.`,
       }), (0, a.jsx)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0
         },
         children: (0, a.jsx)("button", {
@@ -12926,7 +12912,6 @@ You and your squad against the world. This is what you were built for.`,
             ...y.btn(`linear-gradient(135deg,${s.gold},${s.goldDim})`, "#000"),
             fontSize: 17,
             letterSpacing: .5,
-            boxShadow: `0 6px 24px ${s.gold}44`
           },
           onClick: n,
           children: "\u{1F30D} Begin International Champions League \u2192"
@@ -13050,7 +13035,7 @@ function mv({playerTeamId:e,
       children: [(0, a.jsxs)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(180deg,${s.gold}22,#07090F)`,
+          background: `linear-gradient(180deg,${s.gold}22,#2F1A70)`,
           borderBottom: `1px solid ${s.gold}55`,
           flexShrink: 0
         },
@@ -13067,7 +13052,8 @@ function mv({playerTeamId:e,
             }), (0, a.jsxs)("div", {
               style: {
                 fontSize: 17,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold,
                 marginTop: 1
               },
@@ -13143,7 +13129,7 @@ function mv({playerTeamId:e,
                     },
                     children: [(0, a.jsx)("span", {
                       style: {
-                        fontSize: 11,
+                        fontSize: 13,
                         color: C ? s.green : s.muted,
                         width: 16,
                         fontWeight: C ? 700 : 400
@@ -13197,14 +13183,14 @@ function mv({playerTeamId:e,
                 let [C, H] = m[0], $ = `${C}_${H}`, W = (n[T] || {})[$], Y = f(C), K = f(H), re = C === e || H === e || C === "IPL_CHAMP" || H === "IPL_CHAMP", V = !!W;
                 return (0, a.jsxs)("div", {
                   style: {
-                    borderTop: `1px solid ${s.border}`,
+                    borderTop: `3px solid ${s.border}`,
                     padding: "6px 0"
                   },
                   children: [(0, a.jsxs)("div", {
                     style: {
-                      fontSize: 9,
-                      letterSpacing: 1.5,
-                      color: V ? s.faint : re ? s.green : s.muted,
+                      fontSize: 11.5,
+                      letterSpacing: 1,
+                      color: V ? s.muted : re ? s.green : s.muted,
                       fontWeight: 700,
                       marginBottom: 3
                     },
@@ -13225,8 +13211,8 @@ function mv({playerTeamId:e,
                       children: Y.name || Y.short
                     }), (0, a.jsx)("span", {
                       style: {
-                        color: s.faint,
-                        fontSize: 10
+                        color: s.muted,
+                        fontSize: 12
                       },
                       children: "vs"
                     }), (0, a.jsx)("span", {
@@ -13244,7 +13230,7 @@ function mv({playerTeamId:e,
                       },
                       children: W ? (0, a.jsx)("span", {
                         style: {
-                          fontSize: 10,
+                          fontSize: 12,
                           color: s.soft
                         },
                         children: W.result && W.winner ? (f(W.winner)?.name || W.winner) + " \u2713" : W.result || "Result pending"
@@ -13256,7 +13242,7 @@ function mv({playerTeamId:e,
                           borderRadius: 6,
                           color: "#fff",
                           padding: "3px 10px",
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: 700,
                           cursor: "pointer"
                         },
@@ -13269,7 +13255,7 @@ function mv({playerTeamId:e,
                           borderRadius: 6,
                           color: s.blue,
                           padding: "3px 8px",
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: 700,
                           cursor: "pointer"
                         },
@@ -13278,7 +13264,7 @@ function mv({playerTeamId:e,
                     })]
                   }), W?.mom && (0, a.jsxs)("div", {
                     style: {
-                      fontSize: 10,
+                      fontSize: 12,
                       color: s.gold,
                       marginTop: 2
                     },
@@ -13336,7 +13322,11 @@ function mv({playerTeamId:e,
       }), b && (0, a.jsx)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0
         },
         children: (0, a.jsx)("button", {
@@ -13429,7 +13419,7 @@ function mv({playerTeamId:e,
       children: [(0, a.jsx)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(180deg,${s.gold}22,#07090F)`,
+          background: `linear-gradient(180deg,${s.gold}22,#2F1A70)`,
           borderBottom: `1px solid ${s.gold}55`,
           flexShrink: 0
         },
@@ -13446,7 +13436,8 @@ function mv({playerTeamId:e,
             }), (0, a.jsx)("div", {
               style: {
                 fontSize: 18,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold,
                 marginTop: 1
               },
@@ -13525,7 +13516,7 @@ function mv({playerTeamId:e,
             style: {
               ...y.card,
               marginBottom: 12,
-              border: `1.5px solid ${A.winner?s.gold+"44":s.border}`
+              border: `3px solid ${A.winner?s.gold+"44":s.border}`
             },
             children: [(0, a.jsx)("div", {
               style: {
@@ -13536,7 +13527,7 @@ function mv({playerTeamId:e,
               children: h
             }), (0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted,
                 marginBottom: 10
               },
@@ -13568,7 +13559,7 @@ function mv({playerTeamId:e,
                   children: p.isIPL ? `${p.name||p.short} \u2B50` : p.name || p.short
                 }), A.winner && (0, a.jsx)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     marginTop: 2,
                     color: A.winner === p.id || A.winner === e && p.isIPL ? s.green : s.red,
                     fontWeight: 600
@@ -13590,7 +13581,7 @@ function mv({playerTeamId:e,
                 color: s.soft,
                 textAlign: "center",
                 marginTop: 8,
-                borderTop: `1px solid ${s.border}`,
+                borderTop: `3px solid ${s.border}`,
                 paddingTop: 8
               },
               children: [A.result, A.mom && (0, a.jsxs)("div", {
@@ -13658,8 +13649,8 @@ function mv({playerTeamId:e,
               children: "\u{1F3C6}"
             }), (0, a.jsx)("div", {
               style: {
-                fontSize: 10,
-                letterSpacing: 3,
+                fontSize: 12,
+                letterSpacing: 1,
                 color: s.gold,
                 fontWeight: 700,
                 marginBottom: 4
@@ -13667,8 +13658,8 @@ function mv({playerTeamId:e,
               children: "THE GREATEST COACH OF THE GENERATION"
             }), (0, a.jsx)("div", {
               style: {
-                fontSize: 11,
-                letterSpacing: 2,
+                fontSize: 13,
+                letterSpacing: 1,
                 color: s.soft,
                 marginBottom: 8
               },
@@ -13690,7 +13681,8 @@ function mv({playerTeamId:e,
             }), (0, a.jsx)("div", {
               style: {
                 fontSize: 22,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: v ? s.green : s.gold
               },
               children: h?.name || g
@@ -13700,7 +13692,8 @@ function mv({playerTeamId:e,
                   fontSize: 18,
                   color: s.gold,
                   marginTop: 10,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   letterSpacing: .3
                 },
                 children: "\u{1F389} You did it. You are a legend."
@@ -13719,7 +13712,11 @@ function mv({playerTeamId:e,
       }), c && (0, a.jsx)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0
         },
         children: (0, a.jsx)("button", {
@@ -13773,14 +13770,14 @@ function mv({playerTeamId:e,
           children: n || i.name
         }), (0, a.jsx)("span", {
           style: {
-            fontSize: 9,
+            fontSize: 11.5,
             color: s.muted,
             marginLeft: 5
           },
           children: "REP"
         }), (0, a.jsx)("span", {
           style: {
-            fontSize: 11,
+            fontSize: 13,
             color: o,
             marginLeft: 3,
             fontWeight: 700
@@ -13828,7 +13825,7 @@ function mv({playerTeamId:e,
           children: n || i.name
         }), (0, a.jsxs)("div", {
           style: {
-            fontSize: 11,
+            fontSize: 13,
             color: s.muted,
             marginTop: 1
           },
@@ -13842,14 +13839,15 @@ function mv({playerTeamId:e,
         children: [(0, a.jsx)("div", {
           style: {
             fontSize: 22,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: o,
             lineHeight: 1
           },
           children: i.rating
         }), (0, a.jsx)("div", {
           style: {
-            fontSize: 9,
+            fontSize: 11.5,
             color: s.muted,
             letterSpacing: 1
           },
@@ -13900,7 +13898,7 @@ function mv({playerTeamId:e,
         display: "inline-flex",
         flexDirection: "column",
         alignItems: "center",
-        filter: t ? `drop-shadow(0 0 ${12*n}px #F5A62388)` : void 0
+        filter: t ? `drop-shadow(0 0 ${12*n}px #FFC83D88)` : void 0
       },
       children: [(0, a.jsx)("div", {
         style: {
@@ -13908,13 +13906,12 @@ function mv({playerTeamId:e,
           height: 6 * n,
           borderRadius: `${3*n}px ${3*n}px 0 0`,
           background: "linear-gradient(135deg,#FFD700,#E8870A)",
-          boxShadow: `0 0 ${8*n}px #F5A62366`
         }
       }), (0, a.jsxs)("div", {
         style: {
           width: 34 * n,
           height: 28 * n,
-          background: "linear-gradient(160deg,#FFD700 0%,#F5A623 40%,#B8620A 100%)",
+          background: "linear-gradient(160deg,#FFD700 0%,#FFC83D 40%,#B8620A 100%)",
           borderRadius: `${2*n}px ${2*n}px ${5*n}px ${5*n}px`,
           display: "flex",
           alignItems: "center",
@@ -13980,7 +13977,7 @@ function mv({playerTeamId:e,
         display: "inline-flex",
         flexDirection: "column",
         alignItems: "center",
-        filter: t ? `drop-shadow(0 0 ${16*n}px #4F8EF788) drop-shadow(0 0 ${28*n}px #9B59B644)` : void 0
+        filter: t ? `drop-shadow(0 0 ${16*n}px #6CC8FF88) drop-shadow(0 0 ${28*n}px #9B59B644)` : void 0
       },
       children: [(0, a.jsx)("div", {
         style: {
@@ -14001,11 +13998,10 @@ function mv({playerTeamId:e,
           height: 16 * n,
           borderRadius: "50%",
           background: "radial-gradient(circle at 35% 30%,#7EC8E3,#0057A8)",
-          border: `${1.5*n}px solid #4F8EF7`,
+          border: `${1.5*n}px solid #6CC8FF`,
           marginBottom: -2 * n,
           position: "relative",
           zIndex: 1,
-          boxShadow: `0 0 ${8*n}px #4F8EF766`
         },
         children: [(0, a.jsx)("div", {
           style: {
@@ -14032,13 +14028,13 @@ function mv({playerTeamId:e,
         style: {
           width: 44 * n,
           height: 36 * n,
-          background: "linear-gradient(160deg,#C0C0C0 0%,#8892B0 30%,#4F8EF7 60%,#2E4A9B 100%)",
+          background: "linear-gradient(160deg,#C0C0C0 0%,#8892B0 30%,#6CC8FF 60%,#2E4A9B 100%)",
           borderRadius: `${2*n}px ${2*n}px ${6*n}px ${6*n}px`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           position: "relative",
-          boxShadow: `inset -${5*n}px 0 ${10*n}px rgba(0,0,0,.4),inset ${3*n}px 0 ${6*n}px rgba(255,255,255,.25),0 ${4*n}px ${16*n}px #4F8EF744`
+          boxShadow: `inset -${5*n}px 0 ${10*n}px rgba(0,0,0,.4),inset ${3*n}px 0 ${6*n}px rgba(255,255,255,.25),0 ${4*n}px ${16*n}px #6CC8FF44`
         },
         children: [(0, a.jsx)("div", {
           style: {
@@ -14117,7 +14113,7 @@ function mv({playerTeamId:e,
       let [r, u] = (0, D.useState)(null), d = [{
         id: "real",
         icon: "\u{1F3DF}\uFE0F",
-        color: "#F5A623",
+        color: "#FFC83D",
         label: "Real Squads",
         tagline: "Jump straight in",
         flow: ["Pick your city franchise", "Review current squad", "Set your XI", "70-match tournament \u2014 your team plays 14 fixtures", "Playoffs (QF1 \u2192 Eliminator \u2192 QF2 \u2192 Final) \u2192 T20L Champion"],
@@ -14125,7 +14121,7 @@ function mv({playerTeamId:e,
       }, {
         id: "auction",
         icon: "\u{1F528}",
-        color: "#4F8EF7",
+        color: "#6CC8FF",
         label: "Mega Auction",
         tagline: "Build from scratch",
         flow: ["All 180 players go under the hammer", "\u20B9120 Cr purse each \u2014 10 teams bidding", "You vs 9 AI personas (Gal\xE1cticos, Bargain, Need-Driven\u2026)", "Build your dream XI from your squad", "Take it through the full T20L season"],
@@ -14149,20 +14145,20 @@ function mv({playerTeamId:e,
         label: "\u{1F30D}",
         sub: "ICL",
         desc: "Win 2/3 T20Ls to qualify. 8 leagues. The ultimate prize.",
-        col: "#A855F7"
+        col: "#CFA6FF"
       }];
       return (0, a.jsxs)("div", {
         style: {
           height: "100dvh",
           display: "flex",
           flexDirection: "column",
-          background: s.bg,
+          background: "#2F1A70",
           overflowY: "auto"
         },
         children: [(0, a.jsxs)("div", {
           style: {
             padding: "16px 18px 12px",
-            borderBottom: `1px solid ${s.border}`,
+            borderBottom: `2px solid ${s.border}`,
             flexShrink: 0,
             display: "flex",
             alignItems: "center",
@@ -14171,8 +14167,8 @@ function mv({playerTeamId:e,
           children: [(0, a.jsxs)("div", {
             children: [(0, a.jsx)("div", {
               style: {
-                fontSize: 10,
-                letterSpacing: 3,
+                fontSize: 12,
+                letterSpacing: 1,
                 color: s.muted,
                 fontWeight: 700
               },
@@ -14180,7 +14176,8 @@ function mv({playerTeamId:e,
             }), (0, a.jsx)("div", {
               style: {
                 fontSize: 17,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold,
                 marginTop: 2
               },
@@ -14210,7 +14207,7 @@ function mv({playerTeamId:e,
             style: {
               ...y.card,
               marginBottom: 14,
-              background: `linear-gradient(135deg,#0A1030,${s.card})`
+              background: `linear-gradient(135deg,#4B2E9E,${s.card})`
             },
             children: [(0, a.jsx)("div", {
               style: {
@@ -14257,13 +14254,12 @@ function mv({playerTeamId:e,
                     fontWeight: 800,
                     color: "#fff",
                     zIndex: 1,
-                    boxShadow: `0 0 16px ${c.col}44`,
                     position: "relative"
                   },
                   children: c.label
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: 700,
                     color: c.col,
                     marginTop: 6,
@@ -14272,7 +14268,7 @@ function mv({playerTeamId:e,
                   children: c.sub
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 10,
+                    fontSize: 12,
                     color: s.muted,
                     textAlign: "center",
                     marginTop: 3,
@@ -14289,9 +14285,9 @@ function mv({playerTeamId:e,
                 gap: 14,
                 marginTop: 16,
                 padding: "12px 14px",
-                background: "#0A0820",
+                background: "#2F1A70",
                 borderRadius: 12,
-                border: "1px solid #A855F744"
+                border: "1px solid #CFA6FF44"
               },
               children: [(0, a.jsx)(rr, {
                 size: 1.2,
@@ -14301,12 +14297,12 @@ function mv({playerTeamId:e,
                   style: {
                     fontSize: 13,
                     fontWeight: 800,
-                    color: "#A855F7"
+                    color: "#CFA6FF"
                   },
                   children: "Win 2 T20Ls \u2192 International Champions League"
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.muted,
                     marginTop: 4,
                     lineHeight: 1.5
@@ -14325,7 +14321,7 @@ function mv({playerTeamId:e,
             style: {
               ...y.card,
               marginBottom: 10,
-              border: `1.5px solid ${r===c.id?c.color+"88":s.border}`,
+              border: `3px solid ${r===c.id?c.color+"88":s.border}`,
               background: r === c.id ? `linear-gradient(135deg,${c.color}0E,${s.card})` : `linear-gradient(145deg,${s.cardHi},${s.card})`,
               cursor: "pointer",
               transition: "all .2s"
@@ -14359,7 +14355,8 @@ function mv({playerTeamId:e,
                 children: [(0, a.jsx)("div", {
                   style: {
                     fontSize: 16,
-                    fontWeight: 800,
+                    fontFamily: "Lilita,Baloo,system-ui",
+                    fontWeight: 400,
                     color: c.color
                   },
                   children: c.label
@@ -14383,13 +14380,13 @@ function mv({playerTeamId:e,
             }), r === c.id && (0, a.jsx)("div", {
               children: (0, a.jsxs)("div", {
                 style: {
-                  borderTop: `1px solid ${s.border}`,
+                  borderTop: `3px solid ${s.border}`,
                   paddingTop: 10,
                   marginBottom: 10
                 },
                 children: [(0, a.jsx)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.soft,
                     lineHeight: 1.7,
                     marginBottom: 10
@@ -14399,7 +14396,7 @@ function mv({playerTeamId:e,
                   style: {
                     ...y.label,
                     marginBottom: 6,
-                    fontSize: 9
+                    fontSize: 11.5
                   },
                   children: "HOW IT WORKS"
                 }), c.flow.map((g, h) => (0, a.jsxs)("div", {
@@ -14419,7 +14416,7 @@ function mv({playerTeamId:e,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: 700,
                       color: c.color,
                       flexShrink: 0,
@@ -14442,7 +14439,7 @@ function mv({playerTeamId:e,
             style: {
               ...y.card,
               marginBottom: 14,
-              background: "linear-gradient(135deg,#080510,#0C0A1A)"
+              background: "linear-gradient(135deg,#2F1A70,#0C0A1A)"
             },
             children: [(0, a.jsx)("div", {
               style: {
@@ -14475,14 +14472,14 @@ function mv({playerTeamId:e,
                   children: "T20L Trophy"
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 10,
+                    fontSize: 12,
                     color: s.muted,
                     marginTop: 2
                   },
                   children: "Win 2 to qualify"
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 9,
+                    fontSize: 11.5,
                     color: s.muted
                   },
                   children: "for the ICL"
@@ -14498,20 +14495,20 @@ function mv({playerTeamId:e,
                   style: {
                     fontSize: 13,
                     fontWeight: 700,
-                    color: "#A855F7",
+                    color: "#CFA6FF",
                     marginTop: 10
                   },
                   children: "ICL Trophy"
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 10,
+                    fontSize: 12,
                     color: s.muted,
                     marginTop: 2
                   },
                   children: "The ultimate prize"
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 9,
+                    fontSize: 11.5,
                     color: s.muted
                   },
                   children: "in world cricket"
@@ -14578,7 +14575,7 @@ function mv({playerTeamId:e,
                   children: c.t
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.muted,
                     lineHeight: 1.5
                   },
@@ -14590,208 +14587,12 @@ function mv({playerTeamId:e,
         })]
       })
     };
-    return t === 1 ? (0, a.jsx)(o, {}) : (0, a.jsxs)("div", {
-      style: {
-        ...y.app,
-        minHeight: "100dvh",
-        display: "flex",
-        flexDirection: "column",
-        transition: "opacity .6s",
-        opacity: l,
-        background: `radial-gradient(ellipse at 50% 100%,#0D1540 0%,${s.bg} 55%)`
-      },
-      children: [(0, a.jsxs)("div", {
-        style: {
-          background: "linear-gradient(180deg,#030508,transparent)",
-          padding: "10px 18px 0",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center"
-        },
-        children: [(0, a.jsx)("div", {
-          style: {
-            fontSize: 9,
-            letterSpacing: 2.5,
-            color: s.muted,
-            fontWeight: 700
-          },
-          children: "T20 LEAGUE 2026"
-        }), (0, a.jsx)("div", {
-          style: {
-            fontSize: 9,
-            color: s.faint,
-            letterSpacing: 1
-          },
-          children: wy
-        })]
-      }), (0, a.jsxs)("div", {
-        style: {
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "0 24px",
-          textAlign: "center"
-        },
-        children: [(0, a.jsxs)("div", {
-          style: {
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-            gap: 32,
-            marginBottom: 32,
-            position: "relative"
-          },
-          children: [(0, a.jsx)("div", {
-            style: {
-              position: "absolute",
-              inset: -20,
-              background: "radial-gradient(ellipse at 50% 80%,#F5A62318 0%,transparent 60%)",
-              pointerEvents: "none"
-            }
-          }), (0, a.jsxs)("div", {
-            style: {
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 0
-            },
-            children: [(0, a.jsx)(sr, {
-              size: 1.4,
-              glow: !0
-            }), (0, a.jsx)("div", {
-              style: {
-                fontSize: 9,
-                letterSpacing: 1.5,
-                color: s.gold,
-                marginTop: 8,
-                fontWeight: 700,
-                opacity: .7
-              },
-              children: "T20L"
-            })]
-          }), (0, a.jsxs)("div", {
-            style: {
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 0
-            },
-            children: [(0, a.jsx)(rr, {
-              size: 1.9,
-              glow: !0
-            }), (0, a.jsx)("div", {
-              style: {
-                fontSize: 9,
-                letterSpacing: 1.5,
-                color: "#A855F7",
-                marginTop: 8,
-                fontWeight: 700,
-                opacity: .7
-              },
-              children: "ICL"
-            })]
-          }), (0, a.jsxs)("div", {
-            style: {
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 0
-            },
-            children: [(0, a.jsx)(sr, {
-              size: 1.4,
-              glow: !0
-            }), (0, a.jsx)("div", {
-              style: {
-                fontSize: 9,
-                letterSpacing: 1.5,
-                color: s.gold,
-                marginTop: 8,
-                fontWeight: 700,
-                opacity: .7
-              },
-              children: "T20L"
-            })]
-          })]
-        }), (0, a.jsxs)("div", {
-          style: {
-            fontSize: 46,
-            fontWeight: 800,
-            lineHeight: .92,
-            letterSpacing: -1.5,
-            marginBottom: 10,
-            background: `linear-gradient(160deg,${s.gold} 0%,#FF9A00 45%,${s.gold} 100%)`,
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent"
-          },
-          children: ["LEAGUE", (0, a.jsx)("br", {}), "CRICKET", (0, a.jsx)("br", {}), "BOSS"]
-        }), (0, a.jsx)("div", {
-          style: {
-            fontSize: 12,
-            letterSpacing: 2,
-            color: s.muted,
-            fontWeight: 700,
-            marginBottom: 6
-          },
-          children: "WIN 2 T20Ls \xB7 CONQUER THE WORLD"
-        }), (0, a.jsxs)("div", {
-          style: {
-            fontSize: 11,
-            color: s.faint,
-            marginBottom: 36,
-            lineHeight: 1.6
-          },
-          children: ["3 seasons \xB7 Fictional squads \xB7 Interactive matches", (0, a.jsx)("br", {}), "Coach Points \xB7 International Champions League"]
-        }), (0, a.jsx)("div", {
-          style: {
-            color: s.gold,
-            fontSize: 10,
-            letterSpacing: 1,
-            marginBottom: 14
-          },
-          children: "BUILD 2026-12-27-F \xB7 Champions League saves itself"
-        }), (0, a.jsx)("button", {
-          style: {
-            ...y.btn(`linear-gradient(135deg,${s.gold},#E8870A)`, "#000"),
-            maxWidth: 340,
-            fontSize: 17,
-            letterSpacing: .6,
-            boxShadow: `0 8px 28px ${s.gold}44,0 2px 8px rgba(0,0,0,.6)`,
-            marginBottom: 12
-          },
-          onClick: e,
-          children: "\u{1F3CF} START SEASON"
-        }), (0, a.jsx)("button", {
-          style: {
-            background: "none",
-            border: `1px solid ${s.border}`,
-            borderRadius: 12,
-            color: s.soft,
-            fontSize: 13,
-            cursor: "pointer",
-            padding: "10px 24px",
-            fontFamily: "inherit",
-            width: "100%",
-            maxWidth: 340
-          },
-          onClick: () => n(1),
-          children: "\u{1F4CB} How to Play \xB7 Game Flow"
-        })]
-      }), (0, a.jsx)("div", {
-        style: {
-          padding: "12px 0 20px",
-          textAlign: "center"
-        },
-        children: (0, a.jsx)("div", {
-          style: {
-            fontSize: 10,
-            color: s.faint,
-            letterSpacing: 1
-          },
-          children: "\xA9 2026 Sunil Shenoy \xB7 All rights reserved"
-        })
-      })]
+    return t === 1 ? (0, a.jsx)(o, {}) : LCB.Start({
+      app: y.app,
+      btn: y.btn,
+      build: "@BUILD@",
+      onStart: e,
+      onHelp: () => n(1)
     })
   }
   var di = {
@@ -15235,7 +15036,8 @@ function mv({playerTeamId:e,
         }), (0, a.jsx)("div", {
           style: {
             fontSize: 21,
-            fontWeight: 700,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.gold
           },
           children: "PICK YOUR FRANCHISE"
@@ -15252,7 +15054,7 @@ function mv({playerTeamId:e,
           },
           children: [(0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
               letterSpacing: 1,
               marginBottom: 4
@@ -15279,7 +15081,7 @@ function mv({playerTeamId:e,
         }), (0, a.jsxs)("div", {
           style: {
             marginTop: 6,
-            fontSize: 10,
+            fontSize: 12,
             color: s.muted,
             background: s.cardHi,
             borderRadius: 8,
@@ -15299,105 +15101,7 @@ function mv({playerTeamId:e,
             children: "Coach Points"
           }), " = earned each season, all start at 0"]
         })]
-      }), (0, a.jsx)("div", {
-        style: {
-          padding: "14px 16px",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: 10
-        },
-        children: Object.values(M).map(i => (0, a.jsxs)("div", {
-          onClick: () => e(i.id),
-          style: {
-            background: `linear-gradient(145deg,${i.color}28,${i.dark})`,
-            border: `1.5px solid ${i.color}66`,
-            borderRadius: 16,
-            padding: "14px 10px",
-            cursor: "pointer",
-            textAlign: "center",
-            boxShadow: `0 4px 16px ${i.color}22`,
-            transition: "transform .15s"
-          },
-          children: [(0, a.jsx)("div", {
-            style: {
-              marginBottom: 6
-            },
-            children: (0, a.jsx)(lt, {
-              id: i.id,
-              size: 32,
-              ring: !0
-            })
-          }), (0, a.jsx)("div", {
-            style: {
-              fontSize: 14,
-              fontWeight: 800,
-              color: s.text,
-              letterSpacing: .3
-            },
-            children: i.name
-          }), (0, a.jsx)("div", {
-            style: {
-              color: i.color,
-              fontSize: 10,
-              fontWeight: 700,
-              letterSpacing: 1.5,
-              marginTop: 2
-            },
-            children: i.city.toUpperCase()
-          }), i.coach && (0, a.jsxs)("div", {
-            style: {
-              marginTop: 7,
-              paddingTop: 7,
-              borderTop: `1px solid ${i.color}33`,
-              fontSize: 10,
-              color: s.muted,
-              lineHeight: 1.6,
-              textAlign: "center"
-            },
-            children: [(0, a.jsx)("div", {
-              style: {
-                color: s.soft,
-                fontWeight: 600
-              },
-              children: i.coach.name.split(" ").pop()
-            }), (0, a.jsxs)("div", {
-              style: {
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 3,
-                marginTop: 2,
-                background: (i.coach.rating >= 85 ? s.gold : i.coach.rating >= 75 ? s.green : s.blue) + "22",
-                border: `1px solid ${i.coach.rating>=85?s.gold:i.coach.rating>=75?s.green:s.blue}44`,
-                borderRadius: 6,
-                padding: "2px 7px"
-              },
-              children: [(0, a.jsx)("span", {
-                style: {
-                  fontSize: 9,
-                  color: s.muted,
-                  letterSpacing: .5
-                },
-                children: "REP"
-              }), (0, a.jsx)("span", {
-                style: {
-                  fontSize: 11,
-                  fontWeight: 800,
-                  color: i.coach.rating >= 85 ? s.gold : i.coach.rating >= 75 ? s.green : s.blue
-                },
-                children: i.coach.rating
-              })]
-            }), (0, a.jsx)("div", {
-              style: {
-                fontSize: 8,
-                color: s.faint,
-                marginTop: 2,
-                letterSpacing: .3
-              },
-              children: "Pts start at 0"
-            })]
-          })]
-        }, i.id))
-      })]
+      }), LCB.pickTeam(Object.values(M), e)]
     })
   }
 
@@ -15414,6 +15118,7 @@ function mv({playerTeamId:e,
       [d, f] = (0, D.useState)(1),
       [c, g] = (0, D.useState)(() => n && n.length === 11 ? [...n] : Ll(u.players).map(m => m.name)),
       [h, v] = (0, D.useState)(() => l ? [...l] : []),
+      lcbTop = LCB.useTop(d),
       A = [...u.players].sort((m, B) => {
         let C = {
           WKB: 0,
@@ -15449,7 +15154,8 @@ function mv({playerTeamId:e,
         children: [(0, a.jsx)("div", {
           style: {
             fontSize: 21,
-            fontWeight: 700,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.gold
           },
           children: "NAME 4 IMPACT SUBS"
@@ -15469,14 +15175,13 @@ function mv({playerTeamId:e,
       }), (0, a.jsxs)("div", {
         style: {
           overflowY: "auto",
-          height: "calc(100dvh - 180px)",
           padding: "8px 16px"
         },
         children: [(0, a.jsx)("div", {
           style: {
             color: s.muted,
             fontSize: 12,
-            letterSpacing: 2,
+            letterSpacing: 1,
             padding: "10px 0 6px"
           },
           children: "BENCH PLAYERS"
@@ -15490,7 +15195,7 @@ function mv({playerTeamId:e,
               display: "flex",
               alignItems: "center",
               gap: 10,
-              border: `1.5px solid ${B?u.color+"88":s.border}`,
+              border: `3px solid ${B?u.color+"88":s.border}`,
               background: B ? u.color + "18" : s.card,
               cursor: "pointer",
               marginBottom: 7
@@ -15500,7 +15205,7 @@ function mv({playerTeamId:e,
                 width: 34,
                 height: 34,
                 borderRadius: "50%",
-                background: B ? u.color : "#1A2235",
+                background: B ? u.color : "#6C50B8",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -15528,19 +15233,19 @@ function mv({playerTeamId:e,
                 },
                 children: [Dl(m.role), m.bat > 65 && (0, a.jsxs)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.blue
                   },
                   children: ["BAT ", m.bat]
                 }), m.bowl > 65 && (0, a.jsxs)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.green
                   },
                   children: ["BWL ", m.bowl]
                 }), m.form > 5 && (0, a.jsx)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.gold
                   },
                   children: "\u{1F525}"
@@ -15552,7 +15257,11 @@ function mv({playerTeamId:e,
       }), (0, a.jsxs)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: [i && (0, a.jsx)("button", {
           style: {
@@ -15611,7 +15320,8 @@ function mv({playerTeamId:e,
             children: [(0, a.jsx)("div", {
               style: {
                 fontSize: 21,
-                fontWeight: 700,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold
               },
               children: "BUILD YOUR XI"
@@ -15629,7 +15339,8 @@ function mv({playerTeamId:e,
             children: (0, a.jsxs)("div", {
               style: {
                 fontSize: 30,
-                fontWeight: 700,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: c.length === 11 ? s.green : s.gold
               },
               children: [c.length, "/11"]
@@ -15661,7 +15372,6 @@ function mv({playerTeamId:e,
       }), (0, a.jsx)("div", {
         style: {
           overflowY: "auto",
-          height: "calc(100dvh - 200px)",
           padding: "6px 16px"
         },
         children: ["WKB", "WK", "BAT", "AR", "BOWL"].map(m => {
@@ -15670,8 +15380,8 @@ function mv({playerTeamId:e,
             children: [(0, a.jsx)("div", {
               style: {
                 color: s.muted,
-                fontSize: 11,
-                letterSpacing: 2,
+                fontSize: 13,
+                letterSpacing: 1,
                 padding: "10px 0 5px"
               },
               children: {
@@ -15696,7 +15406,7 @@ function mv({playerTeamId:e,
                   display: "flex",
                   alignItems: "center",
                   gap: 10,
-                  border: `1.5px solid ${H?u.color+"88":s.border}`,
+                  border: `3px solid ${H?u.color+"88":s.border}`,
                   background: H ? u.color + "18" : s.card,
                   cursor: Y ? "not-allowed" : "pointer",
                   opacity: Y ? .45 : 1,
@@ -15707,7 +15417,7 @@ function mv({playerTeamId:e,
                     width: 32,
                     height: 32,
                     borderRadius: "50%",
-                    background: H ? u.color : "#1A2235",
+                    background: H ? u.color : "#6C50B8",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -15745,31 +15455,31 @@ function mv({playerTeamId:e,
                     },
                     children: [$ && (0, a.jsxs)("span", {
                       style: {
-                        fontSize: 11,
+                        fontSize: 13,
                         color: s.red
                       },
                       children: ["\u{1F915} Injured (", C.injuredFor, ")"]
                     }), W && (0, a.jsx)("span", {
                       style: {
-                        fontSize: 11,
+                        fontSize: 13,
                         color: s.red
                       },
                       children: "\u{1F512} Overseas full (4)"
                     }), C.bat > 60 && (0, a.jsxs)("span", {
                       style: {
-                        fontSize: 11,
+                        fontSize: 13,
                         color: s.blue
                       },
                       children: ["BAT ", C.bat]
                     }), C.bowl > 60 && (0, a.jsxs)("span", {
                       style: {
-                        fontSize: 11,
+                        fontSize: 13,
                         color: s.green
                       },
                       children: ["BWL ", C.bowl]
                     }), C.form > 5 && (0, a.jsx)("span", {
                       style: {
-                        fontSize: 11,
+                        fontSize: 13,
                         color: s.gold
                       },
                       children: "\u{1F525}"
@@ -15777,7 +15487,7 @@ function mv({playerTeamId:e,
                   })]
                 }), (0, a.jsxs)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.muted
                   },
                   children: ["\u20B9", C.price, "Cr"]
@@ -15789,8 +15499,11 @@ function mv({playerTeamId:e,
       }), (0, a.jsxs)("div", {
         style: {
           padding: "12px 16px",
-          background: s.bg,
-          borderTop: `1px solid ${s.border}`
+                    borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: [(0, a.jsxs)("div", {
           style: {
@@ -15851,6 +15564,7 @@ function mv({playerTeamId:e,
   }) {
     let g = M[e],
       [h, v] = (0, D.useState)("schedule"),
+      lcbTop = LCB.useTop(h),
       [A, w] = (0, D.useState)(!1),
       R = t,
       b = R.find(z => !z.result),
@@ -15863,7 +15577,7 @@ function mv({playerTeamId:e,
       children: [(0, a.jsxs)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(180deg,${g.color}22 0%,#070C18 100%)`,
+          background: `linear-gradient(180deg,${g.color}22 0%,#2F1A70 100%)`,
           borderBottom: `1px solid ${g.color}44`
         },
         children: [(0, a.jsxs)("div", {
@@ -15891,7 +15605,8 @@ function mv({playerTeamId:e,
               }), (0, a.jsxs)("div", {
                 style: {
                   fontSize: 20,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: g.color,
                   marginTop: 2,
                   letterSpacing: .5
@@ -15923,7 +15638,7 @@ function mv({playerTeamId:e,
                 ...y.btn("#1A2235", A ? s.green : s.gold),
                 width: "auto",
                 padding: "4px 10px",
-                fontSize: 11,
+                fontSize: 13,
                 marginTop: 4
               },
               children: A ? "\u2713 Saved automatically" : "\u{1F4BE} Progress auto-saves"
@@ -16009,14 +15724,14 @@ function mv({playerTeamId:e,
               flex: 1,
               ...y.btn(h === z ? `linear-gradient(135deg,${g.color},${g.dark})` : s.cardHi, h === z ? "#fff" : s.soft),
               padding: "8px 4px",
-              fontSize: 11,
+              fontSize: 13,
               borderRadius: 10
             },
             children: [(0, a.jsx)("div", {
               children: k
             }), (0, a.jsx)("div", {
               style: {
-                fontSize: 9,
+                fontSize: 11.5,
                 marginTop: 2,
                 opacity: .8
               },
@@ -16030,7 +15745,7 @@ function mv({playerTeamId:e,
             marginTop: 8,
             fontSize: 12,
             padding: "8px",
-            border: `1px solid ${s.border}`
+            border: `3px solid ${s.border}`
           },
           children: "\u{1F4C2} Saves & Backup (slots \xB7 export \xB7 import)"
         }), u && (0, a.jsx)("button", {
@@ -16040,14 +15755,13 @@ function mv({playerTeamId:e,
             marginTop: 8,
             fontSize: 12,
             padding: "8px",
-            border: `1px solid ${s.border}`
+            border: `3px solid ${s.border}`
           },
           children: "\u{1F4BE} Save & Exit to Menu"
         })]
       }), (0, a.jsxs)("div", {
         style: {
           overflowY: "auto",
-          height: "calc(100dvh - 178px)",
           padding: "10px 16px"
         },
         children: [(() => {
@@ -16084,9 +15798,9 @@ function mv({playerTeamId:e,
             },
             children: [(0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.gold,
-                letterSpacing: 2,
+                letterSpacing: 1,
                 marginBottom: 6
               },
               children: "YOUR NEXT MATCH"
@@ -16105,7 +15819,7 @@ function mv({playerTeamId:e,
                   style: {
                     fontSize: 22
                   },
-                  children: Ao(b.home)
+                  children: LCB.crest(b.home, 40)
                 }), (0, a.jsx)("div", {
                   style: {
                     fontWeight: 700,
@@ -16125,7 +15839,7 @@ function mv({playerTeamId:e,
                   children: "vs"
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.soft,
                     marginTop: 2
                   },
@@ -16139,7 +15853,7 @@ function mv({playerTeamId:e,
                   style: {
                     fontSize: 22
                   },
-                  children: Ao(b.away)
+                  children: LCB.crest(b.away, 40)
                 }), (0, a.jsx)("div", {
                   style: {
                     fontWeight: 700,
@@ -16153,8 +15867,8 @@ function mv({playerTeamId:e,
                 ...y.card,
                 padding: "8px 12px",
                 marginBottom: 8,
-                background: "#0A1020",
-                border: `1px solid ${s.border}`
+                background: "#2F1A70",
+                border: `3px solid ${s.border}`
               },
               children: [(0, a.jsxs)("div", {
                 style: {
@@ -16203,7 +15917,8 @@ function mv({playerTeamId:e,
             children: [(0, a.jsx)("div", {
               style: {
                 fontSize: 18,
-                fontWeight: 700,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold
               },
               children: "League Stage Complete!"
@@ -16218,8 +15933,8 @@ function mv({playerTeamId:e,
           }), (0, a.jsx)("div", {
             style: {
               color: s.muted,
-              fontSize: 11,
-              letterSpacing: 2,
+              fontSize: 13,
+              letterSpacing: 1,
               marginBottom: 8
             },
             children: "YOUR 14 FIXTURES"
@@ -16246,7 +15961,7 @@ function mv({playerTeamId:e,
                   style: {
                     fontSize: 16
                   },
-                  children: Ao(z.home)
+                  children: LCB.crest(z.home, 40)
                 }), (0, a.jsx)("span", {
                   style: {
                     fontWeight: 600,
@@ -16263,7 +15978,7 @@ function mv({playerTeamId:e,
                   style: {
                     fontSize: 16
                   },
-                  children: Ao(z.away)
+                  children: LCB.crest(z.away, 40)
                 }), (0, a.jsx)("span", {
                   style: {
                     fontWeight: 600,
@@ -16274,20 +15989,20 @@ function mv({playerTeamId:e,
               }), z.result && (0, a.jsx)("span", {
                 style: {
                   ...y.tag(z.result.winner === e ? s.green : z.result.winner === null ? s.gold : s.red),
-                  fontSize: 11
+                  fontSize: 13
                 },
                 children: z.result.winner === e ? "WIN" : z.result.winner === null ? "NR" : "LOSS"
               })]
             }), z.result && (0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.soft,
                 marginTop: 3
               },
               children: z.result.summary
             }), !z.result && (0, a.jsxs)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted,
                 marginTop: 2
               },
@@ -16298,8 +16013,8 @@ function mv({playerTeamId:e,
           children: [(0, a.jsx)("div", {
             style: {
               color: s.muted,
-              fontSize: 11,
-              letterSpacing: 2,
+              fontSize: 13,
+              letterSpacing: 1,
               marginBottom: 8
             },
             children: "T20 LEAGUE STANDINGS"
@@ -16362,8 +16077,8 @@ function mv({playerTeamId:e,
               }), (0, a.jsx)("tbody", {
                 children: p.map(([z, k], m) => (0, a.jsxs)("tr", {
                   style: {
-                    borderTop: `1px solid ${s.border}`,
-                    background: z === e ? M[z].color + "18" : m < 4 ? "#0A1520" : "transparent"
+                    borderTop: `3px solid ${s.border}`,
+                    background: z === e ? M[z].color + "18" : m < 4 ? "#FFFFFF14" : "transparent"
                   },
                   children: [(0, a.jsx)("td", {
                     style: {
@@ -16411,7 +16126,7 @@ function mv({playerTeamId:e,
                     style: {
                       padding: "7px 4px",
                       textAlign: "center",
-                      fontSize: 11,
+                      fontSize: 13,
                       color: k.nrr >= 0 ? s.green : s.red
                     },
                     children: [k.nrr >= 0 ? "+" : "", (k.nrr || 0).toFixed(3)]
@@ -16476,7 +16191,7 @@ function mv({playerTeamId:e,
                         children: [K.name, K.overseas ? " \u2708\uFE0F" : "", K.injuredFor > 0 ? " \u{1F915}" : ""]
                       }), (0, a.jsx)("div", {
                         style: {
-                          fontSize: 10,
+                          fontSize: 12,
                           color: s.muted,
                           marginTop: 1
                         },
@@ -16491,14 +16206,14 @@ function mv({playerTeamId:e,
                       children: [K.bat >= 55 && (0, a.jsxs)("span", {
                         style: {
                           ...y.tag(s.gold),
-                          fontSize: 9,
+                          fontSize: 11.5,
                           padding: "2px 5px"
                         },
                         children: ["BAT ", K.bat]
                       }), K.bowl >= 55 && (0, a.jsxs)("span", {
                         style: {
                           ...y.tag(s.blue),
-                          fontSize: 9,
+                          fontSize: 11.5,
                           padding: "2px 5px"
                         },
                         children: ["BWL ", K.bowl]
@@ -16511,7 +16226,7 @@ function mv({playerTeamId:e,
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          fontSize: 9,
+                          fontSize: 11.5,
                           fontWeight: 700,
                           color: s.text
                         },
@@ -16520,7 +16235,7 @@ function mv({playerTeamId:e,
                     })]
                   }), (re.runs > 0 || re.wkts > 0) && (0, a.jsxs)("div", {
                     style: {
-                      fontSize: 10,
+                      fontSize: 12,
                       color: s.muted,
                       marginTop: 4
                     },
@@ -16534,7 +16249,7 @@ function mv({playerTeamId:e,
               style: {
                 ...y.card,
                 marginBottom: 10,
-                background: "#060A12"
+                background: "#2F1A70"
               },
               children: (0, a.jsxs)("div", {
                 style: {
@@ -16546,13 +16261,14 @@ function mv({playerTeamId:e,
                   children: [(0, a.jsx)("div", {
                     style: {
                       fontSize: 18,
-                      fontWeight: 700,
+                      fontFamily: "Lilita,Baloo,system-ui",
+                      fontWeight: 400,
                       color: s.gold
                     },
                     children: z.length
                   }), (0, a.jsx)("div", {
                     style: {
-                      fontSize: 9,
+                      fontSize: 11.5,
                       color: s.muted
                     },
                     children: "PLAYERS"
@@ -16561,13 +16277,14 @@ function mv({playerTeamId:e,
                   children: [(0, a.jsx)("div", {
                     style: {
                       fontSize: 18,
-                      fontWeight: 700,
+                      fontFamily: "Lilita,Baloo,system-ui",
+                      fontWeight: 400,
                       color: s.blue
                     },
                     children: z.filter($ => $.overseas).length
                   }), (0, a.jsx)("div", {
                     style: {
-                      fontSize: 9,
+                      fontSize: 11.5,
                       color: s.muted
                     },
                     children: "OVERSEAS"
@@ -16576,13 +16293,14 @@ function mv({playerTeamId:e,
                   children: [(0, a.jsx)("div", {
                     style: {
                       fontSize: 18,
-                      fontWeight: 700,
+                      fontFamily: "Lilita,Baloo,system-ui",
+                      fontWeight: 400,
                       color: s.green
                     },
                     children: z.filter($ => $.form >= 7).length
                   }), (0, a.jsx)("div", {
                     style: {
-                      fontSize: 9,
+                      fontSize: 11.5,
                       color: s.muted
                     },
                     children: "IN FORM"
@@ -16591,13 +16309,14 @@ function mv({playerTeamId:e,
                   children: [(0, a.jsx)("div", {
                     style: {
                       fontSize: 18,
-                      fontWeight: 700,
+                      fontFamily: "Lilita,Baloo,system-ui",
+                      fontWeight: 400,
                       color: s.red
                     },
                     children: z.filter($ => $.injuredFor > 0).length
                   }), (0, a.jsx)("div", {
                     style: {
-                      fontSize: 9,
+                      fontSize: 11.5,
                       color: s.muted
                     },
                     children: "INJURED"
@@ -16630,7 +16349,7 @@ function mv({playerTeamId:e,
               style: {
                 color: s.gold,
                 fontSize: 12,
-                letterSpacing: 2,
+                letterSpacing: 1,
                 marginBottom: 8
               },
               children: "\u{1F7E0} ORANGE CAP \xB7 MOST RUNS"
@@ -16682,7 +16401,7 @@ function mv({playerTeamId:e,
                 }), (0, a.jsx)("tbody", {
                   children: k.map((B, C) => (0, a.jsxs)("tr", {
                     style: {
-                      borderTop: `1px solid ${s.border}`,
+                      borderTop: `3px solid ${s.border}`,
                       background: B.team === e ? (M[B.team]?.color || s.gold) + "18" : C === 0 ? s.gold + "14" : "transparent"
                     },
                     children: [(0, a.jsx)("td", {
@@ -16700,7 +16419,7 @@ function mv({playerTeamId:e,
                       children: [B.name, " ", (0, a.jsx)("span", {
                         style: {
                           color: s.muted,
-                          fontSize: 10
+                          fontSize: 12
                         },
                         children: B.team
                       })]
@@ -16734,7 +16453,7 @@ function mv({playerTeamId:e,
               style: {
                 color: s.blue,
                 fontSize: 12,
-                letterSpacing: 2,
+                letterSpacing: 1,
                 margin: "14px 0 8px"
               },
               children: "\u{1F7E3} PURPLE CAP \xB7 MOST WICKETS"
@@ -16781,7 +16500,7 @@ function mv({playerTeamId:e,
                 }), (0, a.jsx)("tbody", {
                   children: m.map((B, C) => (0, a.jsxs)("tr", {
                     style: {
-                      borderTop: `1px solid ${s.border}`,
+                      borderTop: `3px solid ${s.border}`,
                       background: B.team === e ? (M[B.team]?.color || s.blue) + "18" : C === 0 ? s.blue + "14" : "transparent"
                     },
                     children: [(0, a.jsx)("td", {
@@ -16799,7 +16518,7 @@ function mv({playerTeamId:e,
                       children: [B.name, " ", (0, a.jsx)("span", {
                         style: {
                           color: s.muted,
-                          fontSize: 10
+                          fontSize: 12
                         },
                         children: B.team
                       })]
@@ -16886,7 +16605,7 @@ function mv({playerTeamId:e,
       children: [(0, a.jsxs)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(135deg,${g.color}18 0%,#07090F 100%)`,
+          background: `linear-gradient(135deg,${g.color}18 0%,#2F1A70 100%)`,
           borderBottom: `1px solid ${g.color}33`
         },
         children: [(0, a.jsxs)("button", {
@@ -16923,7 +16642,8 @@ function mv({playerTeamId:e,
           }), (0, a.jsx)("div", {
             style: {
               fontSize: 18,
-              fontWeight: 800,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: s.text
             },
             children: "MATCH DAY"
@@ -17044,7 +16764,7 @@ function mv({playerTeamId:e,
                 }), v.dew && (0, a.jsx)("div", {
                   style: {
                     ...y.tag(s.red),
-                    fontSize: 10
+                    fontSize: 12
                   },
                   children: "\u{1F4A6} Dew risk"
                 })]
@@ -17066,14 +16786,14 @@ function mv({playerTeamId:e,
                 },
                 children: [(0, a.jsx)("span", {
                   style: {
-                    fontSize: 10,
+                    fontSize: 12,
                     color: s.gold,
                     fontWeight: 700
                   },
                   children: "\u{1F4A1} "
                 }), (0, a.jsxs)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.muted
                   },
                   children: [Y, v.dew ? " Dew likely in 2nd innings \u2014 plan spin overs early." : ""]
@@ -17106,24 +16826,24 @@ function mv({playerTeamId:e,
               children: m.name
             }), (0, a.jsxs)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted,
                 marginTop: 2
               },
               children:e.clMatch?e.clGrp?["GROUP ",e.clGrp]:"KNOCKOUT":["GRP ",ud.includes(m.id)?"A":"B"]
             }), m.coach && (0, a.jsxs)("div", {
               style: {
-                fontSize: 10,
+                fontSize: 12,
                 color: s.soft,
                 marginTop: 3,
-                borderTop: `1px solid ${s.border}`,
+                borderTop: `3px solid ${s.border}`,
                 paddingTop: 4
               },
               children: [m.coach.name.split(" ").pop(), (0, a.jsx)("span", {
                 style: {
                   color: s.muted,
                   marginLeft: 4,
-                  fontSize: 9
+                  fontSize: 11.5
                 },
                 children: "REP"
               }), (0, a.jsx)("span", {
@@ -17143,9 +16863,9 @@ function mv({playerTeamId:e,
           },
           children: [(0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
-              letterSpacing: 2,
+              letterSpacing: 1,
               marginBottom: 8
             },
             children: "YOUR XI"
@@ -17159,7 +16879,7 @@ function mv({playerTeamId:e,
             },
             children: [(0, a.jsx)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted,
                 width: 16
               },
@@ -17225,7 +16945,7 @@ function mv({playerTeamId:e,
             marginTop: 10,
             fontSize: 13,
             padding: "10px",
-            border: `1px solid ${s.border}`
+            border: `3px solid ${s.border}`
           },
           onClick: d,
           children: "\u26A1 Quick Sim (skip to result)"
@@ -17238,7 +16958,8 @@ function mv({playerTeamId:e,
           children: [(0, a.jsx)("div", {
             style: {
               fontSize: 18,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: s.green,
               marginBottom: 8
             },
@@ -17280,7 +17001,8 @@ function mv({playerTeamId:e,
           children: [(0, a.jsx)("div", {
             style: {
               fontSize: 18,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: s.red,
               marginBottom: 8
             },
@@ -17376,7 +17098,8 @@ function mv({playerTeamId:e,
         children: [(0, a.jsx)("div", {
           style: {
             fontSize: 21,
-            fontWeight: 700,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.gold
           },
           children: "SET BATTING ORDER"
@@ -17407,7 +17130,8 @@ function mv({playerTeamId:e,
             children: [(0, a.jsx)("div", {
               style: {
                 fontSize: 16,
-                fontWeight: 700,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold,
                 width: 24,
                 textAlign: "center"
@@ -17431,13 +17155,13 @@ function mv({playerTeamId:e,
                 },
                 children: [Dl(g.role), (0, a.jsxs)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.blue
                   },
                   children: ["BAT ", g.bat]
                 }), g.form > 5 && (0, a.jsx)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.gold
                   },
                   children: "\u{1F525}"
@@ -17474,7 +17198,11 @@ function mv({playerTeamId:e,
       }), (0, a.jsxs)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0,
           display: "flex",
           gap: 8
@@ -17565,7 +17293,7 @@ function mv({playerTeamId:e,
     }
     let [T, E] = (0, D.useState)(() => x(w, R, 1, null, A, !A)), [z, k] = (0, D.useState)(null), [m, B] = (0, D.useState)("INN1"), [C, H] = (0, D.useState)(() => !A), [$, W] = (0, D.useState)(null), [Y, K] = (0, D.useState)(null), [re, V] = (0, D.useState)("plan"), [X, ce] = (0, D.useState)(null), [be, Ie] = (0, D.useState)(!1), [Qe, ie] = (0, D.useState)(!1), [Ue, ze] = (0, D.useState)(!1), [de, Yt] = (0, D.useState)("Balanced"), [fe, nn] = (0, D.useState)("BATSMAN"), Mt = (0, D.useRef)(null), te = m === "INN1" ? T : z, Ae = m === "INN1" ? E : k;
     (0, D.useEffect)(() => {
-      Mt.current && (Mt.current.scrollTop = Mt.current.scrollHeight)
+      Mt.current && Mt.current.lastElementChild && (Mt.current.scrollTop = Mt.current.lastElementChild.offsetTop - Mt.current.offsetTop - 4)
     }, [te?.overHistory?.length]);
 
     function De(O, _, P) {
@@ -17929,11 +17657,18 @@ function mv({playerTeamId:e,
       phase: ot
     } = te, wn = sd(te.bowlXI, Se).filter(O => O.name !== te.currentBowler?.name), pn = V1(te.bowlXI, Se), da = te.order.slice(te.nextBatIdx).filter(O => O.name !== I?.name && O.name !== J?.name), Wt = te.bowlXI.filter(O => (Se[O.name] || 0) === 0 && O.name !== I?.name && O.name !== J?.name), Nn = q - 1, _l = Nn > 0 ? (it / Nn).toFixed(2) : "0.00", gi = Math.max(0, (21 - q) * 6), hi = G ? Math.max(0, G - it) : null, mr = hi !== null && gi > 0 ? (hi * 6 / gi).toFixed(2) : null, zo = F ? f.short : c.short;
     return (0, a.jsxs)("div", {
-      style: y.app,
+      style: {
+        ...y.app,
+        height: "100dvh",
+        minHeight: 0,
+        display: "flex",
+        flexDirection: "column"
+      },
       children: [(0, a.jsxs)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(180deg,${(F?f:c).color}1A 0%,#070B14 100%)`,
+          background: `linear-gradient(180deg,${(F?f:c).dark}AA,#2F1A70)`,
+          backgroundColor: "#2F1A70",
           borderBottom: `1px solid ${(F?f:c).color}44`
         },
         children: [(0, a.jsxs)("div", {
@@ -17963,7 +17698,8 @@ function mv({playerTeamId:e,
             children: [(0, a.jsxs)("div", {
               style: {
                 fontSize: 44,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold,
                 lineHeight: 1,
                 textShadow: `0 0 20px ${s.gold}55`
@@ -18054,7 +17790,7 @@ function mv({playerTeamId:e,
               children: [Q[O.name]?.runs || 0, " ", (0, a.jsxs)("span", {
                 style: {
                   color: s.muted,
-                  fontSize: 11
+                  fontSize: 13
                 },
                 children: ["(", Q[O.name]?.balls || 0, ")"]
               })]
@@ -18076,7 +17812,7 @@ function mv({playerTeamId:e,
               style: {
                 display: "flex",
                 justifyContent: "space-between",
-                fontSize: 10,
+                fontSize: 12,
                 marginBottom: 3
               },
               children: [(0, a.jsx)("span", {
@@ -18088,7 +17824,7 @@ function mv({playerTeamId:e,
               }), (0, a.jsx)("span", {
                 style: {
                   color: s.gold,
-                  letterSpacing: 1.5,
+                  letterSpacing: 1,
                   fontWeight: 700
                 },
                 children: "MOMENTUM"
@@ -18132,12 +17868,22 @@ function mv({playerTeamId:e,
             })]
           })
         })()]
+      }), (0, a.jsx)(LCB.Stadium, {
+        team: t
+      }), (0, a.jsx)(LCB.Ground, {
+        bat: te.playerBats ? t : o,
+        bowl: te.playerBats ? o : t,
+        me: t,
+        innings: te.inningsNum,
+        overs: N,
+        byBall: C || be && !!X
       }), (0, a.jsxs)("div", {
         ref: Mt,
         style: {
           overflowY: "auto",
-          height: "calc(100dvh - 280px)",
-          padding: "8px 16px"
+          flex: 1,
+          minHeight: 0,
+          padding: "4px 14px"
         },
         children: [N.map((O, _) => (0, a.jsxs)("div", {
           style: {
@@ -18163,7 +17909,7 @@ function mv({playerTeamId:e,
                 children: (O.bowler || "").split(" ").pop()
               }), O.ballType && tl[O.ballType] && (0, a.jsx)("span", {
                 style: {
-                  fontSize: 10,
+                  fontSize: 12,
                   color: s.gold,
                   marginLeft: 4
                 },
@@ -18190,7 +17936,8 @@ function mv({playerTeamId:e,
               }), (0, a.jsx)("span", {
                 style: {
                   fontSize: 16,
-                  fontWeight: 700,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: O.runs >= 14 ? s.green : O.runs <= 4 ? s.red : s.text
                 },
                 children: O.runs
@@ -18209,7 +17956,7 @@ function mv({playerTeamId:e,
           }), _ === N.length - 1 && O.balls.length > 0 && (0, a.jsx)("div", {
             style: {
               marginTop: 8,
-              borderTop: `1px solid ${s.border}`,
+              borderTop: `3px solid ${s.border}`,
               paddingTop: 7,
               display: "flex",
               flexDirection: "column",
@@ -18228,7 +17975,7 @@ function mv({playerTeamId:e,
                 },
                 children: [(0, a.jsxs)("span", {
                   style: {
-                    fontSize: 10,
+                    fontSize: 12,
                     color: s.muted,
                     minWidth: 32,
                     paddingTop: 2,
@@ -18254,7 +18001,7 @@ function mv({playerTeamId:e,
             },
             children: O.milestones.map((P, Re) => (0, a.jsx)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: 700,
                 color: s.gold,
                 background: `${s.gold}1A`,
@@ -18290,7 +18037,8 @@ function mv({playerTeamId:e,
           children: [(0, a.jsx)("div", {
             style: {
               fontSize: 18,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: s.gold
             },
             children: "INNINGS COMPLETE"
@@ -18317,8 +18065,11 @@ function mv({playerTeamId:e,
       }), (0, a.jsxs)("div", {
         style: {
           padding: "10px 16px",
-          background: s.bg,
-          borderTop: `1px solid ${s.border}`
+                    borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: [ot === "AWAIT_OVER" && (0, a.jsxs)(a.Fragment, {
           children: [(0, a.jsx)("div", {
@@ -18401,8 +18152,15 @@ function mv({playerTeamId:e,
       }), be && X && (0, a.jsx)("div", {
         style: y.modal,
         children: (0, a.jsxs)("div", {
+          "data-sheet": 1,
           style: y.modalBox,
-          children: [(0, a.jsxs)("div", {
+          children: [(0, a.jsx)(LCB.Ground, {
+            bat: o,
+            bowl: t,
+            me: t,
+            ball: X,
+            small: !0
+          }), (0, a.jsxs)("div", {
             style: {
               display: "flex",
               justifyContent: "space-between",
@@ -18412,7 +18170,8 @@ function mv({playerTeamId:e,
             children: [(0, a.jsxs)("div", {
               style: {
                 fontSize: 16,
-                fontWeight: 700,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold
               },
               children: ["Over ", te.overNum, " \xB7 Ball ", X.ballNum]
@@ -18421,6 +18180,8 @@ function mv({playerTeamId:e,
                 fontSize: 13,
                 color: s.soft
               },
+              key: X.ballNum,
+              className: X.balls.length ? "lk-late" : "",
               children: [X.runsTally, "/", X.wktsTally, " this over"]
             })]
           }), (0, a.jsxs)("div", {
@@ -18430,6 +18191,7 @@ function mv({playerTeamId:e,
               marginBottom: 12
             },
             children: [X.balls.map((O, _) => (0, a.jsx)("div", {
+              className: _ === X.balls.length - 1 ? "lk-late" : "",
               style: {
                 ...y.ballChip(O.r)
               },
@@ -18446,7 +18208,7 @@ function mv({playerTeamId:e,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 9,
+                fontSize: 11.5,
                 color: s.muted
               },
               children: X.balls.length + _ + 1 === X.ballNum ? "\u2022" : ""
@@ -18455,14 +18217,14 @@ function mv({playerTeamId:e,
             style: {
               ...y.card,
               marginBottom: 10,
-              background: "#060A12",
+              background: "#2F1A70",
               display: "flex",
               justifyContent: "space-between"
             },
             children: [(0, a.jsxs)("div", {
               children: [(0, a.jsx)("div", {
                 style: {
-                  fontSize: 10,
+                  fontSize: 12,
                   color: s.muted
                 },
                 children: "STRIKER"
@@ -18475,7 +18237,7 @@ function mv({playerTeamId:e,
                 children: X.striker?.name?.split(" ").pop()
               }), (0, a.jsxs)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.soft
                 },
                 children: [te.batScores[X.striker?.name]?.runs || 0, "(", te.batScores[X.striker?.name]?.balls || 0, ")"]
@@ -18486,7 +18248,7 @@ function mv({playerTeamId:e,
               },
               children: [(0, a.jsx)("div", {
                 style: {
-                  fontSize: 10,
+                  fontSize: 12,
                   color: s.muted
                 },
                 children: "BOWLER"
@@ -18498,7 +18260,7 @@ function mv({playerTeamId:e,
                 children: X.bowler?.name?.split(" ").pop()
               }), (0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.soft
                 },
                 children: gy(X.bowler)
@@ -18506,7 +18268,7 @@ function mv({playerTeamId:e,
             })]
           }), (0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.gold,
               fontWeight: 700,
               marginBottom: 8,
@@ -18529,7 +18291,7 @@ function mv({playerTeamId:e,
                 padding: "8px 10px",
                 borderRadius: 10,
                 cursor: "pointer",
-                border: `1.5px solid ${Y===O.key?s.gold+"88":s.border}`,
+                border: `3px solid ${Y===O.key?s.gold+"88":s.border}`,
                 background: Y === O.key ? `${s.gold}0E` : s.cardHi
               },
               children: [(0, a.jsx)("span", {
@@ -18551,20 +18313,20 @@ function mv({playerTeamId:e,
                   children: O.label
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 10,
+                    fontSize: 12,
                     color: s.muted
                   },
                   children: O.desc
                 }), O.risk && X.bowler?.bowl < O.risk.threshold && (0, a.jsxs)("div", {
                   style: {
-                    fontSize: 10,
+                    fontSize: 12,
                     color: s.red
                   },
                   children: ["\u26A0\uFE0F Misfire risk at BWL ", X.bowler?.bowl]
                 })]
               }), (0, a.jsxs)("div", {
                 style: {
-                  fontSize: 10,
+                  fontSize: 12,
                   color: s.muted,
                   textAlign: "right",
                   flexShrink: 0,
@@ -18596,9 +18358,11 @@ function mv({playerTeamId:e,
           }), (0, a.jsx)("button", {
             disabled: !Y,
             style: {
-              ...y.btn(Y ? `linear-gradient(135deg,${s.gold},#E8870A)` : "#1A2235", Y ? "#000" : s.muted),
-              fontSize: 15,
-              opacity: Y ? 1 : .5
+              ...y.btn(Y ? `linear-gradient(135deg,${s.gold},#E8870A)` : "#1A2235", Y ? "#000" : s.muted, Y ? 1 : .5),
+              fontSize: 16,
+              position: "sticky",
+              bottom: 0,
+              zIndex: 2
             },
             onClick: () => {
               Y && at(Y)
@@ -18609,11 +18373,19 @@ function mv({playerTeamId:e,
       }), C && (0, a.jsx)("div", {
         style: y.modal,
         children: (0, a.jsxs)("div", {
+          "data-sheet": 1,
           style: y.modalBox,
-          children: [(0, a.jsxs)("div", {
+          children: [(0, a.jsx)(LCB.Ground, {
+            bat: o,
+            bowl: t,
+            me: t,
+            overs: N,
+            small: !0
+          }), (0, a.jsxs)("div", {
             style: {
               fontSize: 18,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: s.gold,
               marginBottom: 4
             },
@@ -18622,13 +18394,13 @@ function mv({playerTeamId:e,
             style: {
               ...y.card,
               marginBottom: 10,
-              background: "#060A12",
+              background: "#2F1A70",
               padding: "10px 12px"
             },
             children: [(0, a.jsx)("div", {
               style: {
-                fontSize: 10,
-                letterSpacing: 1.5,
+                fontSize: 12,
+                letterSpacing: 1,
                 color: s.muted,
                 fontWeight: 700,
                 marginBottom: 8
@@ -18660,7 +18432,7 @@ function mv({playerTeamId:e,
                   flex: 1,
                   ...y.btn(re === O.key ? `linear-gradient(135deg,${s.gold},#E8870A)` : "#1A2235", re === O.key ? "#000" : s.muted),
                   padding: "7px 4px",
-                  fontSize: 10,
+                  fontSize: 12,
                   borderRadius: 9,
                   display: "flex",
                   flexDirection: "column",
@@ -18675,12 +18447,12 @@ function mv({playerTeamId:e,
                 }), (0, a.jsx)("span", {
                   style: {
                     fontWeight: 700,
-                    fontSize: 10
+                    fontSize: 12
                   },
                   children: O.label
                 }), (0, a.jsx)("span", {
                   style: {
-                    fontSize: 8,
+                    fontSize: 11,
                     opacity: .8,
                     textAlign: "center"
                   },
@@ -18697,7 +18469,7 @@ function mv({playerTeamId:e,
             children: re === "simple" ? "Select your bowler \u2014 the over will auto-simulate." : re === "plan" ? "Select your bowler, then choose a delivery type for the over." : "Select your bowler, then choose your delivery before each ball."
           }), (0, a.jsxs)("div", {
             style: {
-              background: "#0D1120",
+              background: "#2F1A70",
               borderRadius: 8,
               padding: "10px 12px",
               marginBottom: 10
@@ -18711,7 +18483,8 @@ function mv({playerTeamId:e,
               children: [(0, a.jsxs)("div", {
                 style: {
                   fontSize: 16,
-                  fontWeight: 700,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: s.text
                 },
                 children: [zo, " ", it, "/", Kt]
@@ -18754,7 +18527,7 @@ function mv({playerTeamId:e,
               }, O.name))
             }), (0, a.jsxs)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted,
                 marginTop: 6
               },
@@ -18791,7 +18564,7 @@ function mv({playerTeamId:e,
               style: {
                 ...y.card,
                 marginBottom: 8,
-                border: `1.5px solid ${xe?s.gold+"88":pn&&O.bowl<52?s.gold+"44":s.border}`,
+                border: `3px solid ${xe?s.gold+"88":pn&&O.bowl<52?s.gold+"44":s.border}`,
                 background: xe ? `${s.gold}0A` : void 0
               },
               children: [(0, a.jsxs)("div", {
@@ -18811,7 +18584,8 @@ function mv({playerTeamId:e,
                   children: [(0, a.jsx)("div", {
                     style: {
                       fontSize: 16,
-                      fontWeight: 700
+                      fontFamily: "Lilita,Baloo,system-ui",
+                      fontWeight: 400
                     },
                     children: O.name
                   }), (0, a.jsxs)("div", {
@@ -18824,7 +18598,7 @@ function mv({playerTeamId:e,
                     children: [(0, a.jsx)("span", {
                       style: {
                         ...y.tag(st === "spin" ? s.gold : s.blue),
-                        fontSize: 9,
+                        fontSize: 11.5,
                         padding: "1px 6px"
                       },
                       children: st === "spin" ? "\u{1F300} Spin" : "\u{1F4A8} Pace"
@@ -18836,14 +18610,14 @@ function mv({playerTeamId:e,
                       children: He
                     }), (0, a.jsxs)("span", {
                       style: {
-                        fontSize: 11,
+                        fontSize: 13,
                         color: s.muted
                       },
                       children: ["BWL ", O.bowl]
                     }), pn && O.bowl < 52 && (0, a.jsx)("span", {
                       style: {
                         ...y.tag(s.gold),
-                        fontSize: 9,
+                        fontSize: 11.5,
                         padding: "1px 5px"
                       },
                       children: "Part-timer"
@@ -18873,7 +18647,7 @@ function mv({playerTeamId:e,
                     children: P > 0 ? P + " ov left" : "open"
                   }), (0, a.jsx)("div", {
                     style: {
-                      fontSize: 11,
+                      fontSize: 13,
                       color: xe ? s.gold : s.muted,
                       marginTop: 2
                     },
@@ -18883,12 +18657,12 @@ function mv({playerTeamId:e,
               }), xe && (0, a.jsxs)("div", {
                 style: {
                   marginTop: 10,
-                  borderTop: `1px solid ${s.border}`,
+                  borderTop: `3px solid ${s.border}`,
                   paddingTop: 10
                 },
                 children: [(0, a.jsx)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.muted,
                     marginBottom: 8,
                     letterSpacing: 1
@@ -18909,7 +18683,7 @@ function mv({playerTeamId:e,
                       padding: "8px 10px",
                       borderRadius: 10,
                       cursor: "pointer",
-                      border: `1.5px solid ${Y===Me.key?s.gold+"88":s.border}`,
+                      border: `3px solid ${Y===Me.key?s.gold+"88":s.border}`,
                       background: Y === Me.key ? `${s.gold}0E` : s.cardHi
                     },
                     children: [(0, a.jsx)("span", {
@@ -18931,14 +18705,14 @@ function mv({playerTeamId:e,
                         children: Me.label
                       }), (0, a.jsx)("div", {
                         style: {
-                          fontSize: 10,
+                          fontSize: 12,
                           color: s.muted,
                           marginTop: 1
                         },
                         children: Me.desc
                       }), Me.risk && O.bowl < Me.risk.threshold && (0, a.jsxs)("div", {
                         style: {
-                          fontSize: 10,
+                          fontSize: 12,
                           color: s.red,
                           marginTop: 2
                         },
@@ -18946,7 +18720,7 @@ function mv({playerTeamId:e,
                       })]
                     }), (0, a.jsxs)("div", {
                       style: {
-                        fontSize: 10,
+                        fontSize: 12,
                         color: s.muted,
                         textAlign: "right",
                         flexShrink: 0,
@@ -19000,7 +18774,8 @@ function mv({playerTeamId:e,
           children: [(0, a.jsx)("div", {
             style: {
               fontSize: 18,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: s.gold,
               marginBottom: 4
             },
@@ -19034,7 +18809,8 @@ function mv({playerTeamId:e,
                   children: [(0, a.jsx)("div", {
                     style: {
                       fontSize: 16,
-                      fontWeight: 700,
+                      fontFamily: "Lilita,Baloo,system-ui",
+                      fontWeight: 400,
                       color: s.gold
                     },
                     children: O.name
@@ -19124,7 +18900,7 @@ function mv({playerTeamId:e,
             }, O.name))]
           }), (0, a.jsx)("button", {
             style: {
-              ...y.btn("#0A0E1A", s.muted),
+              ...y.btn("#2F1A70", s.muted),
               marginTop: 4,
               fontSize: 13,
               padding: "10px"
@@ -19154,7 +18930,7 @@ function mv({playerTeamId:e,
       bat1: f,
       bat2: c,
       report: g
-    } = e, h = d === t, [v, A] = (0, D.useState)(!0), w = il(o.overHistory), R = il(r.overHistory), b = d ? M[d]?.short || d : null, p = Z1(o, r, f, c, b), x = p ? [p.runs > 0 || p.balls > 0 ? `${p.runs}(${p.balls})` : null, p.wkts > 0 ? `${p.wkts}/${p.conceded}` : null].filter(Boolean).join("  &  ") : "", T = (E, z, k) => (0, a.jsxs)("div", {
+    } = e, h = d === t, lcbCheer = LCB.useResult(h, d, t), [v, A] = (0, D.useState)(!0), w = il(o.overHistory), R = il(r.overHistory), b = d ? M[d]?.short || d : null, p = Z1(o, r, f, c, b), x = p ? [p.runs > 0 || p.balls > 0 ? `${p.runs}(${p.balls})` : null, p.wkts > 0 ? `${p.wkts}/${p.conceded}` : null].filter(Boolean).join("  &  ") : "", T = (E, z, k) => (0, a.jsxs)("div", {
       style: {
         ...y.card,
         marginBottom: 10
@@ -19209,7 +18985,7 @@ function mv({playerTeamId:e,
         }), (0, a.jsx)("tbody", {
           children: [...E.batting].sort((m, B) => B.runs - m.runs).map(m => (0, a.jsxs)("tr", {
             style: {
-              borderTop: `1px solid ${s.border}`
+              borderTop: `3px solid ${s.border}`
             },
             children: [(0, a.jsxs)("td", {
               style: {
@@ -19219,7 +18995,7 @@ function mv({playerTeamId:e,
               children: [m.name, " ", m.out ? "" : (0, a.jsx)("span", {
                 style: {
                   color: s.green,
-                  fontSize: 10
+                  fontSize: 12
                 },
                 children: "not out"
               })]
@@ -19304,7 +19080,7 @@ function mv({playerTeamId:e,
         }), (0, a.jsx)("tbody", {
           children: [...E.bowling].sort((m, B) => B.wkts - m.wkts || m.runs - B.runs).map(m => (0, a.jsxs)("tr", {
             style: {
-              borderTop: `1px solid ${s.border}`
+              borderTop: `3px solid ${s.border}`
             },
             children: [(0, a.jsx)("td", {
               style: {
@@ -19353,7 +19129,8 @@ function mv({playerTeamId:e,
         children: (0, a.jsx)("div", {
           style: {
             fontSize: 21,
-            fontWeight: 700,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.gold
           },
           children: "MATCH RESULT"
@@ -19366,7 +19143,7 @@ function mv({playerTeamId:e,
         children: [(0, a.jsxs)("div", {
           style: {
             ...y.card,
-            background: `linear-gradient(135deg,${h?s.green:s.red}22,${h?"#064E3B":"#3D0000"})`,
+            background: `linear-gradient(135deg,${h?s.green:s.red}22,${h?"#1F7A45":"#7A1F3A"})`,
             border: `1.5px solid ${h?s.green:s.red}55`,
             textAlign: "center",
             padding: 20,
@@ -19381,13 +19158,14 @@ function mv({playerTeamId:e,
           }), (0, a.jsx)("div", {
             style: {
               fontSize: 22,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: h ? s.green : s.red
             },
             children: h ? "VICTORY!" : d === null ? "TIED" : "DEFEAT"
           }), (0, a.jsx)("div", {
             style: {
-              color: "#94A3B8",
+              color: "#DDD2F7",
               fontSize: 15,
               marginTop: 4,
               fontWeight: 600
@@ -19424,9 +19202,9 @@ function mv({playerTeamId:e,
               },
               children: [(0, a.jsxs)("div", {
                 style: {
-                  fontSize: 10,
+                  fontSize: 12,
                   color: s.muted,
-                  letterSpacing: 1.5,
+                  letterSpacing: 1,
                   fontWeight: 700,
                   marginBottom: 4
                 },
@@ -19460,7 +19238,7 @@ function mv({playerTeamId:e,
           }), (0, a.jsxs)("div", {
             children: [(0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.gold,
                 letterSpacing: 1,
                 fontWeight: 700
@@ -19469,7 +19247,8 @@ function mv({playerTeamId:e,
             }), (0, a.jsxs)("div", {
               style: {
                 fontSize: 16,
-                fontWeight: 700,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.text
               },
               children: [p.name, " ", (0, a.jsxs)("span", {
@@ -19506,14 +19285,15 @@ function mv({playerTeamId:e,
             },
             children: [(0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted
               },
               children: E
             }), (0, a.jsxs)("div", {
               style: {
                 fontSize: 28,
-                fontWeight: 700,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold
               },
               children: [z.total, "/", z.wickets]
@@ -19560,7 +19340,7 @@ function mv({playerTeamId:e,
                 width: 30,
                 height: 26,
                 borderRadius: 6,
-                background: m.wkts > 0 ? s.red + "22" : m.runs >= 12 ? k + "33" : "#1A2235",
+                background: m.wkts > 0 ? s.red + "22" : m.runs >= 12 ? k + "33" : "#6C50B8",
                 border: `1px solid ${m.wkts>0?s.red+"55":m.runs>=12?k+"55":"#2A3A50"}`,
                 display: "flex",
                 alignItems: "center",
@@ -19591,7 +19371,7 @@ function mv({playerTeamId:e,
           },
           children: [(0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
               marginBottom: 6
             },
@@ -19858,7 +19638,8 @@ function Cv({
           children: [(0, a.jsx)("div", {
             style: {
               fontSize: 21,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: s.gold
             },
             children: "T20 PLAYOFFS"
@@ -19881,7 +19662,6 @@ function Cv({
             fontWeight: 700,
             cursor: "pointer",
             letterSpacing: .3,
-            boxShadow: `0 2px 10px ${s.green}44`
           },
           children: "\u{1F4BE} Save"
         })]
@@ -19907,14 +19687,16 @@ function Cv({
           }), (0, a.jsx)("div", {
             style: {
               fontSize: 22,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: s.gold
             },
             children: "T20 CHAMPION \u{1F3C6}"
           }), (0, a.jsx)("div", {
             style: {
               fontSize: 28,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               marginTop: 4,
               color: K === t ? s.green : s.text
             },
@@ -19950,7 +19732,7 @@ function Cv({
           return (0, a.jsxs)("div", {
             style: {
               ...y.card,
-              border: `1.5px solid ${Qe?s.gold+"55":s.border}`,
+              border: `3px solid ${Qe?s.gold+"55":s.border}`,
               marginBottom: 10
             },
             children: [(0, a.jsxs)("div", {
@@ -19970,7 +19752,7 @@ function Cv({
                   children: X
                 }), (0, a.jsx)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.muted
                   },
                   children: ce
@@ -19978,7 +19760,7 @@ function Cv({
               }), be.result && (0, a.jsx)("span", {
                 style: {
                   ...y.tag(be.winner === t ? s.green : be.winner === null ? s.gold : s.red),
-                  fontSize: 11
+                  fontSize: 13
                 },
                 children: be.winner === t ? "WIN" : be.winner === null ? "NR" : "LOSS"
               })]
@@ -19997,7 +19779,7 @@ function Cv({
                   style: {
                     fontSize: 20
                   },
-                  children: Ue && Ao(Ue)
+                  children: LCB.crest(Ue, 40)
                 }), (0, a.jsx)("div", {
                   style: {
                     fontWeight: 700,
@@ -20007,7 +19789,7 @@ function Cv({
                   children: Ue
                 }), be.winner === Ue && (0, a.jsx)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.green,
                     marginTop: 2
                   },
@@ -20081,7 +19863,7 @@ function Cv({
       children: [(0, a.jsxs)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(180deg,${s.gold}18,#07090F)`,
+          background: `linear-gradient(180deg,${s.gold}18,#2F1A70)`,
           borderBottom: `1px solid ${s.gold}44`,
           flexShrink: 0
         },
@@ -20128,13 +19910,14 @@ function Cv({
             children: [(0, a.jsx)("div", {
               style: {
                 fontSize: 18,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold
               },
               children: "Fictional Squads"
             }), (0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted
               },
               children: "Jump straight into the season"
@@ -20167,7 +19950,7 @@ function Cv({
             children: "Win the T20L"
           }), (0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.soft,
               marginTop: 4
             },
@@ -20247,7 +20030,7 @@ function Cv({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: 700,
                 color: s.gold,
                 flexShrink: 0,
@@ -20265,7 +20048,7 @@ function Cv({
                 children: [h.icon, " ", h.t]
               }), (0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted,
                   lineHeight: 1.6
                 },
@@ -20277,13 +20060,13 @@ function Cv({
           style: {
             ...y.card,
             marginBottom: 12,
-            background: "#080510"
+            background: "#2F1A70"
           },
           children: [(0, a.jsx)("div", {
             style: {
               ...y.label,
               marginBottom: 10,
-              color: "#A855F7"
+              color: "#CFA6FF"
             },
             children: "THE ULTIMATE PRIZE"
           }), (0, a.jsxs)("div", {
@@ -20303,7 +20086,7 @@ function Cv({
               },
               children: ["Win the T20L in 2 of your 3 seasons and you qualify for the ", (0, a.jsx)("strong", {
                 style: {
-                  color: "#A855F7"
+                  color: "#CFA6FF"
                 },
                 children: "International Champions League"
               }), " \u2014 8 league champions, one tournament, the grandest stage in world cricket."]
@@ -20313,14 +20096,17 @@ function Cv({
       }), (0, a.jsx)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0
         },
         children: (0, a.jsx)("button", {
           style: {
             ...y.btn(`linear-gradient(135deg,${s.gold},#E8870A)`, "#000"),
             fontSize: 17,
-            boxShadow: `0 6px 20px ${s.gold}44`
           },
           onClick: () => e("real"),
           children: "\u{1F3DF}\uFE0F Play with Real Squads \u2192"
@@ -20336,7 +20122,7 @@ function Cv({
       children: [(0, a.jsxs)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(180deg,${s.blue}18,#07090F)`,
+          background: `linear-gradient(180deg,${s.blue}18,#2F1A70)`,
           borderBottom: `1px solid ${s.blue}44`,
           flexShrink: 0
         },
@@ -20383,13 +20169,14 @@ function Cv({
             children: [(0, a.jsx)("div", {
               style: {
                 fontSize: 18,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.blue
               },
               children: "Mega Auction"
             }), (0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted
               },
               children: "Build your dream squad from scratch"
@@ -20424,7 +20211,7 @@ function Cv({
             children: "\u20B9120 Cr. 180+ players. 10 teams."
           }), (0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.soft,
               marginTop: 4
             },
@@ -20499,7 +20286,7 @@ function Cv({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: 700,
                 color: s.blue,
                 flexShrink: 0,
@@ -20517,7 +20304,7 @@ function Cv({
                 children: [h.icon, " ", h.t]
               }), (0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted,
                   lineHeight: 1.6
                 },
@@ -20552,7 +20339,7 @@ function Cv({
               children: "\u{1F4A1}"
             }), (0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.soft,
                 lineHeight: 1.6
               },
@@ -20563,14 +20350,17 @@ function Cv({
       }), (0, a.jsx)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0
         },
         children: (0, a.jsx)("button", {
           style: {
             ...y.btn(`linear-gradient(135deg,${s.blue},#2355A8)`, "#fff"),
             fontSize: 17,
-            boxShadow: `0 6px 20px ${s.blue}44`
           },
           onClick: () => e("auction"),
           children: "\u{1F528} Enter the Auction \u2192"
@@ -20614,7 +20404,8 @@ function Cv({
         }), (0, a.jsx)("div", {
           style: {
             fontSize: 21,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.gold
           },
           children: "Choose Your Path"
@@ -20691,13 +20482,14 @@ function Cv({
               children: [(0, a.jsx)("div", {
                 style: {
                   fontSize: 16,
-                  fontWeight: 700,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: s.green
                 },
                 children: "Resume Season"
               }), (0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted
                 },
                 children: "Continue your saved campaign"
@@ -20734,13 +20526,14 @@ function Cv({
               children: [(0, a.jsx)("div", {
                 style: {
                   fontSize: 16,
-                  fontWeight: 700,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: s.blue
                 },
                 children: "Resume Auction"
               }), (0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted
                 },
                 children: "Pick up your auction where you left off"
@@ -20801,13 +20594,14 @@ function Cv({
               children: [(0, a.jsx)("div", {
                 style: {
                   fontSize: 17,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: s.gold
                 },
                 children: "Real Squads"
               }), (0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted
                 },
                 children: "Current 2026 rosters \xB7 Jump straight in"
@@ -20882,13 +20676,14 @@ function Cv({
               children: [(0, a.jsx)("div", {
                 style: {
                   fontSize: 17,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: s.blue
                 },
                 children: "Mega Auction"
               }), (0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted
                 },
                 children: "180 players \xB7 \u20B9120 Cr \xB7 10 teams bidding"
@@ -21173,7 +20968,7 @@ function Cv({
         children: [(0, a.jsx)("div", {
           style: {
             ...y.hdr,
-            background: `linear-gradient(180deg,${g.color}22,#07090F)`,
+            background: `linear-gradient(180deg,${g.color}22,#2F1A70)`,
             borderBottom: `1px solid ${g.color}44`,
             flexShrink: 0
           },
@@ -21194,7 +20989,8 @@ function Cv({
               }), (0, a.jsx)("div", {
                 style: {
                   fontSize: 19,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: g.color,
                   marginTop: 1
                 },
@@ -21224,7 +21020,8 @@ function Cv({
               }), (0, a.jsx)("div", {
                 style: {
                   fontSize: 16,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: s.gold
                 },
                 children: "MEGA AUCTION \u2014 HOW IT WORKS"
@@ -21264,7 +21061,8 @@ function Cv({
                 }), (0, a.jsxs)("span", {
                   style: {
                     fontSize: 18,
-                    fontWeight: 800,
+                    fontFamily: "Lilita,Baloo,system-ui",
+                    fontWeight: 400,
                     color: s.green
                   },
                   children: ["\u20B9", Se, " Cr"]
@@ -21312,7 +21110,7 @@ function Cv({
                   gap: 10,
                   alignItems: "flex-start",
                   padding: "6px 0",
-                  borderBottom: `1px solid ${s.border}`
+                  borderBottom: `2px solid ${s.border}`
                 },
                 children: [(0, a.jsx)("span", {
                   style: {
@@ -21396,7 +21194,7 @@ function Cv({
                     children: G
                   }), (0, a.jsx)("div", {
                     style: {
-                      fontSize: 11,
+                      fontSize: 13,
                       color: s.muted
                     },
                     children: F
@@ -21414,7 +21212,7 @@ function Cv({
               children: [(0, a.jsxs)("div", {
                 style: {
                   fontSize: 12,
-                  letterSpacing: 2,
+                  letterSpacing: 1,
                   color: s.gold,
                   fontWeight: 700,
                   marginBottom: 4
@@ -21436,7 +21234,8 @@ function Cv({
                 }), (0, a.jsx)("div", {
                   style: {
                     fontSize: 18,
-                    fontWeight: 800,
+                    fontFamily: "Lilita,Baloo,system-ui",
+                    fontWeight: 400,
                     color: s.gold
                   },
                   children: M[u]?.name || u
@@ -21463,7 +21262,8 @@ function Cv({
               }) : (0, a.jsxs)("div", {
                 style: {
                   fontSize: 16,
-                  fontWeight: 700,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: s.gold
                 },
                 children: ["Season ", N, " \u2014 New Campaign"]
@@ -21511,7 +21311,7 @@ function Cv({
                     children: M[G.id]?.short || G.id
                   }), G.id === e && (0, a.jsx)("span", {
                     style: {
-                      fontSize: 11,
+                      fontSize: 13,
                       color: g.color,
                       marginLeft: 4
                     },
@@ -21525,7 +21325,7 @@ function Cv({
                   children: [G.w, "W \xB7 ", G.pts, "pts"]
                 }), G.nrr != null && (0, a.jsxs)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: G.nrr >= 0 ? s.green : s.red
                   },
                   children: ["NRR ", G.nrr >= 0 ? "+" : "", (G.nrr || 0).toFixed(3)]
@@ -21582,7 +21382,7 @@ function Cv({
                     children: G.p?.name || "\u2014"
                   }), (0, a.jsx)("div", {
                     style: {
-                      fontSize: 11,
+                      fontSize: 13,
                       color: s.soft
                     },
                     children: M[ci(G.p?.name || "")]?.short || ""
@@ -21634,7 +21434,7 @@ function Cv({
                     },
                     children: [(0, a.jsxs)("span", {
                       style: {
-                        fontSize: 11,
+                        fontSize: 13,
                         color: s.muted,
                         width: 16
                       },
@@ -21651,7 +21451,7 @@ function Cv({
                         children: G
                       }), (Ve.runs > 0 || Ve.wkts > 0) && (0, a.jsxs)("div", {
                         style: {
-                          fontSize: 11,
+                          fontSize: 13,
                           color: s.soft
                         },
                         children: [Ve.runs > 0 ? `${Ve.runs}r` : "", Ve.wkts > 0 ? ` ${Ve.wkts}w` : "", " last season"]
@@ -21715,7 +21515,11 @@ function Cv({
         }), (0, a.jsx)("div", {
           style: {
             padding: "12px 16px",
-            borderTop: `1px solid ${s.border}`,
+            borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
             flexShrink: 0
           },
           children: (0, a.jsx)("button", {
@@ -21751,7 +21555,8 @@ function Cv({
       }), (0, a.jsx)("div", {
         style: {
           fontSize: 20,
-          fontWeight: 800,
+          fontFamily: "Lilita,Baloo,system-ui",
+          fontWeight: 400,
           color: s.gold,
           marginBottom: 12
         },
@@ -21809,7 +21614,8 @@ function Cv({
           children: [(0, a.jsx)("div", {
             style: {
               fontSize: 21,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: s.gold
             },
             children: "AUCTION COMPLETE"
@@ -21841,14 +21647,15 @@ function Cv({
               },
               children: [(0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted
                 },
                 children: "SQUAD"
               }), (0, a.jsx)("div", {
                 style: {
                   fontSize: 24,
-                  fontWeight: 700,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: s.gold
                 },
                 children: q.squad.length
@@ -21862,14 +21669,15 @@ function Cv({
               },
               children: [(0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted
                 },
                 children: "SPENT"
               }), (0, a.jsxs)("div", {
                 style: {
                   fontSize: 24,
-                  fontWeight: 700,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: s.green
                 },
                 children: ["\u20B9", nt(si - q.purse)]
@@ -21883,14 +21691,15 @@ function Cv({
               },
               children: [(0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted
                 },
                 children: "OVERSEAS"
               }), (0, a.jsxs)("div", {
                 style: {
                   fontSize: 24,
-                  fontWeight: 700,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: I.ov > 8 ? s.red : s.blue
                 },
                 children: [I.ov, "/8"]
@@ -21959,7 +21768,7 @@ function Cv({
                 }), (0, a.jsxs)("div", {
                   children: [(0, a.jsx)("div", {
                     style: {
-                      fontSize: 11,
+                      fontSize: 13,
                       color: s.muted,
                       letterSpacing: 1
                     },
@@ -22016,7 +21825,7 @@ function Cv({
             },
             children: [(0, a.jsx)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted,
                 width: 18
               },
@@ -22032,7 +21841,7 @@ function Cv({
                 },
                 children: [Q.name, " ", Q.overseas && (0, a.jsx)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.blue
                   },
                   children: "\u2708"
@@ -22045,13 +21854,13 @@ function Cv({
                 },
                 children: [Dl(Q.role), Q.bat > 60 && (0, a.jsxs)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.blue
                   },
                   children: ["BAT ", Q.bat]
                 }), Q.bowl > 60 && (0, a.jsxs)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.green
                   },
                   children: ["BWL ", Q.bowl]
@@ -22062,7 +21871,11 @@ function Cv({
         }), (0, a.jsx)("div", {
           style: {
             padding: "12px 16px",
-            borderTop: `1px solid ${s.border}`,
+            borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
             flexShrink: 0
           },
           children: (0, a.jsx)("button", {
@@ -22141,7 +21954,8 @@ function Cv({
               }), (0, a.jsxs)("div", {
                 style: {
                   fontSize: 19,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: g.color || s.gold,
                   marginTop: 1
                 },
@@ -22161,13 +21975,14 @@ function Cv({
             children: [(0, a.jsxs)("div", {
               style: {
                 fontSize: 22,
-                fontWeight: 700,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.green
               },
               children: ["\u20B9", nt(Ae.purse), "Cr"]
             }), (0, a.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: s.muted
               },
               children: "purse left"
@@ -22287,176 +22102,21 @@ function Cv({
             })(),
             J = N && N.balls > 0 ? (N.runs / N.balls * 100).toFixed(0) : null,
             Q = N && N.ballsBowled > 0 ? (N.runsConceded / N.ballsBowled * 6).toFixed(1) : null;
-          return (0, a.jsxs)("div", {
-            style: {
-              ...y.cardGlow(s.gold),
-              textAlign: "center",
-              padding: 18
-            },
-            children: [(0, a.jsx)("div", {
-              style: {
-                fontSize: 11,
-                fontWeight: 700,
-                color: I.col,
-                letterSpacing: 1.5,
-                marginBottom: 4,
-                padding: "3px 10px",
-                background: `${I.col}18`,
-                borderRadius: 8,
-                display: "inline-block"
-              },
-              children: I.label
-            }), (0, a.jsx)("div", {
-              style: {
-                ...y.label,
-                marginBottom: 4,
-                marginTop: 4
-              },
-              children: "ON THE BLOCK"
-            }), (0, a.jsxs)("div", {
-              style: {
-                fontSize: 22,
-                fontWeight: 800
-              },
-              children: [Ee.name, " ", Ee.overseas && (0, a.jsx)("span", {
-                style: {
-                  fontSize: 13,
-                  color: s.blue
-                },
-                children: "\u2708"
-              })]
-            }), (0, a.jsx)("div", {
-              style: {
-                fontSize: 12,
-                color: s.soft,
-                marginTop: 2
-              },
-              children: cd(Ee)
-            }), (0, a.jsxs)("div", {
-              style: {
-                display: "flex",
-                justifyContent: "center",
-                gap: 8,
-                marginTop: 8,
-                flexWrap: "wrap"
-              },
-              children: [Dl(Ee.role), Ee.bat > 50 && (0, a.jsxs)("span", {
-                style: {
-                  ...y.tag(s.blue)
-                },
-                children: ["BAT ", Ee.bat]
-              }), Ee.bowl > 50 && (0, a.jsxs)("span", {
-                style: {
-                  ...y.tag(s.green)
-                },
-                children: ["BWL ", Ee.bowl]
-              }), Ee.form > 5 && (0, a.jsx)("span", {
-                style: {
-                  ...y.tag(s.gold)
-                },
-                children: "\u{1F525} In Form"
-              })]
-            }), q && (0, a.jsxs)("div", {
-              style: {
-                marginTop: 10,
-                padding: "8px 12px",
-                background: s.card,
-                borderRadius: 10,
-                border: `1px solid ${s.border}`
-              },
-              children: [(0, a.jsx)("div", {
-                style: {
-                  ...y.label,
-                  marginBottom: 4,
-                  color: s.blue
-                },
-                children: "LAST SEASON"
-              }), (0, a.jsxs)("div", {
-                style: {
-                  display: "flex",
-                  justifyContent: "center",
-                  gap: 16,
-                  flexWrap: "wrap"
-                },
-                children: [N.runs > 0 && (0, a.jsxs)("span", {
-                  style: {
-                    fontSize: 13,
-                    color: s.text
-                  },
-                  children: [(0, a.jsx)("strong", {
-                    style: {
-                      color: s.gold
-                    },
-                    children: N.runs
-                  }), " runs", J ? ` \xB7 SR ${J}` : ""]
-                }), N.wkts > 0 && (0, a.jsxs)("span", {
-                  style: {
-                    fontSize: 13,
-                    color: s.text
-                  },
-                  children: [(0, a.jsx)("strong", {
-                    style: {
-                      color: s.green
-                    },
-                    children: N.wkts
-                  }), "w", Q ? ` \xB7 Econ ${Q}` : ""]
-                })]
-              })]
-            }), (0, a.jsxs)("div", {
-              style: {
-                marginTop: 8,
-                fontSize: 12,
-                color: s.muted
-              },
-              children: ["Base price \u20B9", v.baseP, " Cr"]
-            })]
-          })
-        })(), (0, a.jsxs)("div", {
-          style: {
-            ...y.card,
-            textAlign: "center",
-            padding: 16
-          },
-          children: [(0, a.jsx)("div", {
-            style: {
-              fontSize: 11,
-              color: s.muted,
-              letterSpacing: 2
-            },
-            children: "CURRENT BID"
-          }), (0, a.jsxs)("div", {
-            style: {
-              fontSize: 34,
-              fontWeight: 700,
-              color: s.gold
-            },
-            children: ["\u20B9", v.bid, " Cr"]
-          }), (0, a.jsx)("div", {
-            style: {
-              fontSize: 14,
-              color: v.bidder ? M[v.bidder].color : s.muted,
-              fontWeight: 600,
-              marginTop: 2
-            },
-            children: v.bidder ? `${M[v.bidder].name} leading` : "No bids yet \u2014 opening price"
-          }), v.bidder && te.teams[v.bidder] && te.teams[v.bidder].persona && (0, a.jsxs)("div", {
-            style: {
-              fontSize: 11,
-              color: s.muted,
-              marginTop: 3
-            },
-            children: [dy(te.teams[v.bidder].persona), " \u2014 ", te.teams[v.bidder].persona === "galacticos" ? "won't blink on a star" : te.teams[v.bidder].persona === "bargain" ? "rarely chases \u2014 may fold soon" : te.teams[v.bidder].persona === "needdriven" ? "filling a gap, will fight" : "steady bidder"]
-          })]
-        }), te.log.length > 0 && (0, a.jsxs)("div", {
+          return LCB.Lot({
+            p: Ee, idx: te.idx, pool: te.pool.length, me: e, bid: v.bid, bidder: v.bidder, baseP: v.baseP, log: te.log, group: I.label, about: cd(Ee),
+            mood: v.bidder && te.teams[v.bidder] && te.teams[v.bidder].persona ? `${dy(te.teams[v.bidder].persona)}: ${{ galacticos: "won\u2019t blink on a star", bargain: "rarely chases, may fold soon", needdriven: "filling a gap, will fight" }[te.teams[v.bidder].persona] || "steady bidder"}` : "",
+            last: q ? [N.runs > 0 ? `${N.runs} runs${J ? ` \xB7 SR ${J}` : ""}` : "", N.wkts > 0 ? `${N.wkts}w${Q ? ` \xB7 Econ ${Q}` : ""}` : ""].filter(Boolean).join(", ") : ""
+          });
+        })(), te.log.length > 0 && (0, a.jsxs)("div", {
           style: {
             ...y.card,
             padding: "10px 12px"
           },
           children: [(0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
-              letterSpacing: 2,
+              letterSpacing: 1,
               marginBottom: 6
             },
             children: "RECENT SALES"
@@ -22482,8 +22142,11 @@ function Cv({
       }), (0, a.jsxs)("div", {
         style: {
           padding: "12px 16px",
-          background: s.bg,
-          borderTop: `1px solid ${s.border}`,
+                    borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0
         },
         children: [!it && !H && (0, a.jsx)("div", {
@@ -22534,7 +22197,7 @@ function Cv({
           },
           children: [(0, a.jsx)("span", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
               whiteSpace: "nowrap"
             },
@@ -22547,8 +22210,8 @@ function Cv({
             onChange: N => Y(N.target.value),
             placeholder: String(nt(at * 2)),
             style: {
-              background: "#111C2E",
-              border: `1px solid ${s.border}`,
+              background: "#FFF4D9",
+              border: `3px solid ${s.border}`,
               borderRadius: 7,
               color: s.text,
               fontSize: 14,
@@ -22558,7 +22221,7 @@ function Cv({
             }
           }), (0, a.jsx)("span", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted
             },
             children: "Cr"
@@ -22639,7 +22302,8 @@ function Cv({
             children: [(0, a.jsx)("div", {
               style: {
                 fontSize: 18,
-                fontWeight: 700,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: s.gold
               },
               children: "Squads & Purses"
@@ -22689,7 +22353,7 @@ function Cv({
                     },
                     children: [N, J ? " (You)" : "", !J && q.persona && (0, a.jsx)("span", {
                       style: {
-                        fontSize: 10,
+                        fontSize: 12,
                         color: s.muted,
                         fontWeight: 600,
                         marginLeft: 6
@@ -22697,14 +22361,14 @@ function Cv({
                       children: dy(q.persona)
                     }), M[N]?.coach && (0, a.jsxs)("span", {
                       style: {
-                        fontSize: 10,
+                        fontSize: 12,
                         color: s.muted,
                         marginLeft: 6
                       },
-                      children: [N === e ? (playerCoachName || M[N].coach.name).split(" ").pop() : M[N].coach.name.split(" ").pop(), " ", (0, a.jsx)("span", {
+                      children: [M[N].coach.name.split(" ").pop(), " ", (0, a.jsx)("span", {
                         style: {
                           color: s.muted,
-                          fontSize: 9
+                          fontSize: 11.5
                         },
                         children: "REP "
                       }), (0, a.jsx)("span", {
@@ -22736,7 +22400,7 @@ function Cv({
               }), Q && (q.squad.length > 0 ? (0, a.jsx)("div", {
                 style: {
                   marginTop: 8,
-                  borderTop: `1px solid ${s.border}`,
+                  borderTop: `3px solid ${s.border}`,
                   paddingTop: 6
                 },
                 children: [...q.squad].sort((Z, Se) => Math.max(Se.bat, Se.bowl) - Math.max(Z.bat, Z.bowl)).map(Z => (0, a.jsxs)("div", {
@@ -22874,7 +22538,7 @@ function Cv({
       children: [(0, a.jsx)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(180deg,${g.color}22,#07090F)`,
+          background: `linear-gradient(180deg,${g.color}22,#2F1A70)`,
           borderBottom: `1px solid ${g.color}44`,
           flexShrink: 0
         },
@@ -22895,7 +22559,8 @@ function Cv({
             }), (0, a.jsx)("div", {
               style: {
                 fontSize: 18,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: g.color,
                 marginTop: 1
               },
@@ -22908,15 +22573,16 @@ function Cv({
             },
             children: [(0, a.jsx)("div", {
               style: {
-                fontSize: 10,
+                fontSize: 12,
                 color: s.muted,
-                letterSpacing: 1.5
+                letterSpacing: 1
               },
               children: "CONTRACT YR"
             }), (0, a.jsxs)("div", {
               style: {
                 fontSize: 22,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: A === 3 ? s.gold : s.text
               },
               children: [A, "/3"]
@@ -22999,9 +22665,9 @@ function Cv({
               },
               children: [(0, a.jsxs)("div", {
                 style: {
-                  fontSize: 9,
+                  fontSize: 11.5,
                   color: s.muted,
-                  letterSpacing: 1.5,
+                  letterSpacing: 1,
                   fontWeight: 700,
                   marginBottom: 4
                 },
@@ -23036,7 +22702,8 @@ function Cv({
           }), (0, a.jsxs)("div", {
             style: {
               fontSize: 56,
-              fontWeight: 800,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: R,
               lineHeight: 1,
               marginTop: 4,
@@ -23068,7 +22735,7 @@ function Cv({
               },
               children: [(0, a.jsxs)("div", {
                 style: {
-                  fontSize: 9,
+                  fontSize: 11.5,
                   color: s.muted
                 },
                 children: ["S", H + 1]
@@ -23139,7 +22806,7 @@ function Cv({
               },
               children: [(0, a.jsx)("span", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted,
                   width: 16
                 },
@@ -23176,7 +22843,7 @@ function Cv({
                   children: [C.pts > 0 ? "+" : "", C.pts]
                 }), (0, a.jsxs)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.muted,
                     marginLeft: 6
                   },
@@ -23194,7 +22861,8 @@ function Cv({
           children: [(0, a.jsx)("div", {
             style: {
               fontSize: 16,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: s.gold
             },
             children: "\u{1F504} Season 3 Complete"
@@ -23210,7 +22878,11 @@ function Cv({
       }), (0, a.jsx)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0
         },
         children: (0, a.jsx)("button", {
@@ -23318,7 +22990,7 @@ function Cv({
           children: B
         }), (0, a.jsx)("div", {
           style: {
-            fontSize: 9,
+            fontSize: 11.5,
             color: s.muted,
             marginTop: 2,
             letterSpacing: .5
@@ -23360,7 +23032,7 @@ function Cv({
             style: {
               ...y.card,
               padding: "10px 12px",
-              border: `1.5px solid ${B?o.color+"99":s.border}`,
+              border: `3px solid ${B?o.color+"99":s.border}`,
               background: B ? `${o.color}18` : s.card,
               marginBottom: 0,
               borderRadius: X ? "12px 12px 0 0" : 12
@@ -23405,7 +23077,7 @@ function Cv({
                   children: [m.name, m.overseas && (0, a.jsx)("span", {
                     style: {
                       color: s.blue,
-                      fontSize: 11,
+                      fontSize: 13,
                       marginLeft: 4
                     },
                     children: "\u2708"
@@ -23427,7 +23099,7 @@ function Cv({
                   }), ce.map(ie => (0, a.jsx)("span", {
                     style: {
                       ...y.tag(s.gold),
-                      fontSize: 9,
+                      fontSize: 11.5,
                       padding: "1px 5px"
                     },
                     children: ie
@@ -23451,7 +23123,7 @@ function Cv({
                   children: ["\u20B9", $, "Cr"]
                 }) : (0, a.jsxs)("div", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.muted
                   },
                   children: ["\u20B9", m.price, "Cr"]
@@ -23513,7 +23185,7 @@ function Cv({
               style: {
                 background: s.cardHi,
                 border: `1px solid ${o.color}44`,
-                borderTop: `1px solid ${s.border}`,
+                borderTop: `3px solid ${s.border}`,
                 borderRadius: "0 0 12px 12px",
                 padding: "10px 12px 12px"
               },
@@ -23529,7 +23201,7 @@ function Cv({
                   },
                   children: [(0, a.jsx)("div", {
                     style: {
-                      fontSize: 9,
+                      fontSize: 11.5,
                       color: s.muted,
                       letterSpacing: 1,
                       marginBottom: 3
@@ -23552,7 +23224,7 @@ function Cv({
                     })
                   }), (0, a.jsxs)("div", {
                     style: {
-                      fontSize: 10,
+                      fontSize: 12,
                       color: s.blue,
                       marginTop: 2
                     },
@@ -23564,7 +23236,7 @@ function Cv({
                   },
                   children: [(0, a.jsx)("div", {
                     style: {
-                      fontSize: 9,
+                      fontSize: 11.5,
                       color: s.muted,
                       letterSpacing: 1,
                       marginBottom: 3
@@ -23587,7 +23259,7 @@ function Cv({
                     })
                   }), (0, a.jsxs)("div", {
                     style: {
-                      fontSize: 10,
+                      fontSize: 12,
                       color: s.green,
                       marginTop: 2
                     },
@@ -23645,7 +23317,7 @@ function Cv({
                         children: De.map(at => (0, a.jsx)("span", {
                           style: {
                             ...y.tag(s.gold),
-                            fontSize: 9,
+                            fontSize: 11.5,
                             padding: "1px 5px"
                           },
                           children: at
@@ -23657,7 +23329,7 @@ function Cv({
                       },
                       children: [(0, a.jsx)("div", {
                         style: {
-                          fontSize: 9,
+                          fontSize: 11.5,
                           color: s.muted,
                           letterSpacing: 1,
                           marginBottom: 4
@@ -23694,7 +23366,7 @@ function Cv({
                     }), Mt && (0, a.jsxs)("div", {
                       children: [(0, a.jsx)("div", {
                         style: {
-                          fontSize: 9,
+                          fontSize: 11.5,
                           color: s.muted,
                           letterSpacing: 1,
                           marginBottom: 4
@@ -23755,13 +23427,14 @@ function Cv({
                     children: [(0, a.jsx)("div", {
                       style: {
                         fontSize: 16,
-                        fontWeight: 700,
+                        fontFamily: "Lilita,Baloo,system-ui",
+                        fontWeight: 400,
                         color: s.gold
                       },
                       children: m.bat
                     }), (0, a.jsx)("div", {
                       style: {
-                        fontSize: 9,
+                        fontSize: 11.5,
                         color: s.muted
                       },
                       children: "BAT RATING"
@@ -23777,13 +23450,14 @@ function Cv({
                     children: [(0, a.jsx)("div", {
                       style: {
                         fontSize: 16,
-                        fontWeight: 700,
+                        fontFamily: "Lilita,Baloo,system-ui",
+                        fontWeight: 400,
                         color: s.blue
                       },
                       children: m.bowl
                     }), (0, a.jsx)("div", {
                       style: {
-                        fontSize: 9,
+                        fontSize: 11.5,
                         color: s.muted
                       },
                       children: "BOWL RATING"
@@ -23799,13 +23473,14 @@ function Cv({
                     children: [(0, a.jsxs)("div", {
                       style: {
                         fontSize: 16,
-                        fontWeight: 700,
+                        fontFamily: "Lilita,Baloo,system-ui",
+                        fontWeight: 400,
                         color: m.form >= 7 ? s.green : m.form >= 4 ? s.gold : s.red
                       },
                       children: [m.form, "/10"]
                     }), (0, a.jsx)("div", {
                       style: {
-                        fontSize: 9,
+                        fontSize: 11.5,
                         color: s.muted
                       },
                       children: "FORM"
@@ -23821,13 +23496,14 @@ function Cv({
                     children: [(0, a.jsxs)("div", {
                       style: {
                         fontSize: 16,
-                        fontWeight: 700,
+                        fontFamily: "Lilita,Baloo,system-ui",
+                        fontWeight: 400,
                         color: s.soft
                       },
                       children: ["\u20B9", m.price, "Cr"]
                     }), (0, a.jsx)("div", {
                       style: {
-                        fontSize: 9,
+                        fontSize: 11.5,
                         color: s.muted
                       },
                       children: "MARKET"
@@ -23867,7 +23543,7 @@ function Cv({
       children: [(0, a.jsxs)("div", {
         style: {
           ...y.hdr,
-          background: `linear-gradient(180deg,${o.color}22,#07090F)`,
+          background: `linear-gradient(180deg,${o.color}22,#2F1A70)`,
           borderBottom: `1px solid ${o.color}44`,
           flexShrink: 0
         },
@@ -23891,15 +23567,16 @@ function Cv({
                 style: y.label,
                 children: ["PLAYER RETENTIONS ", (0, a.jsx)("span", {
                   style: {
-                    color: s.faint,
-                    fontSize: 9
+                    color: s.muted,
+                    fontSize: 11.5
                   },
                   children: "v2.4"
                 })]
               }), (0, a.jsxs)("div", {
                 style: {
                   fontSize: 16,
-                  fontWeight: 700,
+                  fontFamily: "Lilita,Baloo,system-ui",
+                  fontWeight: 400,
                   color: o.color,
                   marginTop: 1
                 },
@@ -23913,13 +23590,14 @@ function Cv({
             children: [(0, a.jsxs)("div", {
               style: {
                 fontSize: 20,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+                fontWeight: 400,
                 color: x < 20 ? s.red : s.green
               },
               children: ["\u20B9", x, "Cr"]
             }), (0, a.jsx)("div", {
               style: {
-                fontSize: 10,
+                fontSize: 12,
                 color: s.muted
               },
               children: "purse after"
@@ -23968,7 +23646,7 @@ function Cv({
             },
             children: ["\u{1F916} Auto-Retain ", (0, a.jsx)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 opacity: .8
               },
               children: "(AI picks best 4)"
@@ -23981,13 +23659,13 @@ function Cv({
             border: `1px solid ${s.purple}44`,
             borderRadius: 8,
             padding: "6px 10px",
-            fontSize: 11,
+            fontSize: 13,
             color: s.purple
           },
           children: "\u{1F916} Auto-retained top 4 by: ability rating (70%) + current form + last season output. Ensure your desired XI is covered before confirming."
         }), (0, a.jsxs)("div", {
           style: {
-            fontSize: 11,
+            fontSize: 13,
             color: s.muted,
             marginTop: 6,
             lineHeight: 1.4
@@ -24021,7 +23699,11 @@ function Cv({
       }), (0, a.jsx)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0
         },
         children: (0, a.jsxs)("button", {
@@ -24071,7 +23753,7 @@ function Cv({
           },
           children: [(0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
               letterSpacing: 1
             },
@@ -24079,7 +23761,8 @@ function Cv({
           }), (0, a.jsx)("div", {
             style: {
               fontSize: 16,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap"
@@ -24111,7 +23794,8 @@ function Cv({
         children: [(0, a.jsx)("div", {
           style: {
             fontSize: 21,
-            fontWeight: 700,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.gold
           },
           children: "SEASON AWARDS"
@@ -24140,15 +23824,16 @@ function Cv({
             size: 54
           }), (0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
-              letterSpacing: 2
+              letterSpacing: 1
             },
             children: "CHAMPIONS"
           }), (0, a.jsx)("div", {
             style: {
               fontSize: 22,
-              fontWeight: 700,
+              fontFamily: "Lilita,Baloo,system-ui",
+              fontWeight: 400,
               color: e === t ? s.green : s.text
             },
             children: M[e]?.name || e
@@ -24161,9 +23846,9 @@ function Cv({
           })]
         }), (0, a.jsx)("div", {
           style: {
-            fontSize: 11,
+            fontSize: 13,
             color: s.muted,
-            letterSpacing: 2,
+            letterSpacing: 1,
             margin: "4px 0 8px"
           },
           children: "INDIVIDUAL AWARDS"
@@ -24199,9 +23884,9 @@ function Cv({
           extra: u => `Econ ${(u.runsConceded/u.ballsBowled*6).toFixed(2)}`
         }), (0, a.jsx)("div", {
           style: {
-            fontSize: 11,
+            fontSize: 13,
             color: s.muted,
-            letterSpacing: 2,
+            letterSpacing: 1,
             margin: "14px 0 8px"
           },
           children: "ALL-TIME RECORDS (career)"
@@ -24251,7 +23936,11 @@ function Cv({
       }), (0, a.jsx)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0,
           display: "flex",
           gap: 8
@@ -24310,7 +23999,8 @@ function Cv({
         children: [(0, a.jsx)("div", {
           style: {
             fontSize: 21,
-            fontWeight: 700,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.gold
           },
           children: "SAVES & BACKUP"
@@ -24340,9 +24030,9 @@ function Cv({
           }), " below and keep the code safe \u2014 that always works."]
         }), (0, a.jsx)("div", {
           style: {
-            fontSize: 11,
+            fontSize: 13,
             color: s.muted,
-            letterSpacing: 2,
+            letterSpacing: 1,
             marginBottom: 8
           },
           children: "SAVE SLOTS"
@@ -24367,7 +24057,7 @@ function Cv({
                 width: 28,
                 height: 28,
                 borderRadius: "50%",
-                background: "#1A2235",
+                background: "#6C50B8",
                 flexShrink: 0
               }
             }), (0, a.jsxs)("div", {
@@ -24383,7 +24073,7 @@ function Cv({
                 children: E.i === 0 ? "Autosave" : "Slot " + E.i
               }), (0, a.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: s.muted
                 },
                 children: E.has ? `${M[E.meta.team]?.short||""} \xB7 S${E.meta.seasonYear||1} \xB7 ${E.meta.played} matches \xB7 ${x(E.meta.savedAt)}` : "Empty"
@@ -24447,9 +24137,9 @@ function Cv({
           },
           children: [(0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
-              letterSpacing: 2,
+              letterSpacing: 1,
               marginBottom: 8
             },
             children: "EXPORT (BACKUP CODE \u2014 SURVIVES ANYTHING)"
@@ -24460,12 +24150,12 @@ function Cv({
             style: {
               width: "100%",
               height: 70,
-              background: "#0A0E18",
+              background: "#2F1A70",
               color: s.soft,
-              border: `1px solid ${s.border}`,
+              border: `3px solid ${s.border}`,
               borderRadius: 10,
               padding: 10,
-              fontSize: 11,
+              fontSize: 13,
               fontFamily: "monospace",
               resize: "none",
               boxSizing: "border-box"
@@ -24481,7 +24171,7 @@ function Cv({
             children: "\u{1F4CB} Copy backup code"
           }), (0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
               marginTop: 6
             },
@@ -24493,9 +24183,9 @@ function Cv({
           },
           children: [(0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
-              letterSpacing: 2,
+              letterSpacing: 1,
               marginBottom: 8
             },
             children: "IMPORT A BACKUP CODE"
@@ -24506,12 +24196,12 @@ function Cv({
             style: {
               width: "100%",
               height: 70,
-              background: "#0A0E18",
+              background: "#2F1A70",
               color: s.text,
-              border: `1px solid ${s.border}`,
+              border: `3px solid ${s.border}`,
               borderRadius: 10,
               padding: 10,
-              fontSize: 11,
+              fontSize: 13,
               fontFamily: "monospace",
               resize: "none",
               boxSizing: "border-box"
@@ -24538,7 +24228,7 @@ function Cv({
             padding: "10px 12px",
             borderRadius: 10,
             background: s.card,
-            border: `1px solid ${s.border}`,
+            border: `3px solid ${s.border}`,
             fontSize: 13,
             color: s.gold
           },
@@ -24547,21 +24237,21 @@ function Cv({
           style: {
             marginTop: 16,
             padding: "14px",
-            background: "#080D18",
+            background: "#2F1A70",
             borderRadius: 12,
-            border: `1px solid ${s.border}`
+            border: `3px solid ${s.border}`
           },
           children: [(0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.gold,
-              letterSpacing: 2,
+              letterSpacing: 1,
               marginBottom: 8
             },
             children: "\u{1F916} AI COMMENTARY (OPTIONAL)"
           }), (0, a.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: s.muted,
               marginBottom: 8,
               lineHeight: 1.6
@@ -24579,7 +24269,7 @@ function Cv({
             },
             style: {
               width: "100%",
-              background: "#0D1117",
+              background: "#2F1A70",
               border: `1.5px solid ${s.border}`,
               borderRadius: 8,
               padding: "8px 10px",
@@ -24591,7 +24281,7 @@ function Cv({
             }
           }), (0, a.jsx)("div", {
             style: {
-              fontSize: 10,
+              fontSize: 12,
               color: s.muted,
               marginTop: 6
             },
@@ -24601,7 +24291,11 @@ function Cv({
       }), (0, a.jsx)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0
         },
         children: (0, a.jsx)("button", {
@@ -24637,7 +24331,8 @@ function Cv({
         children: [(0, a.jsx)("div", {
           style: {
             fontSize: 21,
-            fontWeight: 700,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: s.gold
           },
           children: "CHOOSE CAPTAIN"
@@ -24665,7 +24360,7 @@ function Cv({
               display: "flex",
               alignItems: "center",
               gap: 10,
-              border: `1.5px solid ${u?s.gold:s.border}`,
+              border: `3px solid ${u?s.gold:s.border}`,
               background: u ? s.gold + "14" : s.card,
               cursor: "pointer"
             },
@@ -24674,7 +24369,7 @@ function Cv({
                 width: 30,
                 height: 30,
                 borderRadius: "50%",
-                background: u ? s.gold : "#1A2235",
+                background: u ? s.gold : "#6C50B8",
                 color: u ? "#000" : s.muted,
                 display: "flex",
                 alignItems: "center",
@@ -24703,19 +24398,19 @@ function Cv({
                 },
                 children: [Dl(r.role), r.bat > 60 && (0, a.jsxs)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.blue
                   },
                   children: ["BAT ", r.bat]
                 }), r.bowl > 60 && (0, a.jsxs)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.green
                   },
                   children: ["BWL ", r.bowl]
                 }), r.form > 5 && (0, a.jsx)("span", {
                   style: {
-                    fontSize: 11,
+                    fontSize: 13,
                     color: s.gold
                   },
                   children: "\u{1F525}"
@@ -24727,7 +24422,11 @@ function Cv({
       }), (0, a.jsxs)("div", {
         style: {
           padding: "12px 16px",
-          borderTop: `1px solid ${s.border}`,
+          borderTop: `3px solid ${s.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           flexShrink: 0,
           display: "flex",
           gap: 8
@@ -24762,7 +24461,7 @@ function Cv({
         S && (xo(0) || ar(0, S, "Autosave"), ad())
       } catch {}
       ce(nl().some(S => S.has)), Ie(rv())
-    }, []);
+    }, []), LCB.useTop(e);
 
     function da() {
       let S = uv();
@@ -25005,7 +24704,6 @@ function st(S){if(R.clMatch)return lcbFinishCL(S);let U=R.home===i?R.away:R.home
       ln = h.filter(S => S.home === i || S.away === i);
     return (0, a.jsxs)("div", {
       style: {
-        background: s.bg,
         minHeight: "100dvh"
       },
       children: [e === "splash" && (0, a.jsx)(Av, {
@@ -25390,15 +25088,15 @@ function st(S){if(R.clMatch)return lcbFinishCL(S);let U=R.home===i?R.away:R.home
       return this.state.err ? (0, a.jsxs)("div", {
         style: {
           minHeight: "100dvh",
-          background: "#06080F",
-          color: "#E2E8F0",
+          background: "#2F1A70",
+          color: "#FFFFFF",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
           padding: "24px",
           textAlign: "center",
-          fontFamily: "system-ui,-apple-system,Segoe UI,Roboto,sans-serif"
+          fontFamily: "Baloo,system-ui"
         },
         children: [(0, a.jsx)("div", {
           style: {
@@ -25409,7 +25107,8 @@ function st(S){if(R.clMatch)return lcbFinishCL(S);let U=R.home===i?R.away:R.home
         }), (0, a.jsx)("div", {
           style: {
             fontSize: 20,
-            fontWeight: 700,
+            fontFamily: "Lilita,Baloo,system-ui",
+            fontWeight: 400,
             color: "#F4A200",
             marginBottom: 6
           },
@@ -25417,7 +25116,7 @@ function st(S){if(R.clMatch)return lcbFinishCL(S);let U=R.home===i?R.away:R.home
         }), (0, a.jsx)("div", {
           style: {
             fontSize: 14,
-            color: "#94A3B8",
+            color: "#DDD2F7",
             maxWidth: 340,
             lineHeight: 1.5
           },
@@ -25444,8 +25143,8 @@ function st(S){if(R.clMatch)return lcbFinishCL(S);let U=R.home===i?R.away:R.home
           style: {
             marginTop: 22,
             maxWidth: 340,
-            fontSize: 11,
-            color: "#64748B"
+            fontSize: 13,
+            color: "#C3B2EC"
           },
           children: [(0, a.jsx)("summary", {
             style: {

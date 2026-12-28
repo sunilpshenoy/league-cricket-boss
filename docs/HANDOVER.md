@@ -81,7 +81,17 @@ Both are IPL-style T20 franchise games: auction → squad building → season of
   shell.head.html / shell.tail.html        <- The HTML wrapper.
 
 /sp/
-  raw-bundle.js, bundle.readable.js, shells, DEPLOY copy (edit all four together; no build step yet)
+  bundle.readable.js                       <- The game. Edit here.
+  look-sp.js / look-sp.css                 <- Single-player-only drawing (start screen, auction card, match ground).
+  build.js / BUILD.txt                     <- Builds the published page and the DEPLOY copy; build marker.
+  shell.head.html / shell.tail.html        <- The HTML wrapper.
+  old/raw-bundle.js                        <- The compact copy published before the new look. Not used.
+
+/look/
+  look.js / look.css                       <- Shared by both games: crests, nicknames, colours, stadium, ball animation, sounds.
+                                              After editing, run BOTH builds: node mp/build.js && node sp/build.js
+
+/fonts/                                    <- The two lettering styles (open licence).
 
 /tools/
   test_auction_distribution.js             <- Reusable Node test harness (mock Firebase) for the auction/squad-distribution logic.
@@ -96,6 +106,10 @@ Both are IPL-style T20 franchise games: auction → squad building → season of
 **Important:** the variable names throughout (`t`, `l`, `a`, `Q`, `mt`, `yt`, `vo`, etc.) are NOT the product of a minifier — this is simply how the code was originally written/generated. `bundle.readable.js` reformats indentation and line breaks only; it does not rename anything. Renaming would be a large, valuable, but separate refactoring project — flagged in Section 6, not done here.
 
 ---
+
+**Auction pause (MP):** `auction.paused = {by, at}`. Any coach can pause or resume; while it is set nothing may bid, pass or sell, and resuming moves the clocks on by the paused time. The single-player auction has no clock.
+
+**Never edit the published HTML files by hand.** `tools/test_build.js` fails if either differs from its source.
 
 ## 3. Architecture (MP specifically — this is where the complexity lives)
 

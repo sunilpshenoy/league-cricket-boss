@@ -1,7 +1,7 @@
 // Single player Champions League. node sp-champions-league.js win|lose|tie|natural|simfinal|placeholder|reload
 const {chromium}=require('playwright');const fs=require('fs');const who=process.argv[2],ver='new';const REPO=process.env.SPFILE||__dirname+'/../../LeagueCricketBoss_SP_v2.2.html';
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());let bad=0;const log=(...a)=>console.log(`[${ver} ${who}]`,...a),ok=(c,t,x='')=>{if(!c)bad++;log(c?'PASS':'FAIL',t,c?'':x)};
-const file=()=>{let s=fs.readFileSync(REPO,'utf8');const r=(a,b)=>{if(s.split(a).length!==2)throw Error('inject '+a);s=s.replace(a,()=>b)};
+const file=()=>{let s=fs.readFileSync(REPO,'utf8');const r=(a,b)=>{const g=new RegExp([...a.replace(/\s/g,'')].map(c=>c.replace(/[^\w]/,'\\$&')).join('\\s*'),'g');if((s.match(g)||[]).length!==1)throw Error('inject '+a);s=s.replace(g,()=>b)};
  r('return c.total>f.total?(g=d?t:e','window.__tie&&(c.total=f.total);return c.total>f.total?(g=d?t:e');r('P.total>_.total?(xe=A?o:t','window.__tie&&(P.total=_.total),P.total>_.total?(xe=A?o:t');r('function st(S){','function st(S){if(window.__w)S={...S,winner:window.__w==="me"?i:window.__w==="tie"?null:R.home===i?R.away:R.home,result:window.__w==="tie"?"Match tied":"forced result"};');return s};
 await p.route('**/*',r=>r.request().url().startsWith('http://localhost:9/')?r.fulfill({body:file(),contentType:'text/html'}):r.abort());
 await p.addInitScript(()=>{const o=window.setTimeout;window.setTimeout=(f,t,...a)=>o(f,(t||0)/8,...a)});

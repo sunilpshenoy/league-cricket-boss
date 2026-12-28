@@ -1,0 +1,4 @@
+    .lk-teams.sp .lk-team em{display:block;white-space:nowrap;font:700 12px/1.2 Baloo,system-ui;margin-top:3px;text-shadow:0 1px 0 var(--ink),0 0 5px var(--ink)}
+    .lk-lot.sp{display:grid;grid-template-columns:39% 1fr}.lk-lot.sp .lk-stage{height:auto;min-height:clamp(118px,21dvh,190px);border-bottom:0;border-right:4px solid var(--ink)}.lk-lot.sp .lk-stage svg{position:absolute;bottom:0;height:92%;max-width:100%}
+    .lk-lot.sp .lk-who{padding:7px 10px;align-self:center}.lk-lot.sp h2{font-size:clamp(19px,5.9vw,26px)}.lk-lot.sp .lk-stats{flex-direction:column;gap:2px}.lk-lot.sp .lk-stat{width:100%}.lk-lot.sp .lk-tag{font-size:12px;top:6px;left:6px;padding:1px 7px}.lk-lot.sp .lk-tag.two{top:29px}
+    @media (max-height:620px){.lk-block{display:flex;flex-direction:column}.lk-block .lk-bid{order:-1}}

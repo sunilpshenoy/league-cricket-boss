@@ -1,7 +1,7 @@
 // Single player: a tied playoff must always produce a winner (the higher league
 // finisher), and brackets already saved without one must be repaired.
 const fs = require("fs"), path = require("path");
-const src = fs.readFileSync(process.argv[2] || path.join(__dirname, "../LeagueCricketBoss_SP_v2.2.html"), "utf8");
+const src = require("./sp_code.js").read(process.argv[2]);
 let bad = 0; const ok = (c, t, x = "") => { if (!c) bad++; console.log((c ? "ok    " : "WRONG ") + t, c ? "" : JSON.stringify(x)) };
 const i = src.indexOf("function lcbSettle("), e = src.indexOf("return[q,stage]}", i);
 if (i < 0) { ok(false, "no rule for tied playoffs"); process.exit(1) }

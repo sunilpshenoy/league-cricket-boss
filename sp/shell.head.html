@@ -6,18 +6,21 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#06080F">
+  <meta name="theme-color" content="#1D1030">
   <meta name="description" content="League Cricket Boss — manage a T20 franchise across 3 seasons and conquer the International Champions League">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title>League Cricket Boss v2.2</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; width: 100%; background: #06080F; overflow-x: hidden; }
-    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html { background: #2A1766; overflow-x: hidden } html, body { width: 100%; min-height: 100%; }
+    body { font: 700 15px/1.25 Baloo, system-ui, sans-serif; color: #fff; -webkit-tap-highlight-color: transparent; }
     #root { min-height: 100dvh; }
     ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: #0D1117; } ::-webkit-scrollbar-thumb { background: #2D3748; border-radius: 2px; }
     input, textarea { -webkit-appearance: none; appearance: none; }
+    #root input:not([type=file]), #root textarea { background: #FFF4D9 !important; color: #1D1030 !important; border: 3px solid #1D1030 !important; font-weight: 700; }
+/*@LOOK-CSS@*/
+    #root .lk-crest { display: inline-block; vertical-align: middle; }
   </style>
   <!-- Firebase SDK for SP cloud save mirror -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>

@@ -1,7 +1,7 @@
 // Single player: a chase must stop the moment the target is reached.
 // Runs the real over-by-over code from the published page with scripted balls.
 const fs = require("fs"), path = require("path");
-const src = fs.readFileSync(process.argv[2] || path.join(__dirname, "../LeagueCricketBoss_SP_v2.2.html"), "utf8");
+const src = require("./sp_code.js").read(process.argv[2]);
 const cut = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); if (i < 0 || j < 0) throw new Error("not found: " + a); return src.slice(i, j) };
 const code = cut("function Ey(", "function fr(") + cut("function fr(", "function Cy(");
 let bad = 0; const ok = (c, t) => { if (!c) bad++; console.log((c ? "ok    " : "WRONG ") + t) };

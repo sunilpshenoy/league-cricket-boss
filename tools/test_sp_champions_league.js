@@ -1,7 +1,7 @@
 // Single player: Champions League results must count, and only there.
 // (Full playthroughs: tools/e2e/sp-champions-league.js)
 const fs = require("fs"), path = require("path");
-const src = fs.readFileSync(process.argv[2] || path.join(__dirname, "../LeagueCricketBoss_SP_v2.2.html"), "utf8");
+const src = require("./sp_code.js").read(process.argv[2]);
 let bad = 0; const ok = (c, t, x = "") => { if (!c) bad++; console.log((c ? "ok    " : "WRONG ") + t, c ? "" : JSON.stringify(x)) };
 const a = src.indexOf("function lcbVisitor("), z = src.indexOf("function mv({", a);
 if (a < 0) { ok(false, "played Champions League matches are not handled"); process.exit(1) }

@@ -16,11 +16,11 @@
 const fs = require("fs");
 const path = require("path");
 
-const prodFile = path.resolve(__dirname, "..", "LeagueCricketBoss_SP_v2.2.html");
+const prodFile = process.argv[2] || path.resolve(__dirname, "..", "LeagueCricketBoss_SP_v2.2.html");
 let ok = false;
 
 if (fs.existsSync(prodFile)) {
-  const src = fs.readFileSync(prodFile, "utf8");
+  const src = require("./sp_code.js").read(prodFile);
   const sigMatch = src.match(/function zv\(\{[^}]*\}\)\{/);
   if (sigMatch) {
     const usesOnCancel = /onClick:\(\)=>onCancel&&onCancel\(\)/.test(src);
