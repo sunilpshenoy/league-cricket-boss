@@ -49,6 +49,9 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 >   knockouts it must be the real team id. Test: `tools/e2e/sp-champions-league.js`.
 >   Saves carry `clScreen`, so a reload returns to the tournament where it was left. A
 >   match in progress is not saved part-way; it is played again from the start.
+> - **New look:** `preview/index.html` is a design preview of the start, auction and match
+>   screens with sample data. It shares no code or data with the live games. Fonts are
+>   Lilita One and Baloo 2 (free, SIL Open Font License).
 > - **Not known:** the live Firebase security rules cannot be seen from the code.
 
 ---
