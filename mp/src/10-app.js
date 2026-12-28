@@ -115,8 +115,8 @@
       MUM: {
         name: "Mumbai",
         short: "MUM",
-        color: "#1A6BB5",
-        dark: "#001C38",
+        color: "#4AA3FF",
+        dark: "#0B57B8",
         p: [
           ["Rohit Varma", "BAT", 88, 15, 3, 16.3],
           ["Suryakant Yadav", "BAT", 90, 10, 4, 16.3],
@@ -141,8 +141,8 @@
       CHN: {
         name: "Chennai",
         short: "CHN",
-        color: "#D4B000",
-        dark: "#3A2C00",
+        color: "#FFC82E",
+        dark: "#D98200",
         p: [
           ["Ruturaj Gaikwaad", "BAT", 84, 10, 4, 18],
           ["MS Dhonii", "WK", 80, 5, 2, 4],
@@ -167,8 +167,8 @@
       BNG: {
         name: "Bengaluru",
         short: "BNG",
-        color: "#C41E3A",
-        dark: "#6B0010",
+        color: "#FF5964",
+        dark: "#A50F26",
         p: [
           ["Virat Kohali", "BAT", 95, 10, 5, 21],
           ["Rajat Patidaar", "BAT", 80, 10, 4, 11],
@@ -193,8 +193,8 @@
       GJ: {
         name: "Gujarat",
         short: "GJ",
-        color: "#1B4F72",
-        dark: "#0A1F2E",
+        color: "#3CC0DE",
+        dark: "#14617F",
         p: [
           ["Shubhman Gill", "BAT", 88, 10, 5, 16.5],
           ["Jos Buttlar", "WKB", 86, 5, 5, 15.75],
@@ -221,8 +221,8 @@
       KOL: {
         name: "Kolkata",
         short: "KOL",
-        color: "#432268",
-        dark: "#1C0A30",
+        color: "#B983FF",
+        dark: "#5F2BA0",
         p: [
           ["Sunil Narayan", "AR", 72, 84, 3, 13],
           ["Cameron Greene", "AR", 78, 72, 2, 27.25],
@@ -247,8 +247,8 @@
       DEL: {
         name: "Delhi",
         short: "DEL",
-        color: "#1E50B0",
-        dark: "#001C38",
+        color: "#6C96FF",
+        dark: "#D8323C",
         p: [
           ["Axar Patell", "AR", 70, 78, 4, 16.5],
           ["KL Raahul", "WKB", 87, 5, 4, 14],
@@ -273,8 +273,8 @@
       LKO: {
         name: "Lucknow",
         short: "LKO",
-        color: "#A0C4FF",
-        dark: "#1A2F5A",
+        color: "#74E3F5",
+        dark: "#1788B0",
         p: [
           ["Rishabh Paant", "WKB", 88, 10, 5, 27],
           ["Nicholas Poohraan", "WKB", 84, 5, 4, 21],
@@ -299,8 +299,8 @@
       PJB: {
         name: "Punjab",
         short: "PJB",
-        color: "#C41E3A",
-        dark: "#5A0010",
+        color: "#FF7A86",
+        dark: "#B8142B",
         p: [
           ["Shreyas Aiyer", "BAT", 84, 10, 4, 26.75],
           ["Arshdeep Singhh", "BOWL", 18, 80, 4, 18],
@@ -325,8 +325,8 @@
       RJN: {
         name: "Rajasthan",
         short: "RJN",
-        color: "#2E52B8",
-        dark: "#0E1C40",
+        color: "#FF7DB8",
+        dark: "#C22673",
         p: [
           ["Yashasvi Jaiswaal", "BAT", 89, 10, 6, 18],
           ["Vaibhav Suryavanshii", "BAT", 85, 10, 8, 14],
@@ -352,8 +352,8 @@
       HYD: {
         name: "Hyderabad",
         short: "HYD",
-        color: "#E8641E",
-        dark: "#3A1600",
+        color: "#FF9345",
+        dark: "#C94A00",
         p: [
           ["Travis Hedd", "BAT", 86, 20, 4, 6.8],
           ["Abhishek Sharman", "AR", 80, 60, 5, 14],
@@ -667,9 +667,10 @@
       children: [(0, f.jsx)("div", {
         style: {
           flex: 1,
-          height: 6,
-          borderRadius: 3,
-          background: d.faint,
+          height: 14,
+          borderRadius: 9,
+          border: `3px solid ${d.border}`,
+          background: "#fff",
           overflow: "hidden"
         },
         children: (0, f.jsx)("div", {
@@ -685,10 +686,11 @@
       }), (0, f.jsx)("div", {
         "data-clock": "time",
         style: {
-          fontSize: 15,
-          fontWeight: 800,
+          fontSize: 19,
+          fontFamily: "Lilita,Baloo,system-ui",
+          fontWeight: 400,
           color: col,
-          minWidth: 38,
+          minWidth: 42,
           textAlign: "right"
         },
         children: `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`
@@ -716,83 +718,94 @@
     }
   }
   var d = {
-      bg: "#05070E",
-      card: "#0C1422",
-      cardHi: "#111C30",
-      border: "#1A2840",
-      gold: "#F5A623",
-      goldDim: "#B87B10",
-      green: "#0FD99A",
-      red: "#FF4D4D",
-      blue: "#4F8EF7",
-      purple: "#A855F7",
-      muted: "#546480",
-      text: "#E8EEF8",
-      soft: "#8FA3BF",
-      faint: "#2A3A52"
+      bg: "#1D1030",
+      card: "#3A2180",
+      cardHi: "#4B2E9E",
+      border: "#1D1030",
+      gold: "#FFC83D",
+      goldDim: "#FF9A3D",
+      green: "#6BE585",
+      red: "#FF8080",
+      blue: "#6CC8FF",
+      purple: "#CFA6FF",
+      muted: "#C3B2EC",
+      text: "#FFFFFF",
+      soft: "#DDD2F7",
+      faint: "#6C50B8"
     },
     B = {
       app: {
-        fontFamily: "-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
-        background: d.bg,
+        fontFamily: "Baloo,system-ui,sans-serif",
+        fontWeight: 700,
+        lineHeight: 1.25,
         minHeight: "calc(100dvh - 32px)",
         color: d.text,
         maxWidth: 480,
         margin: "0 auto"
       },
       hdr: {
-        background: "linear-gradient(180deg,#0B1020,#070C18)",
+        background: "linear-gradient(180deg,#4B2E9E,#2F1A70)",
         padding: "14px 18px 10px",
-        borderBottom: `1px solid ${d.border}`,
+        borderBottom: `4px solid ${d.border}`,
         position: "sticky",
         top: 0,
         zIndex: 20
       },
       card: {
         background: `linear-gradient(145deg,${d.cardHi},${d.card})`,
-        border: `1px solid ${d.border}`,
-        borderRadius: 16,
+        border: `3px solid ${d.border}`,
+        borderRadius: 20,
+        boxShadow: `0 5px 0 ${d.border}`,
         padding: 14,
-        marginBottom: 10
+        marginBottom: 14
       },
-      btn: (t, l, a = 1) => ({
-        display: "block",
-        width: "100%",
-        padding: "13px 18px",
-        borderRadius: 12,
-        border: "none",
-        cursor: a < 1 ? "not-allowed" : "pointer",
-        fontSize: 16,
-        fontWeight: 700,
-        fontFamily: "inherit",
-        background: t,
-        color: l,
-        opacity: a,
-        marginBottom: 8
-      }),
+      // One chunky button everywhere. The first palette colour in t picks its paint;
+      // anything else (cards, greys) becomes the cream secondary button.
+      btn: (t, l, a = 1) => {
+        const hit = [[d.red, "#E2382D", "#fff"], [d.gold, "#FFC83D", d.bg], [d.green, "#5FD86A", d.bg], ["#1FA855", "#35D07A", d.bg], [d.blue, "#5CC8FF", d.bg], [d.purple, "#B68CFF", d.bg]].find(x => t.includes(x[0])),
+          team = !hit && /^linear/.test(t) && (t.match(/#[0-9a-fA-F]{6}/) || [])[0];
+        return {
+          display: "block",
+          width: "100%",
+          padding: "11px 16px",
+          borderRadius: 16,
+          border: `3px solid ${d.border}`,
+          boxShadow: `0 5px 0 ${d.border},inset 0 4px 0 #ffffff55`,
+          cursor: a < 1 ? "not-allowed" : "pointer",
+          fontSize: 18,
+          fontWeight: 400,
+          lineHeight: 1.15,
+          fontFamily: "Lilita,Baloo,system-ui",
+          background: hit ? hit[1] : team || "#FFF4D9",
+          color: hit ? hit[2] : d.bg,
+          filter: a < 1 ? "saturate(.4) brightness(.82)" : "none",
+          marginBottom: 14
+        }
+      },
       input: {
         width: "100%",
-        background: d.card,
-        border: `1.5px solid ${d.border}`,
+        background: "#FFF4D9",
+        border: `3px solid ${d.border}`,
         borderRadius: 12,
         padding: "12px 16px",
-        color: d.text,
-        fontSize: 16,
+        color: d.bg,
+        fontWeight: 700,
+        fontSize: 18,
         fontFamily: "inherit",
         outline: "none",
         boxSizing: "border-box"
       },
       label: {
-        fontSize: 10,
-        letterSpacing: 2.5,
+        fontSize: 12,
+        letterSpacing: 1.2,
         color: d.muted,
         fontWeight: 700,
         textTransform: "uppercase"
       },
       tag: t => ({
-        background: t + "28",
+        background: t + "33",
         color: t,
-        border: `1px solid ${t}55`,
+        border: `2px solid ${t}88`,
         borderRadius: 8,
         padding: "3px 10px",
         fontSize: 12,
@@ -813,7 +826,7 @@
         height: l,
         borderRadius: "50%",
         background: `radial-gradient(circle at 35% 35%,${e.color},${e.dark})`,
-        border: `1.5px solid ${e.color}${a?"CC":"55"}`,
+        border: `${l > 30 ? 3 : 2}px solid ${a ? "#fff" : d.border}`,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -844,7 +857,7 @@
         style: {
           display: "flex",
           justifyContent: "space-between",
-          fontSize: 10,
+          fontSize: 12,
           color: d.muted,
           marginBottom: 2
         },
@@ -860,7 +873,7 @@
       }), (0, f.jsx)("div", {
         style: {
           height: 4,
-          background: "#1E293B",
+          background: "#ffffff33",
           borderRadius: 2,
           overflow: "hidden"
         },
@@ -935,7 +948,7 @@
           }), (0, f.jsx)("div", {
             style: {
               fontFamily: "monospace",
-              fontSize: 11,
+              fontSize: 13,
               color: d.soft,
               marginTop: 8,
               wordBreak: "break-all"
@@ -1017,7 +1030,9 @@
         display: "flex",
         flexDirection: "column"
       },
-      children: [(0, f.jsx)("div", {
+      children: [H(Stadium, {
+        team: n || mt[0]
+      }), (0, f.jsx)("div", {
         style: B.hdr,
         children: (0, f.jsx)("div", {
           style: B.label,
@@ -1029,46 +1044,15 @@
           overflowY: "auto",
           padding: "12px 16px"
         },
-        children: (0, f.jsx)("div", {
-          style: {
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 8
-          },
-          children: mt.map(m => {
-            let O = Q[m],
-              A = n === m;
-            return (0, f.jsxs)("div", {
-              onClick: () => u(m),
-              style: {
-                ...B.card,
-                border: `2px solid ${A?O.color:O.color+"33"}`,
-                background: `linear-gradient(145deg,${O.color}${A?"33":"1A"},${O.dark||d.card})`,
-                boxShadow: A ? `0 0 0 1px ${O.color}55` : void 0,
-                cursor: "pointer",
-                textAlign: "center",
-                padding: "14px 10px"
-              },
-              children: [(0, f.jsx)(Pt, {
-                id: m,
-                size: 40,
-                ring: A
-              }), (0, f.jsx)("div", {
-                style: {
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: A ? O.color : d.text,
-                  marginTop: 6
-                },
-                children: O.name
-              })]
-            }, m)
-          })
-        })
+        children: H(TeamTiles, { value: n, onPick: u })
       }), (0, f.jsx)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: (0, f.jsx)("button", {
           style: {
@@ -1085,7 +1069,9 @@
         display: "flex",
         flexDirection: "column"
       },
-      children: [(0, f.jsx)("div", {
+      children: [H(Stadium, {
+        team: n
+      }), (0, f.jsx)("div", {
         style: B.hdr,
         children: (0, f.jsxs)("div", {
           style: {
@@ -1142,8 +1128,12 @@
         })]
       }), (0, f.jsxs)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`,
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           display: "flex",
           gap: 10
         },
@@ -1261,7 +1251,8 @@
             fontSize: 28,
             textAlign: "center",
             letterSpacing: 6,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             textTransform: "uppercase",
             marginBottom: 12
           },
@@ -1280,8 +1271,12 @@
         })]
       }), (0, f.jsx)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: [(0, f.jsx)("button", {
           style: {
@@ -1305,7 +1300,9 @@
         display: "flex",
         flexDirection: "column"
       },
-      children: [(0, f.jsx)("div", {
+      children: [H(Stadium, {
+        team: o || mt[0]
+      }), (0, f.jsx)("div", {
         style: B.hdr,
         children: (0, f.jsxs)("div", {
           style: B.label,
@@ -1317,48 +1314,15 @@
           overflowY: "auto",
           padding: "12px 16px"
         },
-        children: (0, f.jsx)("div", {
-          style: {
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 8
-          },
-          children: mt.map(v => {
-            let b = Q[v],
-              M = s.has(v),
-              z = o === v;
-            return (0, f.jsxs)("div", {
-              onClick: () => !M && h(v),
-              style: {
-                ...B.card,
-                border: `2px solid ${z?b.color:b.color+"33"}`,
-                background: `linear-gradient(145deg,${b.color}${z?"33":"1A"},${b.dark||d.card})`,
-                boxShadow: z ? `0 0 0 1px ${b.color}55` : void 0,
-                cursor: M ? "not-allowed" : "pointer",
-                textAlign: "center",
-                padding: "14px 10px",
-                opacity: M ? .4 : 1
-              },
-              children: [(0, f.jsx)(Pt, {
-                id: v,
-                size: 40,
-                ring: z
-              }), (0, f.jsx)("div", {
-                style: {
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: z ? b.color : M ? d.muted : d.text,
-                  marginTop: 6
-                },
-                children: M ? "Taken" : b.name
-              })]
-            }, v)
-          })
-        })
+        children: H(TeamTiles, { value: o, onPick: h, taken: s })
       }), (0, f.jsx)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: [r && (0, f.jsx)("div", {
           style: {
@@ -1433,8 +1397,12 @@
         })]
       }), (0, f.jsxs)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`,
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           display: "flex",
           gap: 10
         },
@@ -1531,11 +1499,13 @@
         display: "flex",
         flexDirection: "column"
       },
-      children: [(0, f.jsxs)("div", {
+      children: [H(Stadium, {
+        team: h?.teamId || mt[0]
+      }), (0, f.jsxs)("div", {
         style: {
           ...B.hdr,
-          background: `linear-gradient(180deg,${d.gold}22,#07090F), #07090F`,
-          borderBottom: `1px solid ${d.gold}44`
+          background: "linear-gradient(180deg,#4B2E9E,#2F1A70)",
+          borderBottom: `4px solid ${d.border}`
         },
         children: [(0, f.jsxs)("div", {
           style: {
@@ -1551,7 +1521,8 @@
             }), (0, f.jsx)("div", {
               style: {
                 fontSize: 28,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                 color: d.gold,
                 letterSpacing: 4,
                 marginTop: 4
@@ -1561,7 +1532,7 @@
           }), (0, f.jsxs)("div", {
             style: {
               ...B.tag(d.blue),
-              fontSize: 11
+              fontSize: 13
             },
             children: [g.length, "/10"]
           })]
@@ -1574,7 +1545,7 @@
           },
           children: (0, f.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: d.gold,
               textAlign: "center"
             },
@@ -1609,7 +1580,7 @@
               fontSize: 14,
               padding: "12px 8px",
               marginBottom: 0,
-              border: `1px solid ${d.border}`
+              border: `3px solid ${d.border}`
             },
             children: copied ? "\u2713 Copied" : "Copy link"
           })]
@@ -1634,8 +1605,9 @@
               alignItems: "center",
               gap: 10,
               padding: "10px 12px",
-              border: `1px solid ${b?x.color+"88":M?d.faint:d.border}`,
-              background: b ? `${x.color}10` : void 0
+              border: `3px solid ${b ? "#fff" : d.border}`,
+              marginBottom: 12,
+              background: M ? d.card : `linear-gradient(100deg,${x.dark},${d.card} 85%)`
             },
             children: [(0, f.jsx)(Pt, {
               id: A,
@@ -1656,7 +1628,7 @@
               }), (0, f.jsx)("div", {
                 style: {
                   fontSize: 12,
-                  color: M ? d.muted : b ? x.color : d.soft,
+                  color: M ? d.muted : "#fff",
                   marginTop: 2
                 },
                 children: M ? "\u{1F916} AI" : b ? `\u{1F464} ${v?.name||"You"}${o?" \xB7 Host":""}` : v ? `\u{1F464} ${v.name}` : "\u{1F464} Player"
@@ -1664,7 +1636,7 @@
             }), !M && (0, f.jsx)("div", {
               style: {
                 ...B.tag(v?.ready ? d.green : d.gold),
-                fontSize: 10
+                fontSize: 12
               },
               children: v?.ready ? "Ready" : "Waiting"
             }), o && !M && !b && (0, f.jsx)("button", {
@@ -1685,8 +1657,12 @@
         })
       }), (0, f.jsxs)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: [e && (0, f.jsx)("div", {
           style: {
@@ -1924,7 +1900,8 @@
       }), (0, f.jsx)("div", {
         style: {
           color: d.green,
-          fontWeight: 800,
+          fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
           fontSize: 18
         },
         children: "Auction Complete!"
@@ -2041,385 +2018,18 @@
       out = humans.filter(T => T !== a && T !== N && (n.passed || {})[T]).map(who),
       over = unsold(n).length,
       status = (N === a || passed) && waiting.length ? `${passed ? "You passed" : "You\u2019re leading"}. Waiting for ${waiting.join(", ")} to bid or pass.` : passed ? "You passed. Selling\u2026" : out.length ? `${out.join(", ")} passed on this player.` : "";
-    return (0, f.jsxs)("div", {
-      style: {
-        ...B.app,
-        height: "calc(100dvh - 32px)",
-        display: "flex",
-        flexDirection: "column"
+    return H(AuctionView, {
+      n, S, a, v, price: D, leader: N, nextPrice: E, canBid: U, leaderName: Xt(N), message: g, status, over, passed,
+      away: hostTeam && hostTeam !== a && isAway(hostTeam) ? `${who(hostTeam)} is away. The auction carries on without them.` : "",
+      spinner: nt, overseas: MP_OVERSEAS.has(S.name), runs: M, resting: r, max: i, autoOn: o,
+      onBid: Ye, onPass: pass, onRest: autoComplete,
+      onMax: _ => {
+        c(_.target.value), O.current = _.target.value
       },
-      children: [(0, f.jsxs)("div", {
-        style: {
-          ...B.hdr,
-          flexShrink: 0
-        },
-        children: [(0, f.jsxs)("div", {
-          style: {
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center"
-          },
-          children: [(0, f.jsxs)("div", {
-            children: [(0, f.jsxs)("div", {
-              style: B.label,
-              children: ["MEGA AUCTION \xB7 ", At]
-            }), (0, f.jsx)("div", {
-              style: {
-                fontSize: 16,
-                fontWeight: 800,
-                color: d.gold,
-                marginTop: 2
-              },
-              children: "War Room"
-            })]
-          }), (0, f.jsxs)("div", {
-            style: {
-              textAlign: "right"
-            },
-            children: [(0, f.jsxs)("div", {
-              style: {
-                fontSize: 20,
-                fontWeight: 800,
-                color: v.purse < 20 ? d.red : d.green
-              },
-              children: ["\u20B9", v.purse, "Cr"]
-            }), (0, f.jsxs)("div", {
-              style: {
-                fontSize: 10,
-                color: d.muted
-              },
-              children: ["purse \xB7 ", (v.players || []).length, " players"]
-            })]
-          })]
-        }), (0, f.jsx)(AuctionClock, {
-          at: n.bidAt
-        })]
-      }), (0, f.jsxs)("div", {
-        style: {
-          flex: 1,
-          overflowY: "auto",
-          padding: "12px 16px"
-        },
-        children: [(0, f.jsxs)("div", {
-          style: {
-            ...B.card,
-            background: `linear-gradient(145deg,${d.gold}14,${d.card})`,
-            border: `1px solid ${d.gold}44`,
-            textAlign: "center",
-            padding: 18,
-            marginBottom: 12
-          },
-          children: [(0, f.jsx)("div", {
-            style: {
-              ...B.tag(nt ? d.purple : S.role === "WKB" || S.role === "WK" ? d.gold : S.role === "AR" ? d.green : S.role === "BOWL" ? d.red : d.blue),
-              marginBottom: 8,
-              fontSize: 11
-            },
-            children: nt ? "\u{1F300} Spinner" : S.role === "WKB" ? "\u{1F9E4} Keeper-Batter" : S.role === "WK" ? "\u{1F9E4} Keeper" : S.role === "AR" ? "\u{1F504} All-rounder" : S.role === "BOWL" ? "\u{1F4A8} Bowler" : "\u{1F3CF} Batter"
-          }), MP_OVERSEAS.has(S.name) && (0, f.jsx)("div", {
-            style: {
-              ...B.tag(d.blue),
-              marginBottom: 8,
-              marginLeft: 6,
-              fontSize: 11
-            },
-            children: "\u2708\ufe0f Overseas"
-          }), (0, f.jsx)("div", {
-            style: B.label,
-            children: "ON THE BLOCK"
-          }), (0, f.jsx)("div", {
-            style: {
-              fontSize: 22,
-              fontWeight: 800,
-              marginTop: 4
-            },
-            children: S.name
-          }), (0, f.jsxs)("div", {
-            style: {
-              fontSize: 12,
-              color: d.muted,
-              marginBottom: 8
-            },
-            children: ["Base \u20B9", S.baseP, "Cr \xB7 ", Q[S.team]?.name]
-          }), (0, f.jsx)(mo, {
-            label: "Batting",
-            value: S.bat,
-            color: d.gold
-          }), (S.bowl || 0) >= 45 && (0, f.jsx)(mo, {
-            label: "Bowling",
-            value: S.bowl,
-            color: d.blue
-          }), (0, f.jsx)(mo, {
-            label: "Form",
-            value: (S.form || 5) * 10,
-            color: (S.form || 5) >= 7 ? d.green : (S.form || 5) >= 4 ? d.gold : d.red,
-            max: 100
-          })]
-        }), (0, f.jsxs)("div", {
-          style: {
-            ...B.card,
-            textAlign: "center",
-            marginBottom: 12
-          },
-          children: [(0, f.jsx)("div", {
-            style: B.label,
-            children: "CURRENT BID"
-          }), (0, f.jsxs)("div", {
-            style: {
-              fontSize: 48,
-              fontWeight: 800,
-              color: d.gold,
-              lineHeight: 1,
-              marginTop: 6
-            },
-            children: ["\u20B9", D, "Cr"]
-          }), (0, f.jsx)("div", {
-            style: {
-              fontSize: 14,
-              color: d.soft,
-              marginTop: 4
-            },
-            children: N ? (0, f.jsxs)(f.Fragment, {
-              children: ["Leading: ", (0, f.jsx)("strong", {
-                style: {
-                  color: N === a ? d.green : d.text
-                },
-                children: Xt(N)
-              })]
-            }) : "No bids yet"
-          }), g && (0, f.jsx)("div", {
-            style: {
-              fontSize: 12,
-              color: d.red,
-              marginTop: 6
-            },
-            children: g
-          })]
-        }), (0, f.jsxs)("div", {
-          style: {
-            display: "flex",
-            gap: 8,
-            marginBottom: 12
-          },
-          children: [(0, f.jsx)("button", {
-            onClick: Ye,
-            disabled: !U,
-            style: {
-              ...B.btn(U ? `linear-gradient(135deg,${d.green},#059669)` : d.faint, "#fff", U ? 1 : .5),
-              flex: 2
-            },
-            children: N === a ? "Leading \u{1F512}" : `Bid \u20B9${E}Cr`
-          }), (0, f.jsx)("button", {
-            onClick: pass,
-            disabled: passed || N === a,
-            style: {
-              ...B.btn(d.card, passed ? d.gold : d.soft, passed || N === a ? .6 : 1),
-              flex: 1,
-              fontSize: 14,
-              border: `1px solid ${passed ? d.gold : d.border}`
-            },
-            children: passed ? "\u2713 Passed" : "Pass"
-          })]
-        }), hostTeam && hostTeam !== a && isAway(hostTeam) && (0, f.jsx)("div", {
-          style: {
-            fontSize: 12,
-            color: d.soft,
-            textAlign: "center",
-            marginBottom: 12
-          },
-          children: `${who(hostTeam)} is away. The auction carries on without them.`
-        }), status && (0, f.jsx)("div", {
-          style: {
-            fontSize: 13,
-            color: d.gold,
-            textAlign: "center",
-            marginBottom: 12
-          },
-          children: status
-        }), over > 0 && (0, f.jsx)("div", {
-          style: {
-            fontSize: 12,
-            color: d.soft,
-            textAlign: "center",
-            marginBottom: 12
-          },
-          children: `${over} unsold ${over === 1 ? "player" : "players"} so far. The computer teams get them at the end.`
-        }), M && (0, f.jsx)("button", {
-          onClick: autoComplete,
-          disabled: r,
-          style: {
-            ...B.btn(r ? d.faint : `linear-gradient(135deg,${d.purple},#6B21A8)`, "#fff", r ? .6 : 1),
-            fontSize: 13,
-            marginBottom: 12
-          },
-          children: r ? "\u23E9 Auto-completing\u2026" : "\u23E9 Auto-Complete Rest of Auction"
-        }), (0, f.jsxs)("div", {
-          style: {
-            ...B.card,
-            marginBottom: 12
-          },
-          children: [(0, f.jsx)("div", {
-            style: {
-              ...B.label,
-              marginBottom: 8
-            },
-            children: "AUTO-BID (THIS PLAYER ONLY)"
-          }), (0, f.jsxs)("div", {
-            style: {
-              display: "flex",
-              gap: 8,
-              alignItems: "center"
-            },
-            children: [(0, f.jsx)("input", {
-              type: "number",
-              placeholder: "Max (\u20B9Cr)",
-              value: i,
-              onChange: _ => {
-                c(_.target.value), O.current = _.target.value
-              },
-              style: {
-                ...B.input,
-                flex: 1,
-                fontSize: 15
-              }
-            }), (0, f.jsx)("button", {
-              onClick: () => {
-                if (!i || parseFloat(i) <= D) {
-                  p("Set max above current bid");
-                  return
-                }
-                h(n.idx), O.current = i, p("Auto-bidding on")
-              },
-              style: {
-                background: o ? `${d.gold}22` : `${d.blue}22`,
-                border: `1px solid ${o?d.gold:d.blue}`,
-                borderRadius: 10,
-                color: o ? d.gold : d.blue,
-                padding: "10px 14px",
-                fontSize: 13,
-                fontWeight: 700,
-                cursor: "pointer",
-                flexShrink: 0
-              },
-              children: o ? "\u26A1 ON" : "\u26A1 Set"
-            })]
-          }), o && (0, f.jsxs)("div", {
-            style: {
-              fontSize: 11,
-              color: d.gold,
-              marginTop: 6
-            },
-            children: ["Auto-bidding up to \u20B9", i, "Cr"]
-          })]
-        }), (n.log || []).length > 0 && (0, f.jsxs)("div", {
-          style: {
-            ...B.card,
-            marginBottom: 12
-          },
-          children: [(0, f.jsxs)("div", {
-            style: {
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: 8
-            },
-            children: [(0, f.jsx)("div", {
-              style: B.label,
-              children: "RECENT SALES"
-            }), (0, f.jsxs)("div", {
-              style: {
-                fontSize: 10,
-                color: d.muted
-              },
-              children: [(n.log || []).length, " sold"]
-            })]
-          }), [...n.log || []].reverse().slice(0, 6).map((_, K) => {
-            let w = _.team === a;
-            return (0, f.jsxs)("div", {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "5px 0",
-                borderBottom: K < 5 ? `1px solid ${d.border}` : "",
-                background: w ? `${d.gold}06` : void 0
-              },
-              children: [(0, f.jsx)(Pt, {
-                id: _.team,
-                size: 22
-              }), (0, f.jsxs)("div", {
-                style: {
-                  flex: 1,
-                  minWidth: 0
-                },
-                children: [(0, f.jsx)("div", {
-                  style: {
-                    fontSize: 12,
-                    fontWeight: w ? 700 : 500,
-                    color: w ? d.gold : d.text,
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap"
-                  },
-                  children: _.name
-                }), (0, f.jsx)("div", {
-                  style: {
-                    fontSize: 10,
-                    color: d.muted
-                  },
-                  children: Q[_.team]?.name
-                })]
-              }), (0, f.jsxs)("div", {
-                style: {
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: w ? d.gold : d.soft
-                },
-                children: ["\u20B9", _.price, "Cr"]
-              }), w && (0, f.jsx)("div", {
-                style: {
-                  fontSize: 9,
-                  color: d.gold
-                },
-                children: "\u2713 You"
-              })]
-            }, K)
-          })]
-        }), (0, f.jsxs)("div", {
-          style: B.card,
-          children: [(0, f.jsxs)("div", {
-            style: {
-              ...B.label,
-              marginBottom: 8
-            },
-            children: ["YOUR SQUAD (", (v.players || []).length, ")"]
-          }), (v.players || []).slice(-5).map((_, K) => (0, f.jsxs)("div", {
-            style: {
-              fontSize: 12,
-              display: "flex",
-              justifyContent: "space-between",
-              padding: "3px 0"
-            },
-            children: [(0, f.jsx)("span", {
-              style: {
-                color: d.soft
-              },
-              children: _.name
-            }), (0, f.jsxs)("span", {
-              style: {
-                color: d.gold
-              },
-              children: ["\u20B9", _.paid, "Cr"]
-            })]
-          }, K)), !(v.players || []).length && (0, f.jsx)("div", {
-            style: {
-              fontSize: 12,
-              color: d.faint
-            },
-            children: "No players yet"
-          })]
-        })]
-      })]
+      onAuto: () => {
+        if (!i || parseFloat(i) <= D) return p("Set max above current bid");
+        h(n.idx), O.current = i, p("Auto-bidding on")
+      }
     })
   }
 
@@ -2552,7 +2162,8 @@
               }), (0, f.jsx)("div", {
                 style: {
                   fontSize: 16,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                   color: M,
                   marginTop: 1
                 },
@@ -2562,7 +2173,7 @@
           }), (0, f.jsxs)("div", {
             style: {
               ...B.tag(d.blue),
-              fontSize: 11
+              fontSize: 13
             },
             children: [A.filter(E => E.result).length, "/", A.length, " done"]
           })]
@@ -2588,7 +2199,7 @@
         return (0, f.jsxs)("div", {
           style: {
             padding: "10px 16px",
-            borderBottom: `1px solid ${d.border}`,
+            borderBottom: `2px solid ${d.border}66`,
             background: `linear-gradient(90deg,${M}18,transparent)`,
             flexShrink: 0
           },
@@ -2606,13 +2217,14 @@
               children: [(0, f.jsx)("div", {
                 style: {
                   fontSize: 22,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                   color: At ? d.green : d.gold
                 },
                 children: U || "\u2014"
               }), (0, f.jsx)("div", {
                 style: {
-                  fontSize: 9,
+                  fontSize: 11.5,
                   color: d.muted,
                   letterSpacing: 1
                 },
@@ -2637,13 +2249,14 @@
                 children: [(0, f.jsx)("div", {
                   style: {
                     fontSize: 16,
-                    fontWeight: 800,
+                    fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                     color: Ye
                   },
                   children: Xt
                 }), (0, f.jsx)("div", {
                   style: {
-                    fontSize: 9,
+                    fontSize: 11.5,
                     color: d.muted,
                     letterSpacing: 1
                   },
@@ -2657,12 +2270,12 @@
               children: [(0, f.jsx)("div", {
                 style: {
                   ...B.tag(At ? d.green : d.muted),
-                  fontSize: 9
+                  fontSize: 11.5
                 },
                 children: At ? "\u{1F3C6} Top 4" : "Outside Top 4"
               }), (0, f.jsxs)("div", {
                 style: {
-                  fontSize: 10,
+                  fontSize: 12,
                   color: d.muted,
                   marginTop: 4
                 },
@@ -2678,7 +2291,7 @@
                 style: {
                   display: "flex",
                   justifyContent: "space-between",
-                  fontSize: 10,
+                  fontSize: 12,
                   color: d.muted,
                   marginBottom: 4
                 },
@@ -2714,7 +2327,7 @@
           display: "flex",
           gap: 4,
           padding: "8px 16px 0",
-          borderBottom: `1px solid ${d.border}`,
+          borderBottom: `2px solid ${d.border}66`,
           flexShrink: 0
         },
         children: [
@@ -2728,7 +2341,7 @@
             flex: 1,
             ...B.btn(o === E ? `linear-gradient(135deg,${M},${Q[a]?.dark||d.bg})` : d.cardHi, o === E ? "#fff" : d.soft),
             padding: "7px 4px",
-            fontSize: 11,
+            fontSize: 13,
             borderRadius: 8,
             marginBottom: 0
           },
@@ -2744,7 +2357,7 @@
           style: {
             ...B.card,
             background: `linear-gradient(145deg,${M}14,${d.card})`,
-            border: `1px solid ${M}44`,
+            border: `3px solid ${d.border}`,
             marginBottom: 12
           },
           children: [(0, f.jsx)("div", {
@@ -2769,7 +2382,7 @@
                 size: 36
               }), (0, f.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: d.soft,
                   marginTop: 4
                 },
@@ -2791,7 +2404,7 @@
                 size: 36
               }), (0, f.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: d.soft,
                   marginTop: 4
                 },
@@ -2852,7 +2465,7 @@
               },
               children: [(0, f.jsx)("span", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: U < 4 ? d.green : d.muted,
                   width: 18,
                   flexShrink: 0
@@ -2879,7 +2492,7 @@
                 })
               }), (0, f.jsxs)("span", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: d.soft
                 },
                 children: [E.p, "P ", E.w, "W ", E.nrr > 0 ? "+" : "", E.nrr.toFixed(2)]
@@ -2913,7 +2526,7 @@
             },
             children: [(0, f.jsxs)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: d.muted,
                 width: 24
               },
@@ -2927,7 +2540,7 @@
               children: [Q[E.home]?.name, " vs ", Q[E.away]?.name]
             }), E.result ? (0, f.jsx)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: E.winner === a ? d.green : E.winner === "TIE" ? d.gold : d.red,
                 fontWeight: 600,
                 maxWidth: 140,
@@ -2939,7 +2552,7 @@
               onClick: () => play(E),
               style: {
                 ...B.tag(d.blue),
-                fontSize: 10,
+                fontSize: 12,
                 fontFamily: "inherit"
               },
               children: r.has(E.home) && r.has(E.away) ? "Play H2H" : "Play"
@@ -2970,14 +2583,14 @@
                 children: [E.name, myInjuries && myInjuries[E.name] ? (0, f.jsxs)("span", {
                   style: {
                     color: d.red,
-                    fontSize: 11,
+                    fontSize: 13,
                     marginLeft: 6
                   },
                   children: ["\u{1F915} out ", myInjuries[E.name], " match", myInjuries[E.name] > 1 ? "es" : ""]
                 }) : null]
               }), (0, f.jsxs)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: d.muted
                 },
                 children: [E.role, " \xB7 BAT ", E.bat, " BOWL ", E.bowl]
@@ -3100,8 +2713,8 @@
       children: [(0, f.jsxs)("div", {
         style: {
           ...B.hdr,
-          background: `linear-gradient(180deg,${d.gold}22,#07090F)`,
-          borderBottom: `1px solid ${d.gold}55`,
+          background: `linear-gradient(180deg,${d.gold}22,#07090F00),#3B2280`,
+          borderBottom: `4px solid ${d.border}`,
           flexShrink: 0
         },
         children: [(0, f.jsx)("div", {
@@ -3110,7 +2723,8 @@
         }), (0, f.jsx)("div", {
           style: {
             fontSize: 18,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             color: d.gold,
             marginTop: 4
           },
@@ -3154,7 +2768,7 @@
               children: x
             }), (0, f.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: d.muted,
                 marginBottom: 10
               },
@@ -3195,7 +2809,7 @@
                   children: h(v)
                 }), A.winner && (0, f.jsx)("div", {
                   style: {
-                    fontSize: 10,
+                    fontSize: 12,
                     marginTop: 2,
                     color: A.winner === v ? d.green : d.red
                   },
@@ -3215,7 +2829,7 @@
                 fontSize: 12,
                 color: d.soft,
                 textAlign: "center",
-                borderTop: `1px solid ${d.border}`,
+                borderTop: `4px solid ${d.border}`,
                 paddingTop: 8,
                 marginBottom: 8
               },
@@ -3359,15 +2973,15 @@
       }), (0, f.jsxs)("div", {
         style: {
           ...B.hdr,
-          background: `linear-gradient(180deg,${d.gold}33,#07090F)`,
-          borderBottom: `1px solid ${d.gold}88`,
+          background: `linear-gradient(180deg,${d.gold}33,#07090F00),#3B2280`,
+          borderBottom: `4px solid ${d.border}`,
           textAlign: "center",
           padding: "20px 18px 16px"
         },
         children: [(0, f.jsx)("div", {
           style: {
             fontSize: 14,
-            letterSpacing: 3,
+            letterSpacing: 1,
             color: d.gold,
             fontWeight: 700
           },
@@ -3375,7 +2989,8 @@
         }), (0, f.jsx)("div", {
           style: {
             fontSize: 22,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             color: d.text,
             marginTop: 4
           },
@@ -3440,7 +3055,7 @@
                 })
               }), (0, f.jsxs)("span", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: d.soft
                 },
                 children: [z.w || 0, "W ", z.l || 0, "L"]
@@ -3482,7 +3097,7 @@
           }].filter(z => z.player).map((z, S) => (0, f.jsxs)("div", {
             style: {
               background: `linear-gradient(145deg,${S===0?d.gold:d.purple}14,${d.card})`,
-              border: `1px solid ${S===0?d.gold:d.purple}44`,
+              border: `3px solid ${d.border}`,
               borderRadius: 12,
               padding: "12px 14px",
               marginBottom: 10,
@@ -3501,7 +3116,7 @@
               },
               children: [(0, f.jsx)("div", {
                 style: {
-                  fontSize: 10,
+                  fontSize: 12,
                   color: d.muted,
                   letterSpacing: 1.5,
                   fontWeight: 700
@@ -3510,7 +3125,8 @@
               }), (0, f.jsx)("div", {
                 style: {
                   fontSize: 17,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                   marginTop: 2
                 },
                 children: z.player.name
@@ -3524,7 +3140,7 @@
               })]
             }), (0, f.jsx)("div", {
               style: {
-                fontSize: 10,
+                fontSize: 12,
                 color: d.muted,
                 textAlign: "right"
               },
@@ -3544,7 +3160,7 @@
             children: "COACH POINTS"
           }), (0, f.jsx)("div", {
             style: {
-              fontSize: 10,
+              fontSize: 12,
               color: d.muted,
               marginBottom: 10
             },
@@ -3559,7 +3175,7 @@
             },
             children: [(0, f.jsx)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: idx === 0 ? d.gold : d.muted,
                 width: 18
               },
@@ -3603,7 +3219,7 @@
           },
           children: [(0, f.jsx)("div", {
             style: {
-              fontSize: 10,
+              fontSize: 12,
               letterSpacing: 4,
               color: d.gold,
               fontWeight: 700,
@@ -3631,7 +3247,8 @@
           }), (0, f.jsx)("div", {
             style: {
               fontSize: 30,
-              fontWeight: 800,
+              fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
               color: d.gold,
               marginBottom: 4
             },
@@ -3656,12 +3273,13 @@
               padding: "14px 20px",
               background: `${d.green}18`,
               borderRadius: 14,
-              border: `1px solid ${d.green}44`
+              border: `3px solid ${d.border}`
             },
             children: [(0, f.jsx)("div", {
               style: {
                 fontSize: 24,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                 color: d.green,
                 marginBottom: 6
               },
@@ -3755,7 +3373,8 @@
         (0, f.jsx)("div", {
           style: {
             fontSize: 18,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             color: d.gold,
             textAlign: "center",
             marginTop: 8,
@@ -3776,7 +3395,7 @@
           style: {
             ...B.card,
             background: `linear-gradient(145deg,${d.green}14,${d.card})`,
-            border: `1px solid ${d.green}44`,
+            border: `3px solid ${d.border}`,
             marginBottom: 16
           },
           children: [
@@ -3801,7 +3420,7 @@
               style: {
                 display: "flex",
                 gap: 10,
-                fontSize: 11,
+                fontSize: 13,
                 color: d.muted
               },
               children: [(0, f.jsxs)("span", {
@@ -3826,7 +3445,7 @@
         }),
         (0, f.jsx)("div", {
           style: {
-            fontSize: 11,
+            fontSize: 13,
             color: d.muted,
             marginBottom: 8,
             minHeight: 16
@@ -3867,7 +3486,7 @@
           children: [
             (0, f.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: 700,
                 padding: "3px 8px",
                 borderRadius: 20,
@@ -3878,7 +3497,7 @@
             }),
             (0, f.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: 700,
                 padding: "3px 8px",
                 borderRadius: 20,
@@ -3901,7 +3520,7 @@
               (0, f.jsx)("div", {
                 style: {
                   ...B.label,
-                  fontSize: 10,
+                  fontSize: 12,
                   marginBottom: 6
                 },
                 children: roleLabel
@@ -3934,7 +3553,7 @@
                       }),
                       (0, f.jsx)("span", {
                         style: {
-                          fontSize: 9,
+                          fontSize: 11.5,
                           opacity: .75
                         },
                         children: roleRatingLabel(p)
@@ -3990,7 +3609,7 @@
               }),
               (0, f.jsx)("span", {
                 style: {
-                  fontSize: 9,
+                  fontSize: 11.5,
                   opacity: .75
                 },
                 children: roleRatingLabel(p)
@@ -4161,15 +3780,22 @@
             marginBottom: 20
           },
           children: [
-            (0, f.jsx)(Pt, {
-              id: teamId,
-              size: 56,
-              ring: !0
+            (0, f.jsx)("div", {
+              style: {
+                display: "grid",
+                placeItems: "center"
+              },
+              children: (0, f.jsx)(Pt, {
+                id: teamId,
+                size: 84,
+                ring: !0
+              })
             }),
             (0, f.jsx)("div", {
               style: {
                 fontSize: 20,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                 color: team.color || d.gold,
                 marginTop: 10
               },
@@ -4179,7 +3805,7 @@
               style: {
                 ...B.tag(tier.color),
                 marginTop: 8,
-                fontSize: 11
+                fontSize: 13
               },
               children: `${tier.icon} ${tier.label}`
             })
@@ -4189,7 +3815,7 @@
           style: {
             ...B.card,
             background: `linear-gradient(145deg,${tier.color}14,${d.card})`,
-            border: `1px solid ${tier.color}44`,
+            border: `3px solid ${d.border}`,
             padding: 20
           },
           children: [
@@ -4278,7 +3904,8 @@
         (0, f.jsx)("div", {
           style: {
             fontSize: 22,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             color: d.gold,
             textAlign: "center",
             marginBottom: 6
@@ -4383,7 +4010,8 @@
         (0, f.jsx)("div", {
           style: {
             fontSize: 20,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             color: d.gold,
             textAlign: "center",
             marginBottom: 4
@@ -4431,7 +4059,7 @@
               }),
               (0, f.jsx)("span", {
                 style: {
-                  fontSize: 9,
+                  fontSize: 11.5,
                   opacity: .75
                 },
                 children: roleRatingLabel(p)
@@ -4471,7 +4099,7 @@
               }),
               (0, f.jsx)("span", {
                 style: {
-                  fontSize: 9,
+                  fontSize: 11.5,
                   opacity: .75
                 },
                 children: roleRatingLabel(p)
@@ -4489,7 +4117,7 @@
         }),
         !canSave && (0, f.jsx)("div", {
           style: {
-            fontSize: 11,
+            fontSize: 13,
             color: d.muted,
             textAlign: "center",
             marginTop: 10
@@ -4605,7 +4233,7 @@
         typeof window < "u" && window.removeEventListener("lcb:writeError", on)
       }
     }, []);
-    const [cut, setCut] = (0, R.useState)(!1);
+    const [look] = (0, R.useState)(() => LOOK.pick(mt)), [cut, setCut] = (0, R.useState)(!1);
     (0, R.useEffect)(() => {
       if (!n) return;
       let id = null;
@@ -4702,38 +4330,21 @@
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        padding: 24,
+        padding: "8px 20px 14px",
+        position: "relative",
         textAlign: "center"
       },
-      children: [(0, f.jsx)("div", {
-        style: {
-          fontSize: 52,
-          marginBottom: 16
-        },
-        children: "\u{1F3C6}"
+      children: [H(Stadium, {
+        team: look
+      }), H("div", { className: "lk-corner" }, H(MuteToggle)), H(TitleArt, {
+        team: look
       }), (0, f.jsx)("div", {
         style: {
-          fontSize: 28,
-          fontWeight: 800,
-          color: d.gold
-        },
-        children: "LEAGUE CRICKET BOSS"
-      }), (0, f.jsx)("div", {
-        style: {
+          color: "#fff",
           fontSize: 12,
-          color: d.muted,
-          marginTop: 6,
-          letterSpacing: 2
+          textShadow: `0 2px 0 ${d.bg}`
         },
-        children: "MULTIPLAYER \xB7 v1.5"
-      }), (0, f.jsx)("div", {
-        style: {
-          color: d.gold,
-          marginTop: 4,
-          fontSize: 10,
-          letterSpacing: 1
-        },
-        children: "BUILD " + BUILD_ID
+        children: "MULTIPLAYER \xB7 BUILD " + BUILD_ID
       }), o === "connecting" && (0, f.jsx)("div", {
         style: {
           color: d.muted,
@@ -4774,11 +4385,11 @@
           onClick: () => resume(lastCode),
           children: ["\u21A9 Resume game ", lastCode]
         }), (0, f.jsx)("button", {
-          style: B.btn(`linear-gradient(135deg,${d.gold},#B87B10)`, "#000"),
+          style: B.btn(d.red, "#fff"),
           onClick: () => l("host"),
           children: "\u{1F3DF} Host a Game"
         }), (0, f.jsx)("button", {
-          style: B.btn(`linear-gradient(135deg,${d.blue},#2355A8)`, "#fff"),
+          style: B.btn(d.gold, "#000"),
           onClick: () => l("join"),
           children: "\u{1F517} Join a Game"
         })]

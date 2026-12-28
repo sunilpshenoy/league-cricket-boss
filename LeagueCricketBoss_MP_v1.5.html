@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#06080F">
+  <meta name="theme-color" content="#1D1030">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta property="og:title" content="League Cricket Boss: Multiplayer">
@@ -15,11 +15,93 @@
   <title>League Cricket Boss – Multiplayer v1.5</title>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html,body{height:100%;width:100%;background:#06080F;overflow-x:hidden}
-    body{font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+    html{background:#2A1766;overflow-x:hidden}html,body{width:100%;min-height:100%}
+    body{font:700 15px/1.25 Baloo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
     #root{min-height:100dvh}
     input,textarea{-webkit-appearance:none;appearance:none}
     ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#0D1117}::-webkit-scrollbar-thumb{background:#2D3748;border-radius:2px}
+    /* ---- the look ---- */
+    @font-face{font-family:Lilita;src:url(fonts/lilita-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+    @font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-700-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+    @font-face{font-family:Baloo;src:url(fonts/baloo-2-latin-800-normal.woff2) format("woff2");font-weight:800 900;font-display:swap}
+    :root{--ink:#1D1030;--cream:#FFF4D9;--sun:#FFC83D}
+    body::before{content:"";position:fixed;inset:0;z-index:-2;background:repeating-conic-gradient(from 0deg at 50% -12%,#ffffff0b 0 7deg,#0000 7deg 14deg),linear-gradient(#2A1766,#56268C 60%,#8E3580)}
+    button{touch-action:manipulation;transition:transform .07s}
+    button:active:not(:disabled){transform:translateY(3px)}
+    button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+    input::placeholder{color:#1D103088}
+    .lk-d{font-family:Lilita,Baloo,system-ui;font-weight:400}
+    .lk-d small{font-size:.62em;margin-left:.08em}
+    .lk-h{font-size:21px;line-height:1.1;color:#fff}
+    .lk-out{color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}
+    .lk-sky{position:fixed;inset:0;z-index:-1;width:100%;height:100%;max-width:480px;margin:0 auto}
+    .beam{transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate;opacity:.2}.beam.b{animation-duration:9s;animation-direction:alternate-reverse}
+    @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+    .bulb{animation:bulb 2.4s infinite}@keyframes bulb{50%{opacity:.65}}
+    .fan,.lk-fan{animation:hop .9s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-3px)}}
+    .lk-corner{position:absolute;top:10px;right:10px;z-index:3}
+    .lk-mute{display:inline-grid;place-items:center;width:40px;height:30px;cursor:pointer}
+    .lk-corner .lk-mute{height:40px;border-radius:50%;background:var(--ink)}
+    .lk-note{color:#fff;background:#1D1030D9;border-radius:12px;padding:6px 12px;font-size:14px;text-align:center;margin:0 auto 12px;width:fit-content;max-width:100%}
+    .lk-paper{background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);margin-bottom:15px}
+    /* start */
+    .lk-title{width:100%;display:flex;flex-direction:column;align-items:center}
+    .lk-logo{text-align:center;line-height:.86;margin:6px 0 0;transform:rotate(-4deg);filter:drop-shadow(0 6px 0 var(--ink));font:400 16px Lilita,Baloo,system-ui}
+    .lk-logo i,.lk-logo b{display:block;font-style:normal;font-weight:400;line-height:.88}
+    .lk-logo i{font-size:clamp(26px,8.6vw,38px)}.lk-logo b{font-size:clamp(56px,19vw,88px);color:var(--sun);-webkit-text-stroke:10px var(--ink)}
+    .lk-logo b+b{color:#fff;font-size:clamp(52px,17.5vw,82px)}
+    .lk-hero{height:clamp(130px,31dvh,290px);margin-top:-14px;cursor:pointer}.lk-hero svg{height:100%}
+    .lk-hitter{transform-box:view-box;transform-origin:118px 128px;animation:ready 1.5s ease-in-out infinite alternate}.lk-hitter.swing{animation:swing .55s cubic-bezier(.3,0,.2,1)}
+    @keyframes ready{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}
+    @keyframes swing{20%{transform:rotate(26deg)}60%{transform:rotate(-150deg)}to{transform:rotate(0)}}
+    /* auction */
+    .lk-lot{overflow:hidden}.lk-lot .lk-stage svg{animation:walk .5s cubic-bezier(.2,1.4,.4,1)}@keyframes walk{from{transform:translate(20%,10%)}}
+    .lk-stage{height:clamp(120px,25dvh,240px);position:relative;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 105%,var(--k) 0 9deg,var(--k2) 9deg 18deg);border-bottom:4px solid var(--ink);display:flex;justify-content:center;align-items:flex-end}
+    .lk-stage svg{height:98%}
+    .lk-tag{position:absolute;top:8px;left:8px;background:var(--ink);color:#fff;border-radius:10px;padding:2px 9px;font-size:13px}.lk-tag.two{top:38px}.lk-tag.right{left:auto;right:8px;font-size:12px}
+    .lk-who{padding:6px 14px 9px;text-align:center}.lk-who h2{font-size:clamp(23px,7vw,30px);line-height:1.05}.lk-sub{font-size:14px;color:#5B4A78}
+    .lk-stats{display:flex;gap:10px;margin-top:4px}.lk-stat{flex:1;display:flex;align-items:center;gap:5px;font-size:13px}
+    .lk-meter{flex:1;height:12px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.lk-meter i{display:block;height:100%}
+    .lk-bid{background:var(--sun);display:flex;align-items:center;gap:10px;padding:5px 13px}
+    .lk-price{font-size:clamp(36px,11.4vw,48px);line-height:1.05;white-space:nowrap;animation:up .3s}@keyframes up{40%{transform:scale(1.25) rotate(-4deg)}}
+    .lk-lead{flex:1;text-align:right;font-size:14px;line-height:1.2;min-width:0}.lk-lead strong{display:block;font-size:16px}.lk-msg{color:#A3160C}
+    .lk-row{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:15px}.lk-row .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lk-row+.lk-row{border-top:2px solid #1D103055}
+    /* match */
+    .lk-toss{min-height:calc(100dvh - 32px);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center}
+    .lk-vs{display:flex;align-items:center;justify-content:center;gap:16px}.lk-vs b{font-size:34px}
+    .lk-tossh{font-size:34px}.lk-tossbox{width:100%;max-width:350px;padding:14px 16px}.lk-tossbox .lk-h{color:var(--ink)}
+    .lk-coin{width:112px;height:112px;filter:drop-shadow(0 6px 0 var(--ink))}.lk-coin.spin{animation:coin .42s linear infinite}@keyframes coin{50%{transform:translateY(-26px) scaleX(.06)}}
+    .lk-result{font-size:44px;line-height:1.1;margin:4px 0 8px}
+    .lk-bug{display:flex;align-items:stretch;overflow:hidden;color:#fff;background:var(--ink);border:4px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink)}
+    .lk-bug small{display:block;font-size:12px;line-height:1.15;color:#CDBCF0}.lk-bug .t{display:grid;place-items:center;padding:0 11px;font-size:19px;border-radius:12px 0 0 12px}
+    .lk-bug .s{flex:1;padding:3px 10px;min-width:0}.lk-bug .s .lk-d{font-size:29px;line-height:1.05;white-space:nowrap}.lk-bug em{font-style:normal;font-size:15px}
+    .lk-bug .n{background:var(--sun);color:var(--ink);text-align:center;padding:2px 11px;border-radius:0 12px 12px 0;display:flex;flex-direction:column;justify-content:center}.lk-bug .n small{color:var(--ink)}.lk-bug .n b{font-size:20px;line-height:1}
+    .lk-trio{display:flex;gap:6px;margin:9px 0 0}.lk-trio div{flex:1;min-width:0;background:#1D1030D9;color:#fff;border-radius:11px;padding:3px 8px;line-height:1.15}.lk-trio small{display:block;font-size:11px;color:#CDBCF0}.lk-trio b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lk-trio span{font-size:13px;color:var(--sun)}
+    .lk-ground{display:block;width:100%;height:clamp(135px,31dvh,330px);margin:6px 0;overflow:visible}.lk-ground.small{height:clamp(120px,22dvh,250px)}
+    .lk-over{display:flex;gap:6px;justify-content:center;margin-bottom:6px}.lk-over i{font-style:normal;width:29px;height:29px;border-radius:50%;border:3px solid var(--ink);background:#ffffff40;color:var(--ink);display:grid;place-items:center;font-size:15px;line-height:1}
+    .lk-over .r{background:var(--cream)}.lk-over .f{background:#4FC3FF}.lk-over .s{background:var(--sun)}.lk-over .w{background:#E2382D;color:#fff}
+    .lk-line{color:#fff;background:#1D1030D9;border-radius:11px;padding:3px 11px;width:fit-content;max-width:100%;text-align:center;font-size:15px;line-height:1.2;margin:0 auto 6px}
+    .lk-ask{background:var(--sun);border:3px solid var(--ink);border-radius:11px;padding:0 11px;width:fit-content;color:var(--ink);text-align:center;font-size:15px;margin:0 auto 8px}
+    .lk-teams{display:grid;grid-template-columns:1fr 1fr;gap:11px 10px;padding-bottom:6px}
+    .lk-team{display:flex;align-items:center;gap:8px;min-width:0;min-height:60px;padding:5px 8px;border:4px solid var(--ink);border-radius:17px;box-shadow:0 5px 0 var(--ink),inset 0 4px 0 #ffffff40;background:linear-gradient(120deg,var(--k),var(--k2));color:#fff;font:400 18px Lilita,Baloo,system-ui;text-shadow:0 2px 0 var(--ink);text-align:left;cursor:pointer}
+    .lk-team svg{width:42px;height:42px;flex:none}.lk-team.on{background:#fff;color:var(--ink);text-shadow:none;box-shadow:0 5px 0 var(--ink),0 0 0 4px var(--sun)}.lk-team:disabled{filter:grayscale(.8) brightness(.75)}
+    .lk-shots{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:12px}
+    .lk-tile{grid-column:span 2;min-height:64px;border-radius:17px;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink),inset 0 4px 0 #ffffff66;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 15px/1.05 Baloo,system-ui;color:var(--ink);cursor:pointer}
+    .lk-tile:nth-child(n+4){grid-column:span 3}.lk-tile svg{height:23px;width:36px}
+    .lk-risk{display:flex;gap:3px;margin-top:3px}.lk-risk i{width:10px;height:6px;border-radius:3px;background:#00000030}.lk-risk i.on{background:var(--ink)}
+    /* moments */
+    .lk-fx{position:fixed;inset:0;max-width:480px;margin:0 auto;pointer-events:none;overflow:hidden;z-index:900}
+    .lk-boom{position:absolute;left:50%;top:40%;width:min(104%,420px);animation:boom 1.35s cubic-bezier(.2,1.6,.4,1) both;transform:translate(-50%,-50%)}
+    .lk-spin{transform-box:fill-box;transform-origin:center;animation:turn 6s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+    @keyframes boom{0%{transform:translate(-50%,-50%) rotate(-40deg) scale(0)}22%,82%{transform:translate(-50%,-50%) rotate(-7deg) scale(1);opacity:1}100%{transform:translate(-50%,-50%) rotate(4deg) scale(1.5);opacity:0}}
+    .lk-conf{position:absolute;width:10px;height:15px;top:36%;left:50%;border-radius:2px;animation:conf 1.35s ease-out both}@keyframes conf{65%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+    .lk-ribbon{position:absolute;top:128px;left:50%;width:max-content;max-width:92%;color:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:5px 14px;font-size:16px;animation:rib 1.7s both}
+    @keyframes rib{0%{transform:translate(-50%,-30px) rotate(-6deg);opacity:0}12%,82%{transform:translate(-50%,0) rotate(-2deg);opacity:1}100%{transform:translate(-50%,-16px);opacity:0}}
+    .lk-shake{animation:shake .4s}@keyframes shake{20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,0)}}
+    @media (max-width:359px){.lk-line{font-size:13.5px}.lk-team{font-size:15.5px;gap:6px;padding:4px 5px}.lk-team svg{width:34px;height:34px}.lk-stat{font-size:12px;gap:3px}.lk-tile{font-size:13.5px}.lk-bug .s .lk-d{font-size:24px}.lk-bug small{font-size:11px}}
+    @media (max-height:720px){.lk-ground{height:26dvh}}
+    @media (max-height:600px){.lk-ground{height:20dvh}.lk-tile{min-height:54px}.lk-tile svg{height:18px}.lk-hero{height:26dvh}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}.lk-boom,.lk-ribbon{animation:none!important}.lk-ribbon{transform:translate(-50%,0)}}
   </style>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -165,8 +247,8 @@ Error generating stack: `+e.message+`
       MUM: {
         name: "Mumbai",
         short: "MUM",
-        color: "#1A6BB5",
-        dark: "#001C38",
+        color: "#4AA3FF",
+        dark: "#0B57B8",
         p: [
           ["Rohit Varma", "BAT", 88, 15, 3, 16.3],
           ["Suryakant Yadav", "BAT", 90, 10, 4, 16.3],
@@ -191,8 +273,8 @@ Error generating stack: `+e.message+`
       CHN: {
         name: "Chennai",
         short: "CHN",
-        color: "#D4B000",
-        dark: "#3A2C00",
+        color: "#FFC82E",
+        dark: "#D98200",
         p: [
           ["Ruturaj Gaikwaad", "BAT", 84, 10, 4, 18],
           ["MS Dhonii", "WK", 80, 5, 2, 4],
@@ -217,8 +299,8 @@ Error generating stack: `+e.message+`
       BNG: {
         name: "Bengaluru",
         short: "BNG",
-        color: "#C41E3A",
-        dark: "#6B0010",
+        color: "#FF5964",
+        dark: "#A50F26",
         p: [
           ["Virat Kohali", "BAT", 95, 10, 5, 21],
           ["Rajat Patidaar", "BAT", 80, 10, 4, 11],
@@ -243,8 +325,8 @@ Error generating stack: `+e.message+`
       GJ: {
         name: "Gujarat",
         short: "GJ",
-        color: "#1B4F72",
-        dark: "#0A1F2E",
+        color: "#3CC0DE",
+        dark: "#14617F",
         p: [
           ["Shubhman Gill", "BAT", 88, 10, 5, 16.5],
           ["Jos Buttlar", "WKB", 86, 5, 5, 15.75],
@@ -271,8 +353,8 @@ Error generating stack: `+e.message+`
       KOL: {
         name: "Kolkata",
         short: "KOL",
-        color: "#432268",
-        dark: "#1C0A30",
+        color: "#B983FF",
+        dark: "#5F2BA0",
         p: [
           ["Sunil Narayan", "AR", 72, 84, 3, 13],
           ["Cameron Greene", "AR", 78, 72, 2, 27.25],
@@ -297,8 +379,8 @@ Error generating stack: `+e.message+`
       DEL: {
         name: "Delhi",
         short: "DEL",
-        color: "#1E50B0",
-        dark: "#001C38",
+        color: "#6C96FF",
+        dark: "#D8323C",
         p: [
           ["Axar Patell", "AR", 70, 78, 4, 16.5],
           ["KL Raahul", "WKB", 87, 5, 4, 14],
@@ -323,8 +405,8 @@ Error generating stack: `+e.message+`
       LKO: {
         name: "Lucknow",
         short: "LKO",
-        color: "#A0C4FF",
-        dark: "#1A2F5A",
+        color: "#74E3F5",
+        dark: "#1788B0",
         p: [
           ["Rishabh Paant", "WKB", 88, 10, 5, 27],
           ["Nicholas Poohraan", "WKB", 84, 5, 4, 21],
@@ -349,8 +431,8 @@ Error generating stack: `+e.message+`
       PJB: {
         name: "Punjab",
         short: "PJB",
-        color: "#C41E3A",
-        dark: "#5A0010",
+        color: "#FF7A86",
+        dark: "#B8142B",
         p: [
           ["Shreyas Aiyer", "BAT", 84, 10, 4, 26.75],
           ["Arshdeep Singhh", "BOWL", 18, 80, 4, 18],
@@ -375,8 +457,8 @@ Error generating stack: `+e.message+`
       RJN: {
         name: "Rajasthan",
         short: "RJN",
-        color: "#2E52B8",
-        dark: "#0E1C40",
+        color: "#FF7DB8",
+        dark: "#C22673",
         p: [
           ["Yashasvi Jaiswaal", "BAT", 89, 10, 6, 18],
           ["Vaibhav Suryavanshii", "BAT", 85, 10, 8, 14],
@@ -402,8 +484,8 @@ Error generating stack: `+e.message+`
       HYD: {
         name: "Hyderabad",
         short: "HYD",
-        color: "#E8641E",
-        dark: "#3A1600",
+        color: "#FF9345",
+        dark: "#C94A00",
         p: [
           ["Travis Hedd", "BAT", 86, 20, 4, 6.8],
           ["Abhishek Sharman", "AR", 80, 60, 5, 14],
@@ -717,9 +799,10 @@ Error generating stack: `+e.message+`
       children: [(0, f.jsx)("div", {
         style: {
           flex: 1,
-          height: 6,
-          borderRadius: 3,
-          background: d.faint,
+          height: 14,
+          borderRadius: 9,
+          border: `3px solid ${d.border}`,
+          background: "#fff",
           overflow: "hidden"
         },
         children: (0, f.jsx)("div", {
@@ -735,10 +818,11 @@ Error generating stack: `+e.message+`
       }), (0, f.jsx)("div", {
         "data-clock": "time",
         style: {
-          fontSize: 15,
-          fontWeight: 800,
+          fontSize: 19,
+          fontFamily: "Lilita,Baloo,system-ui",
+          fontWeight: 400,
           color: col,
-          minWidth: 38,
+          minWidth: 42,
           textAlign: "right"
         },
         children: `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`
@@ -766,83 +850,94 @@ Error generating stack: `+e.message+`
     }
   }
   var d = {
-      bg: "#05070E",
-      card: "#0C1422",
-      cardHi: "#111C30",
-      border: "#1A2840",
-      gold: "#F5A623",
-      goldDim: "#B87B10",
-      green: "#0FD99A",
-      red: "#FF4D4D",
-      blue: "#4F8EF7",
-      purple: "#A855F7",
-      muted: "#546480",
-      text: "#E8EEF8",
-      soft: "#8FA3BF",
-      faint: "#2A3A52"
+      bg: "#1D1030",
+      card: "#3A2180",
+      cardHi: "#4B2E9E",
+      border: "#1D1030",
+      gold: "#FFC83D",
+      goldDim: "#FF9A3D",
+      green: "#6BE585",
+      red: "#FF8080",
+      blue: "#6CC8FF",
+      purple: "#CFA6FF",
+      muted: "#C3B2EC",
+      text: "#FFFFFF",
+      soft: "#DDD2F7",
+      faint: "#6C50B8"
     },
     B = {
       app: {
-        fontFamily: "-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
-        background: d.bg,
+        fontFamily: "Baloo,system-ui,sans-serif",
+        fontWeight: 700,
+        lineHeight: 1.25,
         minHeight: "calc(100dvh - 32px)",
         color: d.text,
         maxWidth: 480,
         margin: "0 auto"
       },
       hdr: {
-        background: "linear-gradient(180deg,#0B1020,#070C18)",
+        background: "linear-gradient(180deg,#4B2E9E,#2F1A70)",
         padding: "14px 18px 10px",
-        borderBottom: `1px solid ${d.border}`,
+        borderBottom: `4px solid ${d.border}`,
         position: "sticky",
         top: 0,
         zIndex: 20
       },
       card: {
         background: `linear-gradient(145deg,${d.cardHi},${d.card})`,
-        border: `1px solid ${d.border}`,
-        borderRadius: 16,
+        border: `3px solid ${d.border}`,
+        borderRadius: 20,
+        boxShadow: `0 5px 0 ${d.border}`,
         padding: 14,
-        marginBottom: 10
+        marginBottom: 14
       },
-      btn: (t, l, a = 1) => ({
-        display: "block",
-        width: "100%",
-        padding: "13px 18px",
-        borderRadius: 12,
-        border: "none",
-        cursor: a < 1 ? "not-allowed" : "pointer",
-        fontSize: 16,
-        fontWeight: 700,
-        fontFamily: "inherit",
-        background: t,
-        color: l,
-        opacity: a,
-        marginBottom: 8
-      }),
+      // One chunky button everywhere. The first palette colour in t picks its paint;
+      // anything else (cards, greys) becomes the cream secondary button.
+      btn: (t, l, a = 1) => {
+        const hit = [[d.red, "#E2382D", "#fff"], [d.gold, "#FFC83D", d.bg], [d.green, "#5FD86A", d.bg], ["#1FA855", "#35D07A", d.bg], [d.blue, "#5CC8FF", d.bg], [d.purple, "#B68CFF", d.bg]].find(x => t.includes(x[0])),
+          team = !hit && /^linear/.test(t) && (t.match(/#[0-9a-fA-F]{6}/) || [])[0];
+        return {
+          display: "block",
+          width: "100%",
+          padding: "11px 16px",
+          borderRadius: 16,
+          border: `3px solid ${d.border}`,
+          boxShadow: `0 5px 0 ${d.border},inset 0 4px 0 #ffffff55`,
+          cursor: a < 1 ? "not-allowed" : "pointer",
+          fontSize: 18,
+          fontWeight: 400,
+          lineHeight: 1.15,
+          fontFamily: "Lilita,Baloo,system-ui",
+          background: hit ? hit[1] : team || "#FFF4D9",
+          color: hit ? hit[2] : d.bg,
+          filter: a < 1 ? "saturate(.4) brightness(.82)" : "none",
+          marginBottom: 14
+        }
+      },
       input: {
         width: "100%",
-        background: d.card,
-        border: `1.5px solid ${d.border}`,
+        background: "#FFF4D9",
+        border: `3px solid ${d.border}`,
         borderRadius: 12,
         padding: "12px 16px",
-        color: d.text,
-        fontSize: 16,
+        color: d.bg,
+        fontWeight: 700,
+        fontSize: 18,
         fontFamily: "inherit",
         outline: "none",
         boxSizing: "border-box"
       },
       label: {
-        fontSize: 10,
-        letterSpacing: 2.5,
+        fontSize: 12,
+        letterSpacing: 1.2,
         color: d.muted,
         fontWeight: 700,
         textTransform: "uppercase"
       },
       tag: t => ({
-        background: t + "28",
+        background: t + "33",
         color: t,
-        border: `1px solid ${t}55`,
+        border: `2px solid ${t}88`,
         borderRadius: 8,
         padding: "3px 10px",
         fontSize: 12,
@@ -863,7 +958,7 @@ Error generating stack: `+e.message+`
         height: l,
         borderRadius: "50%",
         background: `radial-gradient(circle at 35% 35%,${e.color},${e.dark})`,
-        border: `1.5px solid ${e.color}${a?"CC":"55"}`,
+        border: `${l > 30 ? 3 : 2}px solid ${a ? "#fff" : d.border}`,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -894,7 +989,7 @@ Error generating stack: `+e.message+`
         style: {
           display: "flex",
           justifyContent: "space-between",
-          fontSize: 10,
+          fontSize: 12,
           color: d.muted,
           marginBottom: 2
         },
@@ -910,7 +1005,7 @@ Error generating stack: `+e.message+`
       }), (0, f.jsx)("div", {
         style: {
           height: 4,
-          background: "#1E293B",
+          background: "#ffffff33",
           borderRadius: 2,
           overflow: "hidden"
         },
@@ -926,7 +1021,7 @@ Error generating stack: `+e.message+`
     })
   }
   // Recent trouble on this phone, kept only here until the player sends it.
-  const BUILD_ID = "2026-12-28-A · auction runs without the host", trouble = [], where = { code: null, screen: "start" };
+  const BUILD_ID = "2026-12-28-B · the new look", trouble = [], where = { code: null, screen: "start" };
   const noteTrouble = x => {
     trouble.push(new Date().toISOString().slice(11, 19) + " " + String(x && x.message || x).slice(0, 200)), trouble.length > 8 && trouble.shift()
   };
@@ -985,7 +1080,7 @@ Error generating stack: `+e.message+`
           }), (0, f.jsx)("div", {
             style: {
               fontFamily: "monospace",
-              fontSize: 11,
+              fontSize: 13,
               color: d.soft,
               marginTop: 8,
               wordBreak: "break-all"
@@ -1067,7 +1162,9 @@ Error generating stack: `+e.message+`
         display: "flex",
         flexDirection: "column"
       },
-      children: [(0, f.jsx)("div", {
+      children: [H(Stadium, {
+        team: n || mt[0]
+      }), (0, f.jsx)("div", {
         style: B.hdr,
         children: (0, f.jsx)("div", {
           style: B.label,
@@ -1079,46 +1176,15 @@ Error generating stack: `+e.message+`
           overflowY: "auto",
           padding: "12px 16px"
         },
-        children: (0, f.jsx)("div", {
-          style: {
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 8
-          },
-          children: mt.map(m => {
-            let O = Q[m],
-              A = n === m;
-            return (0, f.jsxs)("div", {
-              onClick: () => u(m),
-              style: {
-                ...B.card,
-                border: `2px solid ${A?O.color:O.color+"33"}`,
-                background: `linear-gradient(145deg,${O.color}${A?"33":"1A"},${O.dark||d.card})`,
-                boxShadow: A ? `0 0 0 1px ${O.color}55` : void 0,
-                cursor: "pointer",
-                textAlign: "center",
-                padding: "14px 10px"
-              },
-              children: [(0, f.jsx)(Pt, {
-                id: m,
-                size: 40,
-                ring: A
-              }), (0, f.jsx)("div", {
-                style: {
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: A ? O.color : d.text,
-                  marginTop: 6
-                },
-                children: O.name
-              })]
-            }, m)
-          })
-        })
+        children: H(TeamTiles, { value: n, onPick: u })
       }), (0, f.jsx)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: (0, f.jsx)("button", {
           style: {
@@ -1135,7 +1201,9 @@ Error generating stack: `+e.message+`
         display: "flex",
         flexDirection: "column"
       },
-      children: [(0, f.jsx)("div", {
+      children: [H(Stadium, {
+        team: n
+      }), (0, f.jsx)("div", {
         style: B.hdr,
         children: (0, f.jsxs)("div", {
           style: {
@@ -1192,8 +1260,12 @@ Error generating stack: `+e.message+`
         })]
       }), (0, f.jsxs)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`,
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           display: "flex",
           gap: 10
         },
@@ -1311,7 +1383,8 @@ Error generating stack: `+e.message+`
             fontSize: 28,
             textAlign: "center",
             letterSpacing: 6,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             textTransform: "uppercase",
             marginBottom: 12
           },
@@ -1330,8 +1403,12 @@ Error generating stack: `+e.message+`
         })]
       }), (0, f.jsx)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: [(0, f.jsx)("button", {
           style: {
@@ -1355,7 +1432,9 @@ Error generating stack: `+e.message+`
         display: "flex",
         flexDirection: "column"
       },
-      children: [(0, f.jsx)("div", {
+      children: [H(Stadium, {
+        team: o || mt[0]
+      }), (0, f.jsx)("div", {
         style: B.hdr,
         children: (0, f.jsxs)("div", {
           style: B.label,
@@ -1367,48 +1446,15 @@ Error generating stack: `+e.message+`
           overflowY: "auto",
           padding: "12px 16px"
         },
-        children: (0, f.jsx)("div", {
-          style: {
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 8
-          },
-          children: mt.map(v => {
-            let b = Q[v],
-              M = s.has(v),
-              z = o === v;
-            return (0, f.jsxs)("div", {
-              onClick: () => !M && h(v),
-              style: {
-                ...B.card,
-                border: `2px solid ${z?b.color:b.color+"33"}`,
-                background: `linear-gradient(145deg,${b.color}${z?"33":"1A"},${b.dark||d.card})`,
-                boxShadow: z ? `0 0 0 1px ${b.color}55` : void 0,
-                cursor: M ? "not-allowed" : "pointer",
-                textAlign: "center",
-                padding: "14px 10px",
-                opacity: M ? .4 : 1
-              },
-              children: [(0, f.jsx)(Pt, {
-                id: v,
-                size: 40,
-                ring: z
-              }), (0, f.jsx)("div", {
-                style: {
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: z ? b.color : M ? d.muted : d.text,
-                  marginTop: 6
-                },
-                children: M ? "Taken" : b.name
-              })]
-            }, v)
-          })
-        })
+        children: H(TeamTiles, { value: o, onPick: h, taken: s })
       }), (0, f.jsx)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: [r && (0, f.jsx)("div", {
           style: {
@@ -1483,8 +1529,12 @@ Error generating stack: `+e.message+`
         })]
       }), (0, f.jsxs)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`,
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
           display: "flex",
           gap: 10
         },
@@ -1581,11 +1631,13 @@ Error generating stack: `+e.message+`
         display: "flex",
         flexDirection: "column"
       },
-      children: [(0, f.jsxs)("div", {
+      children: [H(Stadium, {
+        team: h?.teamId || mt[0]
+      }), (0, f.jsxs)("div", {
         style: {
           ...B.hdr,
-          background: `linear-gradient(180deg,${d.gold}22,#07090F), #07090F`,
-          borderBottom: `1px solid ${d.gold}44`
+          background: "linear-gradient(180deg,#4B2E9E,#2F1A70)",
+          borderBottom: `4px solid ${d.border}`
         },
         children: [(0, f.jsxs)("div", {
           style: {
@@ -1601,7 +1653,8 @@ Error generating stack: `+e.message+`
             }), (0, f.jsx)("div", {
               style: {
                 fontSize: 28,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                 color: d.gold,
                 letterSpacing: 4,
                 marginTop: 4
@@ -1611,7 +1664,7 @@ Error generating stack: `+e.message+`
           }), (0, f.jsxs)("div", {
             style: {
               ...B.tag(d.blue),
-              fontSize: 11
+              fontSize: 13
             },
             children: [g.length, "/10"]
           })]
@@ -1624,7 +1677,7 @@ Error generating stack: `+e.message+`
           },
           children: (0, f.jsx)("div", {
             style: {
-              fontSize: 11,
+              fontSize: 13,
               color: d.gold,
               textAlign: "center"
             },
@@ -1659,7 +1712,7 @@ Error generating stack: `+e.message+`
               fontSize: 14,
               padding: "12px 8px",
               marginBottom: 0,
-              border: `1px solid ${d.border}`
+              border: `3px solid ${d.border}`
             },
             children: copied ? "\u2713 Copied" : "Copy link"
           })]
@@ -1684,8 +1737,9 @@ Error generating stack: `+e.message+`
               alignItems: "center",
               gap: 10,
               padding: "10px 12px",
-              border: `1px solid ${b?x.color+"88":M?d.faint:d.border}`,
-              background: b ? `${x.color}10` : void 0
+              border: `3px solid ${b ? "#fff" : d.border}`,
+              marginBottom: 12,
+              background: M ? d.card : `linear-gradient(100deg,${x.dark},${d.card} 85%)`
             },
             children: [(0, f.jsx)(Pt, {
               id: A,
@@ -1706,7 +1760,7 @@ Error generating stack: `+e.message+`
               }), (0, f.jsx)("div", {
                 style: {
                   fontSize: 12,
-                  color: M ? d.muted : b ? x.color : d.soft,
+                  color: M ? d.muted : "#fff",
                   marginTop: 2
                 },
                 children: M ? "\u{1F916} AI" : b ? `\u{1F464} ${v?.name||"You"}${o?" \xB7 Host":""}` : v ? `\u{1F464} ${v.name}` : "\u{1F464} Player"
@@ -1714,7 +1768,7 @@ Error generating stack: `+e.message+`
             }), !M && (0, f.jsx)("div", {
               style: {
                 ...B.tag(v?.ready ? d.green : d.gold),
-                fontSize: 10
+                fontSize: 12
               },
               children: v?.ready ? "Ready" : "Waiting"
             }), o && !M && !b && (0, f.jsx)("button", {
@@ -1735,8 +1789,12 @@ Error generating stack: `+e.message+`
         })
       }), (0, f.jsxs)("div", {
         style: {
-          padding: "12px 16px",
-          borderTop: `1px solid ${d.border}`
+          padding: "12px 16px 4px",
+          borderTop: `4px solid ${d.border}`,
+          background: "#2F1A70",
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5
         },
         children: [e && (0, f.jsx)("div", {
           style: {
@@ -1974,7 +2032,8 @@ Error generating stack: `+e.message+`
       }), (0, f.jsx)("div", {
         style: {
           color: d.green,
-          fontWeight: 800,
+          fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
           fontSize: 18
         },
         children: "Auction Complete!"
@@ -2091,385 +2150,18 @@ Error generating stack: `+e.message+`
       out = humans.filter(T => T !== a && T !== N && (n.passed || {})[T]).map(who),
       over = unsold(n).length,
       status = (N === a || passed) && waiting.length ? `${passed ? "You passed" : "You\u2019re leading"}. Waiting for ${waiting.join(", ")} to bid or pass.` : passed ? "You passed. Selling\u2026" : out.length ? `${out.join(", ")} passed on this player.` : "";
-    return (0, f.jsxs)("div", {
-      style: {
-        ...B.app,
-        height: "calc(100dvh - 32px)",
-        display: "flex",
-        flexDirection: "column"
+    return H(AuctionView, {
+      n, S, a, v, price: D, leader: N, nextPrice: E, canBid: U, leaderName: Xt(N), message: g, status, over, passed,
+      away: hostTeam && hostTeam !== a && isAway(hostTeam) ? `${who(hostTeam)} is away. The auction carries on without them.` : "",
+      spinner: nt, overseas: MP_OVERSEAS.has(S.name), runs: M, resting: r, max: i, autoOn: o,
+      onBid: Ye, onPass: pass, onRest: autoComplete,
+      onMax: _ => {
+        c(_.target.value), O.current = _.target.value
       },
-      children: [(0, f.jsxs)("div", {
-        style: {
-          ...B.hdr,
-          flexShrink: 0
-        },
-        children: [(0, f.jsxs)("div", {
-          style: {
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center"
-          },
-          children: [(0, f.jsxs)("div", {
-            children: [(0, f.jsxs)("div", {
-              style: B.label,
-              children: ["MEGA AUCTION \xB7 ", At]
-            }), (0, f.jsx)("div", {
-              style: {
-                fontSize: 16,
-                fontWeight: 800,
-                color: d.gold,
-                marginTop: 2
-              },
-              children: "War Room"
-            })]
-          }), (0, f.jsxs)("div", {
-            style: {
-              textAlign: "right"
-            },
-            children: [(0, f.jsxs)("div", {
-              style: {
-                fontSize: 20,
-                fontWeight: 800,
-                color: v.purse < 20 ? d.red : d.green
-              },
-              children: ["\u20B9", v.purse, "Cr"]
-            }), (0, f.jsxs)("div", {
-              style: {
-                fontSize: 10,
-                color: d.muted
-              },
-              children: ["purse \xB7 ", (v.players || []).length, " players"]
-            })]
-          })]
-        }), (0, f.jsx)(AuctionClock, {
-          at: n.bidAt
-        })]
-      }), (0, f.jsxs)("div", {
-        style: {
-          flex: 1,
-          overflowY: "auto",
-          padding: "12px 16px"
-        },
-        children: [(0, f.jsxs)("div", {
-          style: {
-            ...B.card,
-            background: `linear-gradient(145deg,${d.gold}14,${d.card})`,
-            border: `1px solid ${d.gold}44`,
-            textAlign: "center",
-            padding: 18,
-            marginBottom: 12
-          },
-          children: [(0, f.jsx)("div", {
-            style: {
-              ...B.tag(nt ? d.purple : S.role === "WKB" || S.role === "WK" ? d.gold : S.role === "AR" ? d.green : S.role === "BOWL" ? d.red : d.blue),
-              marginBottom: 8,
-              fontSize: 11
-            },
-            children: nt ? "\u{1F300} Spinner" : S.role === "WKB" ? "\u{1F9E4} Keeper-Batter" : S.role === "WK" ? "\u{1F9E4} Keeper" : S.role === "AR" ? "\u{1F504} All-rounder" : S.role === "BOWL" ? "\u{1F4A8} Bowler" : "\u{1F3CF} Batter"
-          }), MP_OVERSEAS.has(S.name) && (0, f.jsx)("div", {
-            style: {
-              ...B.tag(d.blue),
-              marginBottom: 8,
-              marginLeft: 6,
-              fontSize: 11
-            },
-            children: "\u2708\ufe0f Overseas"
-          }), (0, f.jsx)("div", {
-            style: B.label,
-            children: "ON THE BLOCK"
-          }), (0, f.jsx)("div", {
-            style: {
-              fontSize: 22,
-              fontWeight: 800,
-              marginTop: 4
-            },
-            children: S.name
-          }), (0, f.jsxs)("div", {
-            style: {
-              fontSize: 12,
-              color: d.muted,
-              marginBottom: 8
-            },
-            children: ["Base \u20B9", S.baseP, "Cr \xB7 ", Q[S.team]?.name]
-          }), (0, f.jsx)(mo, {
-            label: "Batting",
-            value: S.bat,
-            color: d.gold
-          }), (S.bowl || 0) >= 45 && (0, f.jsx)(mo, {
-            label: "Bowling",
-            value: S.bowl,
-            color: d.blue
-          }), (0, f.jsx)(mo, {
-            label: "Form",
-            value: (S.form || 5) * 10,
-            color: (S.form || 5) >= 7 ? d.green : (S.form || 5) >= 4 ? d.gold : d.red,
-            max: 100
-          })]
-        }), (0, f.jsxs)("div", {
-          style: {
-            ...B.card,
-            textAlign: "center",
-            marginBottom: 12
-          },
-          children: [(0, f.jsx)("div", {
-            style: B.label,
-            children: "CURRENT BID"
-          }), (0, f.jsxs)("div", {
-            style: {
-              fontSize: 48,
-              fontWeight: 800,
-              color: d.gold,
-              lineHeight: 1,
-              marginTop: 6
-            },
-            children: ["\u20B9", D, "Cr"]
-          }), (0, f.jsx)("div", {
-            style: {
-              fontSize: 14,
-              color: d.soft,
-              marginTop: 4
-            },
-            children: N ? (0, f.jsxs)(f.Fragment, {
-              children: ["Leading: ", (0, f.jsx)("strong", {
-                style: {
-                  color: N === a ? d.green : d.text
-                },
-                children: Xt(N)
-              })]
-            }) : "No bids yet"
-          }), g && (0, f.jsx)("div", {
-            style: {
-              fontSize: 12,
-              color: d.red,
-              marginTop: 6
-            },
-            children: g
-          })]
-        }), (0, f.jsxs)("div", {
-          style: {
-            display: "flex",
-            gap: 8,
-            marginBottom: 12
-          },
-          children: [(0, f.jsx)("button", {
-            onClick: Ye,
-            disabled: !U,
-            style: {
-              ...B.btn(U ? `linear-gradient(135deg,${d.green},#059669)` : d.faint, "#fff", U ? 1 : .5),
-              flex: 2
-            },
-            children: N === a ? "Leading \u{1F512}" : `Bid \u20B9${E}Cr`
-          }), (0, f.jsx)("button", {
-            onClick: pass,
-            disabled: passed || N === a,
-            style: {
-              ...B.btn(d.card, passed ? d.gold : d.soft, passed || N === a ? .6 : 1),
-              flex: 1,
-              fontSize: 14,
-              border: `1px solid ${passed ? d.gold : d.border}`
-            },
-            children: passed ? "\u2713 Passed" : "Pass"
-          })]
-        }), hostTeam && hostTeam !== a && isAway(hostTeam) && (0, f.jsx)("div", {
-          style: {
-            fontSize: 12,
-            color: d.soft,
-            textAlign: "center",
-            marginBottom: 12
-          },
-          children: `${who(hostTeam)} is away. The auction carries on without them.`
-        }), status && (0, f.jsx)("div", {
-          style: {
-            fontSize: 13,
-            color: d.gold,
-            textAlign: "center",
-            marginBottom: 12
-          },
-          children: status
-        }), over > 0 && (0, f.jsx)("div", {
-          style: {
-            fontSize: 12,
-            color: d.soft,
-            textAlign: "center",
-            marginBottom: 12
-          },
-          children: `${over} unsold ${over === 1 ? "player" : "players"} so far. The computer teams get them at the end.`
-        }), M && (0, f.jsx)("button", {
-          onClick: autoComplete,
-          disabled: r,
-          style: {
-            ...B.btn(r ? d.faint : `linear-gradient(135deg,${d.purple},#6B21A8)`, "#fff", r ? .6 : 1),
-            fontSize: 13,
-            marginBottom: 12
-          },
-          children: r ? "\u23E9 Auto-completing\u2026" : "\u23E9 Auto-Complete Rest of Auction"
-        }), (0, f.jsxs)("div", {
-          style: {
-            ...B.card,
-            marginBottom: 12
-          },
-          children: [(0, f.jsx)("div", {
-            style: {
-              ...B.label,
-              marginBottom: 8
-            },
-            children: "AUTO-BID (THIS PLAYER ONLY)"
-          }), (0, f.jsxs)("div", {
-            style: {
-              display: "flex",
-              gap: 8,
-              alignItems: "center"
-            },
-            children: [(0, f.jsx)("input", {
-              type: "number",
-              placeholder: "Max (\u20B9Cr)",
-              value: i,
-              onChange: _ => {
-                c(_.target.value), O.current = _.target.value
-              },
-              style: {
-                ...B.input,
-                flex: 1,
-                fontSize: 15
-              }
-            }), (0, f.jsx)("button", {
-              onClick: () => {
-                if (!i || parseFloat(i) <= D) {
-                  p("Set max above current bid");
-                  return
-                }
-                h(n.idx), O.current = i, p("Auto-bidding on")
-              },
-              style: {
-                background: o ? `${d.gold}22` : `${d.blue}22`,
-                border: `1px solid ${o?d.gold:d.blue}`,
-                borderRadius: 10,
-                color: o ? d.gold : d.blue,
-                padding: "10px 14px",
-                fontSize: 13,
-                fontWeight: 700,
-                cursor: "pointer",
-                flexShrink: 0
-              },
-              children: o ? "\u26A1 ON" : "\u26A1 Set"
-            })]
-          }), o && (0, f.jsxs)("div", {
-            style: {
-              fontSize: 11,
-              color: d.gold,
-              marginTop: 6
-            },
-            children: ["Auto-bidding up to \u20B9", i, "Cr"]
-          })]
-        }), (n.log || []).length > 0 && (0, f.jsxs)("div", {
-          style: {
-            ...B.card,
-            marginBottom: 12
-          },
-          children: [(0, f.jsxs)("div", {
-            style: {
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: 8
-            },
-            children: [(0, f.jsx)("div", {
-              style: B.label,
-              children: "RECENT SALES"
-            }), (0, f.jsxs)("div", {
-              style: {
-                fontSize: 10,
-                color: d.muted
-              },
-              children: [(n.log || []).length, " sold"]
-            })]
-          }), [...n.log || []].reverse().slice(0, 6).map((_, K) => {
-            let w = _.team === a;
-            return (0, f.jsxs)("div", {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "5px 0",
-                borderBottom: K < 5 ? `1px solid ${d.border}` : "",
-                background: w ? `${d.gold}06` : void 0
-              },
-              children: [(0, f.jsx)(Pt, {
-                id: _.team,
-                size: 22
-              }), (0, f.jsxs)("div", {
-                style: {
-                  flex: 1,
-                  minWidth: 0
-                },
-                children: [(0, f.jsx)("div", {
-                  style: {
-                    fontSize: 12,
-                    fontWeight: w ? 700 : 500,
-                    color: w ? d.gold : d.text,
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap"
-                  },
-                  children: _.name
-                }), (0, f.jsx)("div", {
-                  style: {
-                    fontSize: 10,
-                    color: d.muted
-                  },
-                  children: Q[_.team]?.name
-                })]
-              }), (0, f.jsxs)("div", {
-                style: {
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: w ? d.gold : d.soft
-                },
-                children: ["\u20B9", _.price, "Cr"]
-              }), w && (0, f.jsx)("div", {
-                style: {
-                  fontSize: 9,
-                  color: d.gold
-                },
-                children: "\u2713 You"
-              })]
-            }, K)
-          })]
-        }), (0, f.jsxs)("div", {
-          style: B.card,
-          children: [(0, f.jsxs)("div", {
-            style: {
-              ...B.label,
-              marginBottom: 8
-            },
-            children: ["YOUR SQUAD (", (v.players || []).length, ")"]
-          }), (v.players || []).slice(-5).map((_, K) => (0, f.jsxs)("div", {
-            style: {
-              fontSize: 12,
-              display: "flex",
-              justifyContent: "space-between",
-              padding: "3px 0"
-            },
-            children: [(0, f.jsx)("span", {
-              style: {
-                color: d.soft
-              },
-              children: _.name
-            }), (0, f.jsxs)("span", {
-              style: {
-                color: d.gold
-              },
-              children: ["\u20B9", _.paid, "Cr"]
-            })]
-          }, K)), !(v.players || []).length && (0, f.jsx)("div", {
-            style: {
-              fontSize: 12,
-              color: d.faint
-            },
-            children: "No players yet"
-          })]
-        })]
-      })]
+      onAuto: () => {
+        if (!i || parseFloat(i) <= D) return p("Set max above current bid");
+        h(n.idx), O.current = i, p("Auto-bidding on")
+      }
     })
   }
 
@@ -2602,7 +2294,8 @@ Error generating stack: `+e.message+`
               }), (0, f.jsx)("div", {
                 style: {
                   fontSize: 16,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                   color: M,
                   marginTop: 1
                 },
@@ -2612,7 +2305,7 @@ Error generating stack: `+e.message+`
           }), (0, f.jsxs)("div", {
             style: {
               ...B.tag(d.blue),
-              fontSize: 11
+              fontSize: 13
             },
             children: [A.filter(E => E.result).length, "/", A.length, " done"]
           })]
@@ -2638,7 +2331,7 @@ Error generating stack: `+e.message+`
         return (0, f.jsxs)("div", {
           style: {
             padding: "10px 16px",
-            borderBottom: `1px solid ${d.border}`,
+            borderBottom: `2px solid ${d.border}66`,
             background: `linear-gradient(90deg,${M}18,transparent)`,
             flexShrink: 0
           },
@@ -2656,13 +2349,14 @@ Error generating stack: `+e.message+`
               children: [(0, f.jsx)("div", {
                 style: {
                   fontSize: 22,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                   color: At ? d.green : d.gold
                 },
                 children: U || "\u2014"
               }), (0, f.jsx)("div", {
                 style: {
-                  fontSize: 9,
+                  fontSize: 11.5,
                   color: d.muted,
                   letterSpacing: 1
                 },
@@ -2687,13 +2381,14 @@ Error generating stack: `+e.message+`
                 children: [(0, f.jsx)("div", {
                   style: {
                     fontSize: 16,
-                    fontWeight: 800,
+                    fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                     color: Ye
                   },
                   children: Xt
                 }), (0, f.jsx)("div", {
                   style: {
-                    fontSize: 9,
+                    fontSize: 11.5,
                     color: d.muted,
                     letterSpacing: 1
                   },
@@ -2707,12 +2402,12 @@ Error generating stack: `+e.message+`
               children: [(0, f.jsx)("div", {
                 style: {
                   ...B.tag(At ? d.green : d.muted),
-                  fontSize: 9
+                  fontSize: 11.5
                 },
                 children: At ? "\u{1F3C6} Top 4" : "Outside Top 4"
               }), (0, f.jsxs)("div", {
                 style: {
-                  fontSize: 10,
+                  fontSize: 12,
                   color: d.muted,
                   marginTop: 4
                 },
@@ -2728,7 +2423,7 @@ Error generating stack: `+e.message+`
                 style: {
                   display: "flex",
                   justifyContent: "space-between",
-                  fontSize: 10,
+                  fontSize: 12,
                   color: d.muted,
                   marginBottom: 4
                 },
@@ -2764,7 +2459,7 @@ Error generating stack: `+e.message+`
           display: "flex",
           gap: 4,
           padding: "8px 16px 0",
-          borderBottom: `1px solid ${d.border}`,
+          borderBottom: `2px solid ${d.border}66`,
           flexShrink: 0
         },
         children: [
@@ -2778,7 +2473,7 @@ Error generating stack: `+e.message+`
             flex: 1,
             ...B.btn(o === E ? `linear-gradient(135deg,${M},${Q[a]?.dark||d.bg})` : d.cardHi, o === E ? "#fff" : d.soft),
             padding: "7px 4px",
-            fontSize: 11,
+            fontSize: 13,
             borderRadius: 8,
             marginBottom: 0
           },
@@ -2794,7 +2489,7 @@ Error generating stack: `+e.message+`
           style: {
             ...B.card,
             background: `linear-gradient(145deg,${M}14,${d.card})`,
-            border: `1px solid ${M}44`,
+            border: `3px solid ${d.border}`,
             marginBottom: 12
           },
           children: [(0, f.jsx)("div", {
@@ -2819,7 +2514,7 @@ Error generating stack: `+e.message+`
                 size: 36
               }), (0, f.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: d.soft,
                   marginTop: 4
                 },
@@ -2841,7 +2536,7 @@ Error generating stack: `+e.message+`
                 size: 36
               }), (0, f.jsx)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: d.soft,
                   marginTop: 4
                 },
@@ -2902,7 +2597,7 @@ Error generating stack: `+e.message+`
               },
               children: [(0, f.jsx)("span", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: U < 4 ? d.green : d.muted,
                   width: 18,
                   flexShrink: 0
@@ -2929,7 +2624,7 @@ Error generating stack: `+e.message+`
                 })
               }), (0, f.jsxs)("span", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: d.soft
                 },
                 children: [E.p, "P ", E.w, "W ", E.nrr > 0 ? "+" : "", E.nrr.toFixed(2)]
@@ -2963,7 +2658,7 @@ Error generating stack: `+e.message+`
             },
             children: [(0, f.jsxs)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: d.muted,
                 width: 24
               },
@@ -2977,7 +2672,7 @@ Error generating stack: `+e.message+`
               children: [Q[E.home]?.name, " vs ", Q[E.away]?.name]
             }), E.result ? (0, f.jsx)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: E.winner === a ? d.green : E.winner === "TIE" ? d.gold : d.red,
                 fontWeight: 600,
                 maxWidth: 140,
@@ -2989,7 +2684,7 @@ Error generating stack: `+e.message+`
               onClick: () => play(E),
               style: {
                 ...B.tag(d.blue),
-                fontSize: 10,
+                fontSize: 12,
                 fontFamily: "inherit"
               },
               children: r.has(E.home) && r.has(E.away) ? "Play H2H" : "Play"
@@ -3020,14 +2715,14 @@ Error generating stack: `+e.message+`
                 children: [E.name, myInjuries && myInjuries[E.name] ? (0, f.jsxs)("span", {
                   style: {
                     color: d.red,
-                    fontSize: 11,
+                    fontSize: 13,
                     marginLeft: 6
                   },
                   children: ["\u{1F915} out ", myInjuries[E.name], " match", myInjuries[E.name] > 1 ? "es" : ""]
                 }) : null]
               }), (0, f.jsxs)("div", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: d.muted
                 },
                 children: [E.role, " \xB7 BAT ", E.bat, " BOWL ", E.bowl]
@@ -3150,8 +2845,8 @@ Error generating stack: `+e.message+`
       children: [(0, f.jsxs)("div", {
         style: {
           ...B.hdr,
-          background: `linear-gradient(180deg,${d.gold}22,#07090F)`,
-          borderBottom: `1px solid ${d.gold}55`,
+          background: `linear-gradient(180deg,${d.gold}22,#07090F00),#3B2280`,
+          borderBottom: `4px solid ${d.border}`,
           flexShrink: 0
         },
         children: [(0, f.jsx)("div", {
@@ -3160,7 +2855,8 @@ Error generating stack: `+e.message+`
         }), (0, f.jsx)("div", {
           style: {
             fontSize: 18,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             color: d.gold,
             marginTop: 4
           },
@@ -3204,7 +2900,7 @@ Error generating stack: `+e.message+`
               children: x
             }), (0, f.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: d.muted,
                 marginBottom: 10
               },
@@ -3245,7 +2941,7 @@ Error generating stack: `+e.message+`
                   children: h(v)
                 }), A.winner && (0, f.jsx)("div", {
                   style: {
-                    fontSize: 10,
+                    fontSize: 12,
                     marginTop: 2,
                     color: A.winner === v ? d.green : d.red
                   },
@@ -3265,7 +2961,7 @@ Error generating stack: `+e.message+`
                 fontSize: 12,
                 color: d.soft,
                 textAlign: "center",
-                borderTop: `1px solid ${d.border}`,
+                borderTop: `4px solid ${d.border}`,
                 paddingTop: 8,
                 marginBottom: 8
               },
@@ -3409,15 +3105,15 @@ Error generating stack: `+e.message+`
       }), (0, f.jsxs)("div", {
         style: {
           ...B.hdr,
-          background: `linear-gradient(180deg,${d.gold}33,#07090F)`,
-          borderBottom: `1px solid ${d.gold}88`,
+          background: `linear-gradient(180deg,${d.gold}33,#07090F00),#3B2280`,
+          borderBottom: `4px solid ${d.border}`,
           textAlign: "center",
           padding: "20px 18px 16px"
         },
         children: [(0, f.jsx)("div", {
           style: {
             fontSize: 14,
-            letterSpacing: 3,
+            letterSpacing: 1,
             color: d.gold,
             fontWeight: 700
           },
@@ -3425,7 +3121,8 @@ Error generating stack: `+e.message+`
         }), (0, f.jsx)("div", {
           style: {
             fontSize: 22,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             color: d.text,
             marginTop: 4
           },
@@ -3490,7 +3187,7 @@ Error generating stack: `+e.message+`
                 })
               }), (0, f.jsxs)("span", {
                 style: {
-                  fontSize: 11,
+                  fontSize: 13,
                   color: d.soft
                 },
                 children: [z.w || 0, "W ", z.l || 0, "L"]
@@ -3532,7 +3229,7 @@ Error generating stack: `+e.message+`
           }].filter(z => z.player).map((z, S) => (0, f.jsxs)("div", {
             style: {
               background: `linear-gradient(145deg,${S===0?d.gold:d.purple}14,${d.card})`,
-              border: `1px solid ${S===0?d.gold:d.purple}44`,
+              border: `3px solid ${d.border}`,
               borderRadius: 12,
               padding: "12px 14px",
               marginBottom: 10,
@@ -3551,7 +3248,7 @@ Error generating stack: `+e.message+`
               },
               children: [(0, f.jsx)("div", {
                 style: {
-                  fontSize: 10,
+                  fontSize: 12,
                   color: d.muted,
                   letterSpacing: 1.5,
                   fontWeight: 700
@@ -3560,7 +3257,8 @@ Error generating stack: `+e.message+`
               }), (0, f.jsx)("div", {
                 style: {
                   fontSize: 17,
-                  fontWeight: 800,
+                  fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                   marginTop: 2
                 },
                 children: z.player.name
@@ -3574,7 +3272,7 @@ Error generating stack: `+e.message+`
               })]
             }), (0, f.jsx)("div", {
               style: {
-                fontSize: 10,
+                fontSize: 12,
                 color: d.muted,
                 textAlign: "right"
               },
@@ -3594,7 +3292,7 @@ Error generating stack: `+e.message+`
             children: "COACH POINTS"
           }), (0, f.jsx)("div", {
             style: {
-              fontSize: 10,
+              fontSize: 12,
               color: d.muted,
               marginBottom: 10
             },
@@ -3609,7 +3307,7 @@ Error generating stack: `+e.message+`
             },
             children: [(0, f.jsx)("span", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 color: idx === 0 ? d.gold : d.muted,
                 width: 18
               },
@@ -3653,7 +3351,7 @@ Error generating stack: `+e.message+`
           },
           children: [(0, f.jsx)("div", {
             style: {
-              fontSize: 10,
+              fontSize: 12,
               letterSpacing: 4,
               color: d.gold,
               fontWeight: 700,
@@ -3681,7 +3379,8 @@ Error generating stack: `+e.message+`
           }), (0, f.jsx)("div", {
             style: {
               fontSize: 30,
-              fontWeight: 800,
+              fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
               color: d.gold,
               marginBottom: 4
             },
@@ -3706,12 +3405,13 @@ Error generating stack: `+e.message+`
               padding: "14px 20px",
               background: `${d.green}18`,
               borderRadius: 14,
-              border: `1px solid ${d.green}44`
+              border: `3px solid ${d.border}`
             },
             children: [(0, f.jsx)("div", {
               style: {
                 fontSize: 24,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                 color: d.green,
                 marginBottom: 6
               },
@@ -3805,7 +3505,8 @@ Error generating stack: `+e.message+`
         (0, f.jsx)("div", {
           style: {
             fontSize: 18,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             color: d.gold,
             textAlign: "center",
             marginTop: 8,
@@ -3826,7 +3527,7 @@ Error generating stack: `+e.message+`
           style: {
             ...B.card,
             background: `linear-gradient(145deg,${d.green}14,${d.card})`,
-            border: `1px solid ${d.green}44`,
+            border: `3px solid ${d.border}`,
             marginBottom: 16
           },
           children: [
@@ -3851,7 +3552,7 @@ Error generating stack: `+e.message+`
               style: {
                 display: "flex",
                 gap: 10,
-                fontSize: 11,
+                fontSize: 13,
                 color: d.muted
               },
               children: [(0, f.jsxs)("span", {
@@ -3876,7 +3577,7 @@ Error generating stack: `+e.message+`
         }),
         (0, f.jsx)("div", {
           style: {
-            fontSize: 11,
+            fontSize: 13,
             color: d.muted,
             marginBottom: 8,
             minHeight: 16
@@ -3917,7 +3618,7 @@ Error generating stack: `+e.message+`
           children: [
             (0, f.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: 700,
                 padding: "3px 8px",
                 borderRadius: 20,
@@ -3928,7 +3629,7 @@ Error generating stack: `+e.message+`
             }),
             (0, f.jsx)("div", {
               style: {
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: 700,
                 padding: "3px 8px",
                 borderRadius: 20,
@@ -3951,7 +3652,7 @@ Error generating stack: `+e.message+`
               (0, f.jsx)("div", {
                 style: {
                   ...B.label,
-                  fontSize: 10,
+                  fontSize: 12,
                   marginBottom: 6
                 },
                 children: roleLabel
@@ -3984,7 +3685,7 @@ Error generating stack: `+e.message+`
                       }),
                       (0, f.jsx)("span", {
                         style: {
-                          fontSize: 9,
+                          fontSize: 11.5,
                           opacity: .75
                         },
                         children: roleRatingLabel(p)
@@ -4040,7 +3741,7 @@ Error generating stack: `+e.message+`
               }),
               (0, f.jsx)("span", {
                 style: {
-                  fontSize: 9,
+                  fontSize: 11.5,
                   opacity: .75
                 },
                 children: roleRatingLabel(p)
@@ -4533,6 +4234,170 @@ Error generating stack: `+e.message+`
     }
     return { DELIVERIES, SHOT_TYPES, isWK, canBowl, curInn, balls, total, wkts, oversText, pickXI, buildSide, newMatch, sideNow, ready, toss, bowlers, deliveriesFor, shots, striker, nonStriker, ball, advance, simulate, record, table, leaders, bracket, other }
   })();
+  // ===== THE LOOK: drawings, sounds and big moments ==========================
+  // Everything is drawn by the phone. No game rules and no saving in this file.
+  const LOOK = (() => {
+    const INK = "#1D1030", R = Math.random, pick = a => a[Math.floor(R() * a.length)], shade = t => [Q[t].color, Q[t].dark];
+    const S = `stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+let ac=null,master,muted=false;try{muted=localStorage.getItem("lcb_mute")==="1"}catch{}
+function wake(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;master=ac.createGain();master.gain.value=muted?0:.8;master.connect(ac.destination)}if(ac.state==="suspended")ac.resume()}
+function tone(f,t,d,type="square",v=.15,to){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);to&&o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(master);o.start(s);o.stop(s+d)}
+function noise(t,d,f,v,q=1,rise=.01){if(!ac)return;const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=R()*2-1;const s=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain(),a=ac.currentTime+t;s.buffer=b;l.type="bandpass";l.frequency.value=f;l.Q.value=q;g.gain.setValueAtTime(.001,a);g.gain.exponentialRampToValueAtTime(v,a+rise);g.gain.exponentialRampToValueAtTime(.001,a+d);s.connect(l).connect(g).connect(master);s.start(a)}
+const SND={tap:()=>tone(420,0,.07,"triangle",.2,620),bat:()=>{noise(0,.08,1700,1.1,1.4,.002);tone(190,0,.09,"triangle",.5,90)},cheer:(v=.5)=>{noise(.05,2.1,900,v,.6,.35);noise(.1,1.7,1900,v*.4,.8,.4)},groan:()=>{noise(0,1.3,330,.6,.9,.2);tone(210,0,.8,"sawtooth",.07,95)},stumps:()=>{noise(0,.12,2600,1,2,.002);tone(900,.02,.12,"square",.1,300)},bid:()=>{tone(520,0,.09,"square",.09);tone(780,.08,.13,"square",.09)},hammer:()=>{[0,.24].forEach(t=>{noise(t,.09,620,1.5,1.2,.002);tone(150,t,.12,"triangle",.6,70)})},horn:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,i===3?.45:.12,"square",.09)),tick:()=>tone(1100,0,.04,"square",.05)};
+const buzz=p=>{try{!muted&&navigator.vibrate&&navigator.vibrate(p)}catch{}};
+
+document.addEventListener("pointerdown", wake);
+const isMuted=()=>muted,setMuted=v=>{muted=v;wake();if(master)master.gain.value=v?0:.8;try{localStorage.setItem("lcb_mute",v?"1":"0")}catch{}};
+function skyArt(me){let fans="";const cols=[Q[me].color,"#FFF4D9","#FFC83D",Q[me].color,"#FF7A45"];for(let r=0;r<7;r++)for(let i=0;i<27;i++){const x=i*15+(r%2)*7,y=402+r*15-Math.pow((x-195)/195,2)*24;fans+=`<circle ${(i*7+r*5)%6===0?`class="fan" style="animation-delay:${-(i*13%9)/10}s"`:""} cx="${x}" cy="${y}" r="5" fill="${cols[(i*3+r*7)%5]}"/>`}
+const lamp=(x,c)=>`<g><path class="beam ${c}" d="M${x} 96L${x-120} 560H${x+120}Z" fill="#FFF3B8"/><path d="M${x-4} 100h8v290h-8z" fill="${INK}"/><rect x="${x-34}" y="66" width="68" height="40" rx="7" fill="${INK}"/>${[0,1,2,3,4,5].map(i=>`<circle class="bulb" style="animation-delay:${i*.3}s" cx="${x-21+i%3*21}" cy="${77+(i>2)*18}" r="7" fill="#FFF7CF"/>`).join("")}</g>`;
+return `<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#2A1766"/><stop offset=".3" stop-color="#8A2FA6"/><stop offset=".55" stop-color="#FF7A45"/></linearGradient></defs><rect width="390" height="800" fill="url(#g)"/>${lamp(38,"")}${lamp(352,"b")}<path d="M0 372Q195 420 390 372V530H0Z" fill="#3B1D66"/>${fans}<path d="M0 492Q195 534 390 492V524Q195 566 0 524Z" fill="${Q[me].color}" stroke="${INK}" stroke-width="4"/><path d="M0 524Q195 566 390 524V800H0Z" fill="#35B24A"/>${[0,1,2,3].map(i=>`<path d="M${-60+i*140} 800L${70+i*72} 540h36L${10+i*140} 800Z" fill="#42C458"/>`).join("")}`}
+const batPath=`<g ${S}><path d="M112 126l12-9 9 13-12 8z" fill="#fff"/><path d="M124 118L168 30q6-9 14-4t2 14L137 126z" fill="#F3C680"/><path d="M160 47l20 10" stroke-width="3"/></g>`;
+function heroArt(me){const[c,c2]=shade(me);return `<svg viewBox="0 0 220 260" role="img" aria-label="A batter ready to hit"><ellipse cx="104" cy="248" rx="78" ry="10" fill="#0003"/><g ${S}>
+<path d="M76 168l-20 66h30l14-52z" fill="#fff"/><path d="M106 168l24 66h30l-22-70z" fill="#fff"/><path d="M50 232h38v14H42q0-12 8-14z" fill="${c}"/><path d="M128 232h38q10 4 10 14h-48z" fill="${c}"/>
+<path d="M62 192l27 7M58 209l27 7M118 196l27-8M124 213l27-7" stroke-width="3"/>
+<path d="M66 102q36-20 70 0l8 72q-42 16-84 0z" fill="${c}"/><path d="M62 150q40 14 80 0l1 11q-42 15-83 0z" fill="${c2}"/></g>
+<text x="101" y="142" text-anchor="middle" font-family="Lilita" font-size="34" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">7</text>
+<g ${S}><path d="M82 92h38v14q-19 12-38 0z" fill="#B9713F"/><path d="M66 64q0-40 38-40t38 40v14q-6 22-38 22T66 78z" fill="#C98450"/><path d="M60 62q0-46 44-46t44 46l20 5q3 8-6 9H62z" fill="${c}"/><path d="M104 16v45" stroke="${c2}" stroke-width="9"/><path d="M98 82h46M98 92h38M122 76v22M140 76v14" stroke-width="3" fill="none"/></g>
+<circle cx="92" cy="77" r="4.5" fill="${INK}"/><circle cx="114" cy="77" r="4.5" fill="${INK}"/>
+<g class="lk-hitter">${batPath}<g ${S}><path d="M70 108q-14 24 14 34l34-6 4-13-30-2-4-14z" fill="${c}"/><path d="M134 106q14 12 0 26l-12 6-6-12 7-8z" fill="${c2}"/><circle cx="121" cy="129" r="11" fill="#fff"/></g></g></svg>`}
+/* A cartoon anyone could be: features come from the name, not from a real face. */
+function face(name,team,role){let h=0;for(const x of name)h=h*31+x.charCodeAt(0)>>>0;const[c,c2]=shade(team),skin=["#E0A06C","#C98450","#A8683A","#F0BE90"][h%4],hair=["#2A1A14","#3B2417","#17110F"][h%3],beard=h%5<3,k=/WK/.test(role),bowl=role==="BOWL";
+return`<g ${S}><path d="M22 230q0-66 78-66t78 66z" fill="${c}"/><path d="M78 164l22 24 22-24" fill="${c2}"/><path d="M80 138h40v28q-20 18-40 0z" fill="${skin}"/><ellipse cx="54" cy="104" rx="10" ry="13" fill="${skin}"/><ellipse cx="146" cy="104" rx="10" ry="13" fill="${skin}"/><path d="M55 82q0-46 45-46t45 46v28q0 46-45 46t-45-46z" fill="${skin}"/>
+${beard?`<path d="M56 108q8 14 20 12 24-10 48 0 12 2 20-12 1 50-44 50t-44-50z" fill="${hair}"/>`:""}<path d="M82 129q18 ${bowl?10:16} 36 0-4 16-18 16t-18-16z" fill="#fff" stroke-width="3"/>
+${bowl?`<path d="M51 80q-4-50 49-50t49 50q-10-22-22-22-24 10-54 0-14 4-22 22z" fill="${hair}"/><path d="M52 76q48-14 96 0" fill="none" stroke="${c2}" stroke-width="10"/>`:`<path d="M52 82q-4-54 48-54t48 54z" fill="${c}"/><path d="M48 82q50-16 104 0 14 6 8 12-60-16-112 0-8-6 0-12z" fill="${c2}"/>`}
+<path d="M68 ${h%2?90:93}l20 ${h%2?3:-2}M112 ${h%2?93:91}l20 ${h%2?-3:2}" stroke-width="6" stroke="${hair}"/><path d="M99 104l-6 15h11" fill="none" stroke-width="3"/></g><circle cx="80" cy="104" r="5.5" fill="${INK}"/><circle cx="120" cy="104" r="5.5" fill="${INK}"/><circle cx="82" cy="102" r="1.8" fill="#fff"/><circle cx="122" cy="102" r="1.8" fill="#fff"/>
+${bowl?`<g ${S}><circle cx="172" cy="172" r="21" fill="#E2382D"/><path d="M160 156q14 14 24 32" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" fill="none"/></g>`:k?`<g ${S}><path d="M154 206v-34q0-9 8-9t8 8q0-13 9-13t9 13q1-8 9-7t8 11v31q-4 18-24 18t-27-18z" fill="#FFC83D"/></g>`:`<g ${S} transform="translate(150 140) rotate(12)"><path d="M0 0h26v68q-13 10-26 0z" fill="#F3C680"/><path d="M9-32h8V0H9z" fill="#E2382D"/></g>`}`}
+const badge=t=>t?`<circle cx="22" cy="22" r="19" fill="${Q[t].color}" stroke="${INK}" stroke-width="4"/><path d="M6 27q16 9 32 0-4 12-16 12T6 27z" fill="${Q[t].dark}"/><text x="22" y="26" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="12" fill="#fff" stroke="${INK}" stroke-width="2.5" paint-order="stroke">${t}</text>`:`<circle cx="22" cy="22" r="19" fill="#fff" stroke="${INK}" stroke-width="4" stroke-dasharray="6 5"/>`;
+
+const cache={},html=(k,f)=>cache[k]=cache[k]||{__html:f()};
+const quiet=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+let fx=null;const layer=()=>{if(!fx||!fx.isConnected){fx=document.createElement("div");fx.className="lk-fx";fx.setAttribute("aria-hidden","true");document.body.append(fx)}return fx};
+// A comic burst over the screen. It never blocks taps.
+function boom(txt,c1,c2,confetti=true,ms=1350){const n=22,p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n,r=i%2?74:100;p.push(`${(110+Math.cos(a)*r).toFixed(1)},${(110+Math.sin(a)*r).toFixed(1)}`)}
+const e=document.createElement("div");e.className="lk-boom";e.style.animationDuration=ms+"ms";e.innerHTML=`<svg viewBox="0 0 220 220" width="100%"><g class="lk-spin"><polygon points="${p}" fill="${c1}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><circle cx="110" cy="110" r="62" fill="${c2}"/></g><text x="110" y="${110+(txt.length>4?17:23)}" text-anchor="middle" font-family="Lilita" font-size="${txt.length>4?56:80}" fill="#fff" stroke="${INK}" stroke-width="13" stroke-linejoin="round" paint-order="stroke">${txt}</text></svg>`;
+const box=document.createElement("div");box.append(e);
+if(confetti&&!quiet())for(let i=0;i<30;i++){const s=document.createElement("i"),a=R()*6.28,q=120+R()*190;s.className="lk-conf";s.style.cssText=`background:${pick([c1,"#FFC83D","#fff","#E2382D","#35B24A"])};--x:${Math.cos(a)*q}px;--y:${Math.sin(a)*q+90}px;--r:${R()*900-450}deg`;box.append(s)}
+layer().replaceChildren(box);setTimeout(()=>box.remove(),ms+40)}
+// A small ribbon, for sales between other teams.
+function ribbon(txt,c){const e=document.createElement("div");e.className="lk-ribbon";e.style.background=c;e.textContent=txt;layer().replaceChildren(e);setTimeout(()=>e.remove(),1700)}
+const shake=()=>{const r=document.querySelector(".lk-ground");if(!r||quiet())return;r.classList.remove("lk-shake");void r.getBoundingClientRect();r.classList.add("lk-shake");setTimeout(()=>r.classList.remove("lk-shake"),420)};
+return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("sky"+t,()=>skyArt(t)),hero:t=>html("hero"+t,()=>heroArt(t)),face:(n,t,r)=>html("f"+n+t+r,()=>face(n,t,r)),badge:t=>html("b"+t,()=>badge(t))}
+  })();
+  const lk = (tag, cls, ...kids) => H(tag, { className: cls }, ...kids);
+  const crore = n => H("span", null, "\u20B9", n, H("small", null, "Cr"));
+  const Stadium = ({ team }) => H("svg", { className: "lk-sky", viewBox: "0 0 390 800", preserveAspectRatio: "xMidYMax slice", "aria-hidden": true, dangerouslySetInnerHTML: LOOK.sky(team) });
+
+  function TeamTiles({ value, taken, onPick }) {
+    return lk("div", "lk-teams", ...mt.map(t => { const no = !!taken && taken.has(t), on = value === t;
+      return H("button", { key: t, disabled: no, "aria-pressed": on, className: "lk-team" + (on ? " on" : ""), style: { "--k": Q[t].color, "--k2": Q[t].dark }, onClick: () => { LOOK.SND.tap(); onPick(t) } }, H("svg", { viewBox: "0 0 44 44", "aria-hidden": true, dangerouslySetInnerHTML: LOOK.badge(t) }), H("span", null, no ? "Taken" : Q[t].name)) }))
+  }
+
+  function MuteToggle() {
+    const [m, set] = R.useState(LOOK.isMuted()), flip = () => { LOOK.setMuted(!m); set(!m); LOOK.SND.tap() };
+    return H("span", { role: "button", tabIndex: 0, "aria-label": m ? "Sound is off" : "Sound is on", className: "lk-mute", onClick: flip, onKeyDown: e => { (e.key === "Enter" || e.key === " ") && (e.preventDefault(), flip()) } },
+      H("svg", { viewBox: "0 0 24 24", width: 20, height: 20, fill: "#fff" }, H("path", { d: "M3 9v6h4l6 5V4L7 9z" }), H("path", { d: m ? "M16 9l6 6m0-6l-6 6" : "M16 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13", fill: "none", stroke: "#fff", strokeWidth: 2.6, strokeLinecap: "round" })))
+  }
+
+  function TitleArt({ team, small }) {
+    const ref = R.useRef(null);
+    const hit = () => { const h = ref.current && ref.current.querySelector(".lk-hitter"); if (!h) return; h.classList.remove("swing"); void h.getBoundingClientRect(); h.classList.add("swing"); setTimeout(LOOK.SND.bat, 170); setTimeout(() => { LOOK.SND.cheer(.35); LOOK.boom("SIX!", "#FFC83D", "#FF7A45") }, 260) };
+    return H("div", { className: "lk-title" + (small ? " small" : "") }, H("h1", { className: "lk-logo", "aria-label": "League Cricket Boss" }, lk("i", "lk-out", "LEAGUE"), lk("b", "lk-out", "CRICKET"), lk("b", "lk-out", "BOSS")),
+      H("div", { ref, className: "lk-hero", onClick: hit, dangerouslySetInnerHTML: LOOK.hero(team) }))
+  }
+
+  // Everything the auction screen shows. The bidding itself lives in _m().
+  function AuctionView(P) {
+    const { n, S, a, v, price, leader, nextPrice, canBid, leaderName, message, status, away, over, passed, runs } = P, team = S.team;
+    const seen = R.useRef(null), total = (n.pool || []).length;
+    R.useEffect(() => {
+      const was = seen.current; seen.current = { idx: n.idx, name: S.name };
+      if (!was || n.idx !== was.idx + 1) return;
+      const sale = (n.log || []).filter(x => x.name === was.name).pop();
+      LOOK.SND.hammer();
+      if (sale && sale.team === a) { LOOK.boom("SOLD!", Q[a].color, "#FFC83D"); LOOK.SND.horn(); LOOK.SND.cheer(.4); LOOK.buzz([40, 60, 60]) }
+      else LOOK.ribbon(sale ? `${was.name} to ${Q[sale.team].name}, \u20B9${sale.price}Cr` : `${was.name} is unsold`, sale ? Q[sale.team].dark : "#5A3FA0")
+    }, [n.idx]);
+    const old = R.useRef(null);
+    R.useEffect(() => { const k = n.idx + ":" + price; if (old.current && old.current !== k && old.current.split(":")[0] === String(n.idx)) LOOK.SND.bid(); old.current = k }, [n.idx, price]);
+    const role = P.spinner ? "Spinner" : { WKB: "Keeper-batter", WK: "Keeper", AR: "All-rounder", BOWL: "Fast bowler" }[S.role] || "Batter";
+    const meter = (l, x, c) => lk("div", "lk-stat", l, lk("div", "lk-meter", H("i", { style: { width: x + "%", background: c } })), x);
+    const recent = [...n.log || []].reverse().slice(0, 6), mine = v.players || [];
+    return H("div", { style: { ...B.app, height: "calc(100dvh - 32px)", display: "flex", flexDirection: "column", position: "relative" } }, H(Stadium, { team: a }),
+      H("div", { style: { ...B.hdr, flexShrink: 0, padding: "8px 14px 10px" } },
+        H("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" } },
+          H("div", null, H("div", { style: B.label }, `MEGA AUCTION \xB7 ${(n.idx || 0) + 1}/${total}`), lk("div", "lk-d lk-h", "War Room")),
+          H("div", { style: { textAlign: "right" } }, H("div", { className: "lk-d lk-h", style: { color: v.purse < 20 ? d.red : d.green } }, crore(v.purse)), H("div", { style: { fontSize: 12, color: d.soft } }, `purse \xB7 ${mine.length} players`))),
+        H(AuctionClock, { at: n.bidAt })),
+      H("div", { style: { flex: 1, overflowY: "auto", padding: "12px 14px 16px" } },
+        H("div", { className: "lk-paper lk-lot", key: n.idx },
+          H("div", { className: "lk-stage", style: { "--k": Q[team].color, "--k2": Q[team].dark } },
+            H("svg", { viewBox: "0 20 200 210", "aria-hidden": true, dangerouslySetInnerHTML: LOOK.face(S.name, team, S.role) }),
+            lk("div", "lk-tag", role), P.overseas ? lk("div", "lk-tag two", "Overseas") : null, lk("div", "lk-tag right", "ON THE BLOCK")),
+          lk("div", "lk-who", H("h2", { className: "lk-d" }, S.name), lk("div", "lk-sub", `Base \u20B9${S.baseP}Cr \xB7 ${Q[team].name}`),
+            lk("div", "lk-stats", meter("Bat", S.bat, "#FF7A1F"), (S.bowl || 0) >= 45 ? meter("Bowl", S.bowl, "#1F8BFF") : null, meter("Form", (S.form || 5) * 10, "#35B24A")))),
+        H("div", { className: "lk-paper lk-bid" }, H("div", { className: "lk-d lk-price", key: price }, crore(price)),
+          H("div", { className: "lk-lead" }, leader ? H("span", null, "Leading: ", H("strong", null, leaderName)) : "No bids yet", message ? H("div", { className: "lk-msg", role: "status" }, message) : null),
+          H("svg", { viewBox: "0 0 44 44", width: 44, height: 44, "aria-hidden": true, dangerouslySetInnerHTML: LOOK.badge(leader || "") })),
+        H("div", { style: { display: "flex", gap: 10 } },
+          H("button", { onClick: () => { LOOK.buzz(20); P.onBid() }, disabled: !canBid, style: { ...B.btn(d.red, "#fff", canBid ? 1 : .55), flex: 2.1, fontSize: 22, minHeight: 58 } }, leader === a ? "Leading" : H("span", null, "Bid ", crore(nextPrice))),
+          H("button", { onClick: () => { LOOK.SND.tap(); P.onPass() }, disabled: passed || leader === a, style: { ...B.btn(d.card, d.soft, passed || leader === a ? .55 : 1), flex: 1, fontSize: 19 } }, passed ? "\u2713 Passed" : "Pass")),
+        ...[away, status, over ? `${over} unsold ${over === 1 ? "player" : "players"} so far. The computer teams get them at the end.` : ""].filter(Boolean).map((t, i) => H("div", { key: i, className: "lk-note" }, t)),
+        runs ? H("button", { onClick: P.onRest, disabled: P.resting, style: { ...B.btn(d.purple, "#fff", P.resting ? .6 : 1), fontSize: 16 } }, P.resting ? "\u23E9 Auto-completing\u2026" : "\u23E9 Auto-Complete Rest of Auction") : null,
+        H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 8 } }, "AUTO-BID (THIS PLAYER ONLY)"),
+          H("div", { style: { display: "flex", gap: 10, alignItems: "center" } }, H("input", { type: "number", inputMode: "decimal", placeholder: "Max (\u20B9Cr)", "aria-label": "Highest auto-bid in crore", value: P.max, onChange: P.onMax, style: { ...B.input, flex: 1, minWidth: 0 } }),
+            H("button", { onClick: P.onAuto, style: { ...B.btn(P.autoOn ? d.green : d.blue, "#fff"), width: "auto", marginBottom: 4, padding: "9px 16px" } }, P.autoOn ? "\u26A1 ON" : "\u26A1 Set")),
+          P.autoOn ? H("div", { style: { fontSize: 13, color: d.gold, marginTop: 6 } }, `Auto-bidding up to \u20B9${P.max}Cr`) : null),
+        recent.length ? H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 6 } }, `RECENT SALES \xB7 ${n.log.length} sold`),
+          ...recent.map(x => H("div", { key: x.name, className: "lk-row", style: { color: x.team === a ? d.gold : d.text } }, H(Pt, { id: x.team, size: 28 }), lk("span", "grow", x.name), H("b", null, crore(x.price))))) : null,
+        H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 6 } }, `YOUR SQUAD (${mine.length})`),
+          ...(mine.length ? mine.slice().reverse().map(x => H("div", { key: x.name, className: "lk-row" }, lk("span", "grow", x.name), H("b", { style: { color: d.gold } }, crore(x.paid)))) : [H("div", { key: 0, style: { color: d.soft, fontSize: 14 } }, "No players yet")]))))
+  }
+
+  // ----- the ground -----
+  const FIELDERS = [[-112, -40], [-70, -92], [72, -92], [114, -36], [118, 44], [62, 96], [-60, 98], [-116, 48], [-34, 40]];
+  function groundArt(bat, bowl) {
+    const I = LOOK.INK, man = (x, y, c, cls, bt) => `<g class="${cls}" transform="translate(${x} ${y})"><g stroke="${I}" stroke-width="2.5"><ellipse cy="7" rx="8" ry="3" fill="#0004" stroke="none"/>${bt ? `<path class="g-wb" d="M-7 2l-9 9" stroke="#8A5A22" stroke-width="5" stroke-linecap="round"/>` : ""}<path d="M-7 6q0-13 7-13t7 13z" fill="${c}"/><circle cy="-9" r="5.5" fill="${bt ? c : "#C98450"}"/></g></g>`;
+    let crowd = ""; const cols = [Q[bat].color, Q[bowl].color, "#fff", "#FFC83D"];
+    for (let k = 0; k < 2; k++) for (let i = 0; i < 64; i++) { const a = i / 64 * 6.283 + k * .05; crowd += `<circle ${i % 5 ? "" : 'class="lk-fan"'} cx="${(180 + Math.cos(a) * (174 + k * 11)).toFixed(1)}" cy="${(140 + Math.sin(a) * (136 + k * 10)).toFixed(1)}" r="4.6" fill="${cols[(i * 7 + k * 3) % 4]}"/>` }
+    const stump = (x, y) => [0, 1, 2].map(i => `<rect ${y > 150 ? 'class="g-sp"' : ""} x="${x + i * 5.4}" y="${y}" width="3.6" height="14" fill="#FFF36B"/>`).join("");
+    return `<defs><clipPath id="lkoval"><ellipse cx="180" cy="140" rx="160" ry="122"/></clipPath></defs><ellipse cx="180" cy="140" rx="194" ry="155" fill="#3B1D66" stroke="${I}" stroke-width="4"/>${crowd}<ellipse cx="180" cy="140" rx="166" ry="128" fill="${Q[bat].color}" stroke="${I}" stroke-width="4"/><g clip-path="url(#lkoval)"><rect width="360" height="280" fill="#35B24A"/>${[0, 2, 4, 6, 8].map(i => `<rect x="${20 + i * 36}" width="36" height="280" fill="#42C458"/>`).join("")}</g><ellipse cx="180" cy="140" rx="152" ry="114" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="180" cy="140" rx="82" ry="66" fill="none" stroke="#fff9" stroke-width="2.5" stroke-dasharray="7 7"/><rect x="167" y="96" width="26" height="88" rx="3" fill="#EBCB8B" stroke="${I}" stroke-width="2.5"/><path d="M169 106h22M169 174h22" stroke="#fff" stroke-width="2.5"/>${FIELDERS.map(([x, y]) => man(180 + x, 140 + y, Q[bowl].color, "")).join("")}${man(180, 90, Q[bowl].color, "g-bw")}<g stroke="${I}" stroke-width="1.5">${stump(173, 176)}</g>${man(191, 170, Q[bat].color, "g-bt", 1)}<path class="g-tr" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9" opacity="0"/><ellipse class="g-sh" rx="5" ry="3" fill="#0006" opacity="0"/><circle class="g-bb" r="5.5" fill="#E2382D" stroke="${I}" stroke-width="2.5" opacity="0"/>`
+  }
+  // Plays one ball on the drawing. Purely for show: the result is already saved.
+  // Returns a function that stops it at once.
+  function playBall(svg, r, done) {
+    const $ = c => svg.querySelector(c), all = [...svg.querySelectorAll(".g-sp")], RN = Math.random; let live = true, raf = 0, tm = 0;
+    const reset = () => { [".g-bb", ".g-sh", ".g-tr"].forEach(c => $(c).setAttribute("opacity", 0)); all.forEach(s => s.removeAttribute("transform")); $(".g-wb").setAttribute("d", "M-7 2l-9 9"); $(".g-bw").setAttribute("transform", "translate(180 90)"); $(".g-bt").setAttribute("transform", "translate(191 170)") };
+    const put = (x, y, h = 0) => { const b = $(".g-bb"), s = $(".g-sh"); b.setAttribute("cx", x); b.setAttribute("cy", y - h); b.setAttribute("r", 5.5 + h / 22); b.setAttribute("opacity", 1); s.setAttribute("cx", x + h / 9); s.setAttribute("cy", y + 4); s.setAttribute("opacity", 1) };
+    const go = (ms, f) => new Promise(ok => { const s = performance.now(); (function k(n) { if (!live) return; const p = Math.min(1, Math.max(0, (n - s) / ms)); f(p); p < 1 ? raf = requestAnimationFrame(k) : ok() })(s) });
+    reset();
+    (async () => {
+      const W = r === "W", runs = +r || 0, bowled = W && RN() < .5;
+      await go(170, k => $(".g-bw").setAttribute("transform", `translate(180 ${78 + k * 20})`));
+      await go(250, k => put(180 + k * 3, 100 + k * 68, Math.sin(k * 3.14) * 5));
+      if (bowled) { await go(80, k => put(183 - k * 2, 168 + k * 14)); LOOK.SND.stumps(); all.forEach((s, k) => s.setAttribute("transform", `rotate(${[-48, 20, 62][k]} ${175 + k * 5} 190) translate(${[-6, 0, 7][k]} -4)`)) }
+      else {
+        LOOK.SND.bat(); LOOK.buzz(20); $(".g-wb").setAttribute("d", "M7 0l12-7");
+        const q = LOOK.pick(FIELDERS), a = RN() * 6.283, far = { 0: .24, 1: .52, 2: .76, 3: .9, 4: 1.06, 6: 1.24 }[runs] || .5, ex = W ? 180 + q[0] : 180 + Math.cos(a) * 158 * far, ey = W ? 140 + q[1] : 140 + Math.sin(a) * 120 * far, hi = runs === 6 ? 64 : W ? 48 : runs === 4 ? 7 : 3, tr = $(".g-tr"); let p = "";
+        tr.setAttribute("opacity", .85);
+        await go(runs === 6 ? 760 : W ? 640 : runs === 4 ? 560 : 380, k => { const e = 1 - Math.pow(1 - k, runs === 6 || W ? 1.2 : 2), X = 183 + (ex - 183) * e, Y = 168 + (ey - 168) * e, h = Math.sin(e * 3.1416) * hi; put(X, Y, h); p += (p ? "L" : "M") + X.toFixed(1) + " " + (Y - h).toFixed(1); tr.setAttribute("d", p); if (runs > 0 && runs < 4) $(".g-bt").setAttribute("transform", `translate(191 ${170 - Math.abs(Math.sin(k * 3.1416 * runs / 2)) * 62})`) })
+      }
+      if (!live) return;
+      moment(r); done(); tm = setTimeout(() => live && reset(), 1300)
+    })();
+    return () => { live = false; cancelAnimationFrame(raf); clearTimeout(tm); reset() }
+  }
+  function moment(r) {
+    if (r === "6") { LOOK.boom("SIX!", "#FFC83D", "#FF7A45"); LOOK.SND.horn(); LOOK.SND.cheer(.7); LOOK.buzz([50, 40, 90]); LOOK.shake() }
+    else if (r === "4") { LOOK.boom("FOUR!", "#4FC3FF", "#1F6FD6"); LOOK.SND.cheer(.5); LOOK.buzz(60) }
+    else if (r === "W") { LOOK.boom("OUT!", "#E2382D", "#5B1130", false); LOOK.SND.groan(); LOOK.buzz([120, 50, 120]); LOOK.shake() }
+  }
+
+  const SHOT_LOOK = { defensive: ["#9BE15D", 1, "M20 2l13 4q1 15-13 20Q6 21 7 6z"], nudge: ["#4FC3FF", 2, "M5 14h30M5 14l7-7M5 14l7 7M35 14l-7-7M35 14l-7 7"], balanced: ["#FFF4D9", 3, "M20 4v20M10 24h20M6 8h28M6 8l-4 9h9zM34 8l-5 9h9z"], aggressive: ["#FF9A3D", 4, "M23 2L10 16h9l-3 10 15-15h-9z"], loft: ["#FF6B6B", 5, "M3 25Q14 0 30 8M33 9l2-3 2 3-2 3z"] };
+  function ShotTiles({ shots, onPick }) {
+    return lk("div", "lk-shots", ...shots.map(s => { const [c, risk, path] = SHOT_LOOK[s.key] || ["#FFF4D9", 3, "M4 14h32"];
+      return H("button", { key: s.key, className: "lk-tile", style: { background: c }, onClick: () => onPick(s.key) }, H("svg", { viewBox: "0 0 40 28", "aria-hidden": true }, H("path", { d: path, fill: s.key === "nudge" || s.key === "loft" ? "none" : "#fff", stroke: LOOK.INK, strokeWidth: 3, strokeLinejoin: "round", strokeLinecap: "round" })), H("span", null, s.label),
+        H("span", { className: "lk-risk", role: "img", "aria-label": `Risk ${risk} of 5` }, ...[1, 2, 3, 4, 5].map(k => H("i", { key: k, className: k <= risk ? "on" : "" })))) }))
+  }
   // ===== SCREENS FOR A MATCH, SHARED HELPERS =================================
   const H = (tag, props, ...kids) => (0, f.jsxs)(tag, { ...props, children: kids.length > 1 ? kids : kids[0] }, props && props.key);
   const REPLY_GRACE = 12e3; // how long a dropped opponent gets before the computer covers for them
@@ -4621,46 +4486,49 @@ Error generating stack: `+e.message+`
     const [shown, setShown] = R.useState(false), [busy, setBusy] = R.useState(false);
     R.useEffect(() => { const t = setTimeout(() => setShown(true), 1200); return () => clearTimeout(t) }, []);
     const w = Q[m.tossWinner], go = bat => { if (!busy) { setBusy(true); choose(bat).then(() => setBusy(false)) } };
-    return H("div", { style: { ...B.app, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 24, textAlign: "center" } },
-      H("div", { style: { fontSize: 13, color: d.soft, marginBottom: 18, fontWeight: 700 } }, `${Q[m.home].name} v ${Q[m.away].name}`),
-      H("div", { style: { fontSize: 12, letterSpacing: 2, color: d.muted, marginBottom: 8 } }, "THE COIN TOSS"),
-      H("div", { style: { fontSize: 64, marginBottom: 16, animation: shown ? "none" : "coinFlip .4s linear infinite" } }, "\u{1FA99}"),
-      H("style", null, "@keyframes coinFlip{to{transform:rotateY(360deg)}}"),
-      !shown ? H("div", { style: { fontSize: 15, color: d.soft } }, "Flipping\u2026") : H("div", { style: { width: "100%", maxWidth: 340 } },
-        H("div", { style: { fontSize: 18, fontWeight: 800, color: d.gold, marginBottom: 6 } }, `${w.name} won the toss`),
-        m.tossWinner === myTeamId ? H("div", null,
-          H("div", { style: { fontSize: 13, color: d.soft, marginBottom: 18 } }, "What will you do?"),
+    R.useEffect(() => { shown && LOOK.SND.tap() }, [shown]);
+    return H("div", { className: "lk-toss", style: B.app }, H(Stadium, { team: myTeamId }),
+      H("div", { className: "lk-vs" }, H(Pt, { id: m.home, size: 74 }), lk("b", "lk-d lk-out", "v"), H(Pt, { id: m.away, size: 74 })),
+      lk("div", "lk-d lk-out lk-tossh", "THE COIN TOSS"),
+      H("div", { className: "lk-coin" + (shown ? "" : " spin") }, H("svg", { viewBox: "0 0 100 100", "aria-hidden": true }, H("circle", { cx: 50, cy: 50, r: 45, fill: "#FFC83D", stroke: LOOK.INK, strokeWidth: 6 }), H("circle", { cx: 50, cy: 50, r: 34, fill: "none", stroke: "#E08A00", strokeWidth: 4, strokeDasharray: "3 6" }), H("path", { d: "M44 72l-6-6 26-38q5-5 9-1t0 9z", fill: "#fff", stroke: LOOK.INK, strokeWidth: 4, strokeLinejoin: "round" }), H("circle", { cx: 35, cy: 40, r: 8, fill: "#E2382D", stroke: LOOK.INK, strokeWidth: 4 }))),
+      !shown ? lk("div", "lk-note", "Flipping\u2026") : H("div", { className: "lk-paper lk-tossbox" },
+        lk("div", "lk-d lk-h", `${w.name} won the toss`),
+        m.tossWinner === myTeamId ? H("div", null, H("div", { style: { margin: "2px 0 12px" } }, "What will you do?"),
           H("div", { style: { display: "flex", gap: 10 } },
-            H("button", { disabled: busy, onClick: () => go(true), style: B.btn(`linear-gradient(135deg,${d.gold},${d.goldDim})`, "#000", busy ? .6 : 1) }, "\u{1F3CF} Bat First"),
-            H("button", { disabled: busy, onClick: () => go(false), style: B.btn(`linear-gradient(135deg,${d.blue},#2355A8)`, "#fff", busy ? .6 : 1) }, "\u{1F3AF} Bowl First")))
-          : H("div", { style: { fontSize: 14, color: d.soft } }, "Waiting for them to choose to bat or bowl\u2026")))
+            H("button", { disabled: busy, onClick: () => go(true), style: { ...B.btn(d.gold, "#000", busy ? .6 : 1), marginBottom: 4 } }, "Bat First"),
+            H("button", { disabled: busy, onClick: () => go(false), style: { ...B.btn(d.blue, "#fff", busy ? .6 : 1), marginBottom: 4 } }, "Bowl First")))
+          : H("div", null, "Waiting for them to choose to bat or bowl\u2026")))
   }
 
-  const chipColor = r => r === "W" ? d.red : r === "4" || r === "6" ? d.gold : d.cardHi;
-  function Scoreboard({ m }) {
-    const inn = ENG.curInn(m), log = inn.log || [], left = 120 - ENG.balls(inn), t = ENG.total(inn);
-    const fig = (n) => { const s = (inn.bat || {})[n] || {}; return `${s.r || 0}(${s.b || 0})` };
-    const bw = m.bowlerChoice, bf = (inn.bowl || {})[bw] || {}, st = ENG.striker(m), ns = ENG.nonStriker(m);
-    const col = (label, name, sub, align, c) => H("div", { style: { textAlign: align, flex: 1, minWidth: 0 } },
-      H("div", { style: { fontSize: 10, color: d.muted } }, label),
-      H("div", { style: { fontSize: 13, fontWeight: 700, color: c } }, name || "\u2014"),
-      H("div", { style: { fontSize: 11, color: d.soft } }, sub));
-    const row = (x, i) => H("div", { key: i, style: { fontSize: 12, color: d.soft, marginBottom: 4, display: "flex", gap: 8 } },
-      H("span", { style: { color: chipColor(x.r) === d.cardHi ? d.muted : chipColor(x.r), fontWeight: 700, minWidth: 16 } }, x.r), H("span", null, ballCommentary(x.r, x.bat, x.bowl, i)));
-    const lb = inn.lastBall;
+  // The score as the crowd sees it: a new ball is played out on the ground first,
+  // then the numbers change. If balls come quickly it simply shows the latest.
+  function Scoreboard({ m, myTeamId, small }) {
+    const [held, setHeld] = R.useState(m), svg = R.useRef(null), at = R.useRef(null), latest = R.useRef(m), stop = R.useRef(null), last = R.useRef(0);
+    latest.current = m;
+    const key = x => (x.inn2 ? 1e3 : 0) + ENG.balls(ENG.curInn(x)), k = key(m);
+    R.useEffect(() => {
+      const first = at.current === null, fresh = !first && at.current !== k; at.current = k;
+      if (!fresh) { if (!stop.current) setHeld(m); return }
+      const now = Date.now(), fast = now - last.current < 700 || document.hidden || LOOK.quiet(), lb = ENG.curInn(m).lastBall; last.current = now;
+      if (stop.current) { stop.current(); stop.current = null }
+      if (fast || !lb || !svg.current) { setHeld(m); return }
+      const end = playBall(svg.current, lb.r, () => { stop.current = null; setHeld(latest.current) });
+      stop.current = end; svg.current._end = end
+    });
+    R.useEffect(() => () => { svg.current && svg.current._end && svg.current._end() }, []);
+    const h = held.inn2 || !m.inn2 ? held : m, inn = ENG.curInn(h), log = inn.log || [], left = 120 - ENG.balls(inn), t = ENG.total(inn), bat = h.battingTeam, bowl = h.bowlingTeam;
+    const fig = n => { const s = (inn.bat || {})[n] || {}; return `${s.r || 0}(${s.b || 0})` };
+    const bw = m.bowlerChoice, bf = (inn.bowl || {})[bw] || {}, st = ENG.striker(h), ns = ENG.nonStriker(h), lb = inn.lastBall;
+    const art = R.useMemo(() => ({ __html: groundArt(bat, bowl) }), [bat, bowl]);
+    const cell = (label, name, sub) => H("div", null, H("small", null, label), H("b", null, name || "\u2014"), H("span", null, sub));
     return H("div", null,
-      H("div", { style: { fontSize: 11, color: d.muted, letterSpacing: 1, marginBottom: 4 } }, `${m.inn2 ? "2ND" : "1ST"} INNINGS \u00b7 ${Q[m.battingTeam].name.toUpperCase()} BATTING`),
-      H("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14 } },
-        H("div", { style: { fontSize: 26, fontWeight: 800, color: d.gold } }, `${t}/${ENG.wkts(inn)} (${ENG.oversText(inn)} ov)`),
-        m.target ? H("div", { style: { fontSize: 13, color: d.text, fontWeight: 700 } }, `Need ${Math.max(0, m.target - t)} off ${left}`) : null),
-      H("div", { style: { display: "flex", gap: 6, marginBottom: 14 } },
-        ...[0, 1, 2, 3, 4, 5].map(i => H("div", { key: i, style: { width: 28, height: 28, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, background: log[i] ? chipColor(log[i].r) : "transparent", border: log[i] ? "none" : `1px dashed ${d.border}`, color: log[i] && chipColor(log[i].r) !== d.cardHi ? "#000" : d.text } }, log[i] ? log[i].r : ""))),
-      H("div", { style: { ...B.card, background: d.cardHi, display: "flex", gap: 8, marginBottom: 14 } },
-        col("STRIKER", st, fig(st), "left", d.gold), col("NON-STRIKER", ns, fig(ns), "center", d.soft), col("BOWLER", bw, bw ? `${bf.w || 0}/${bf.r || 0}` : "", "right", d.text)),
-      lb ? H("div", { style: { ...B.card, marginBottom: 14, display: "flex", alignItems: "center", gap: 12, background: lb.r === "W" ? `${d.red}1A` : chipColor(lb.r) === d.gold ? `${d.gold}1A` : d.card, border: `1px solid ${lb.r === "W" ? d.red : d.border}` } },
-        H("div", { style: { fontSize: 28, fontWeight: 900, minWidth: 34, textAlign: "center", color: chipColor(lb.r) === d.cardHi ? d.text : chipColor(lb.r) } }, lb.r),
-        H("div", { style: { fontSize: 13, color: d.soft, lineHeight: 1.4 } }, ballCommentary(lb.r, lb.bat, lb.bowl, ENG.balls(inn)))) : null,
-      inn.lastOver && log.length < 1 ? H("div", { style: { ...B.card, marginBottom: 14 } }, H("div", { style: { ...B.label, marginBottom: 8 } }, "Last over"), ...inn.lastOver.map(row)) : null)
+      H("div", { className: "lk-bug" }, H("div", { className: "t lk-d", style: { background: Q[bat].dark } }, bat),
+        H("div", { className: "s" }, H("small", null, `${h.inn2 ? "2ND" : "1ST"} INNINGS \u00b7 ${Q[bat].name.toUpperCase()} BATTING`), lk("div", "lk-d", `${t}/${ENG.wkts(inn)}`, H("em", null, ` (${ENG.oversText(inn)} ov)`))),
+        h.target ? H("div", { className: "n" }, H("small", null, "Need"), H("b", { className: "lk-d" }, Math.max(0, h.target - t)), H("small", null, `off ${left}`)) : null),
+      lk("div", "lk-trio", cell("STRIKER", st, fig(st)), cell("NON-STRIKER", ns, fig(ns)), cell("BOWLER", bw, bw ? `${bf.w || 0}/${bf.r || 0}` : "")),
+      H("svg", { ref: svg, className: "lk-ground" + (small ? " small" : ""), viewBox: "-14 -16 388 312", "aria-hidden": true, dangerouslySetInnerHTML: art }),
+      lk("div", "lk-over", ...[0, 1, 2, 3, 4, 5].map(i => H("i", { key: i, className: "lk-d " + (log[i] ? { W: "w", 4: "f", 6: "s" }[log[i].r] || "r" : "") }, log[i] ? log[i].r : ""))),
+      H("div", { className: "lk-line", "aria-live": "polite" }, lb ? ballCommentary(lb.r, lb.bat, lb.bowl, ENG.balls(inn)) : `${Q[bat].name} are ready to bat.`))
   }
 
   function Scorecard({ m }) {
@@ -4714,6 +4582,16 @@ Error generating stack: `+e.message+`
       }, m.phase === "toss" ? 2600 : both ? 90 : 0);
       return () => clearTimeout(t)
     });
+    // Each new step starts at the top, so the score is never scrolled out of sight.
+    const step = m && (m.phase !== "playing" ? m.phase : m.sides && m.sides[myTeamId] ? "play" + (m.inn2 ? 2 : 1) : "xi");
+    R.useEffect(() => { step && window.scrollTo(0, 0) }, [step]);
+    // A match that ends while this coach is watching gets its big moment.
+    const phase = R.useRef(null);
+    R.useEffect(() => {
+      const was = phase.current; phase.current = m ? m.phase : null;
+      if (was !== "playing" || !m || m.phase !== "done") return;
+      if (m.winner === myTeamId) { LOOK.boom("WIN!", Q[myTeamId].color, "#FFC83D", true, 1800); LOOK.SND.horn(); LOOK.SND.cheer(.8) } else if (m.winner !== "TIE") LOOK.SND.groan()
+    }, [m && m.phase]);
     // Save the result. Safe to repeat, so it survives a phone dying at the end.
     R.useEffect(() => {
       if (!m || m.phase !== "done" || m.saved) return;
@@ -4734,7 +4612,7 @@ Error generating stack: `+e.message+`
       })
     };
     const setAuto = on => change(x => { x.auto = { ...flags(x), [myTeamId]: on }; return true });
-    const page = (...kids) => H("div", { style: { ...B.app, padding: 20 } }, ...kids);
+    const page = (...kids) => H("div", { style: { ...B.app, padding: "10px 14px 20px", position: "relative" } }, H(Stadium, { team: myTeamId }), ...kids);
     if (live.ok && !m) return page(H("div", { style: { textAlign: "center", paddingTop: 60, color: d.soft } }, "This match is no longer available."),
       H("button", { style: { ...B.btn(d.cardHi, d.text), marginTop: 16 }, onClick: () => Kn(`sessions/${code}/live/${myTeamId}`).set(null).catch(report) }, "Back to season"));
     const leave = () => Kn(`sessions/${code}/live/${myTeamId}`).set(null).catch(report);
@@ -4744,9 +4622,9 @@ Error generating stack: `+e.message+`
     if (m.phase === "done") {
       const won = m.winner === myTeamId, tie = m.winner === "TIE";
       return page(H("div", { style: { textAlign: "center", paddingTop: 16 } },
-        H("div", { style: { fontSize: 52 } }, won ? "\u{1F3C6}" : "\u{1F3CF}"),
-        H("div", { style: { fontSize: 24, fontWeight: 800, color: won ? d.gold : d.text, margin: "6px 0" } }, won ? "\u{1F389} YOU WON!" : tie ? "Match Tied" : "Match Over"),
-        H("div", { style: { fontSize: 15, color: d.soft, marginBottom: 16 } }, m.result),
+        H("div", { className: "lk-vs" }, H(Pt, { id: m.home, size: 60 }), lk("b", "lk-d lk-out", "v"), H(Pt, { id: m.away, size: 60 })),
+        H("div", { className: "lk-d lk-out lk-result", style: { color: won ? d.gold : "#fff" } }, won ? "YOU WON!" : tie ? "Match Tied" : "Match Over"),
+        H("div", { className: "lk-note", style: { marginBottom: 12 } }, m.result),
         H(Scorecard, { m }),
         ...Object.entries(m.hurt || {}).filter(([t]) => t === myTeamId).map(([t, h]) => H("div", { key: t, style: { fontSize: 13, color: d.red, marginBottom: 12 } }, `\u{1F915} ${h.name} is injured \u2014 out for ${h.games} match${h.games > 1 ? "es" : ""}`)),
         H("button", { disabled: leaving || !m.saved, style: { ...B.btn(`linear-gradient(135deg,${d.gold},${d.goldDim})`, "#000", m.saved ? 1 : .6), marginTop: 8 }, onClick: () => { setLeaving(true); Kn(`sessions/${code}/live/${myTeamId}`).set(null).catch(e => { setLeaving(false); report(e) }) } },
@@ -4765,37 +4643,37 @@ Error generating stack: `+e.message+`
     const mineAuto = !!flags(m)[myTeamId], batting = m.battingTeam === myTeamId;
     const quick = H("button", { onClick: () => setAuto(true), style: { ...B.btn(d.faint, d.soft), marginTop: 14, fontSize: 13 } }, "\u23E9 Quick Sim Rest of Match");
     const hint = (t, c) => H("div", { key: t, style: { color: c } }, t);
-    const opt = (key, click, left, right) => H("button", { key, onClick: click, style: { ...B.btn(d.cardHi, d.text), fontSize: 14, padding: "11px 14px", display: "flex", justifyContent: "space-between", alignItems: "center", textAlign: "left" } }, H("span", null, left), H("span", { style: { fontSize: 10, color: d.muted, textAlign: "right" } }, right));
+    const opt = (key, click, left, right) => H("button", { key, onClick: () => { LOOK.SND.tap(); click() }, style: { ...B.btn(d.cardHi, d.text), marginBottom: 10, fontSize: 17, padding: "9px 14px", display: "flex", justifyContent: "space-between", alignItems: "center", textAlign: "left" } }, H("span", null, left), H("span", { style: { fontSize: 13, fontFamily: "Baloo", fontWeight: 800, color: "#5A3FA0", textAlign: "right", whiteSpace: "nowrap" } }, right));
     let ask;
     if (mineAuto) ask = H("div", { style: { textAlign: "center" } },
-      H("div", { style: { fontSize: 13, color: d.soft, margin: "10px 0" } }, "\u23E9 Quick Sim is playing for you\u2026"),
+      H("div", { className: "lk-note" }, "\u23E9 Quick Sim is playing for you\u2026"),
       H("button", { onClick: () => setAuto(false), style: { ...B.btn(d.cardHi, d.text), fontSize: 13 } }, "Take back control"));
     else if (batting && !m.battingDecision) ask = H("div", null,
-      H("div", { style: { ...B.label, color: d.gold, marginBottom: 8 } }, "Choose your shot for this ball"),
-      ...ENG.shots().map(s => opt(s.key, () => decide("battingDecision", s.key), `${s.emoji} ${s.label}`, [s.wicket > 1.2 && hint("\u2191 risk", d.red), s.boundary > 1.2 && hint("\u2191 reward", d.gold), s.boundary < .8 && hint("\u2193 risk", d.blue)])), quick);
+      lk("div", "lk-ask", "Choose your shot for this ball"),
+      H(ShotTiles, { shots: ENG.shots(), onPick: k => { LOOK.SND.tap(); decide("battingDecision", k) } }), quick);
     else if (!batting && !m.bowlerChoice) {
       const done = ENG.curInn(m).bowlerOvers || {};
-      ask = H("div", null, H("div", { style: { ...B.label, color: d.blue, marginBottom: 8 } }, `Pick bowler \u2014 over ${ENG.curInn(m).overs + 1}`),
+      ask = H("div", null, lk("div", "lk-ask", `Pick bowler \u2014 over ${ENG.curInn(m).overs + 1}`),
         ...ENG.bowlers(m).sort((x, y) => y.bowl - x.bowl).map(p => opt(p.name, () => decide("bowlerChoice", p.name), `${p.name}${p.name === m.sides[myTeamId].captain ? " (C)" : ""}`, `BWL ${p.bowl} \u00b7 ${done[p.name] || 0}/4 overs`)), quick)
     } else if (!batting && !m.bowlerDelivery) {
       const b = ENG.sideNow(m, myTeamId).find(p => p.name === m.bowlerChoice) || { bowl: 60 };
-      ask = H("div", null, H("div", { style: { ...B.label, color: d.blue, marginBottom: 8 } }, "Choose this ball\u2019s delivery"),
-        ...ENG.deliveriesFor(b).map(x => { const bad = x.risk && b.bowl < x.risk.threshold; return opt(x.key, () => decide("bowlerDelivery", x.key), `${x.emoji} ${x.label}`, bad ? hint("\u26a0\ufe0f may misfire", d.red) : [x.wicket > 1.2 && hint("\u2191 wkt", d.green), x.boundary > 1.2 && hint("\u2191 bdry", d.red), x.boundary < .8 && hint("\u2193 bdry", d.blue)]) }), quick)
-    } else ask = H("div", { style: { textAlign: "center" } }, H("div", { style: { fontSize: 13, color: d.muted, margin: "14px 0" } }, `Waiting for ${oppName}\u2026`), quick);
-    return page(note, H(Scoreboard, { m }), ask)
+      ask = H("div", null, lk("div", "lk-ask", "Choose this ball\u2019s delivery"),
+        ...ENG.deliveriesFor(b).map(x => { const bad = x.risk && b.bowl < x.risk.threshold; return opt(x.key, () => decide("bowlerDelivery", x.key), `${x.emoji} ${x.label}`, bad ? hint("\u26a0\ufe0f may misfire", "#C2261C") : [x.wicket > 1.2 && hint("\u2191 wicket", "#177A34"), x.boundary > 1.2 && hint("\u2191 boundary", "#C2261C"), x.boundary < .8 && hint("\u2193 boundary", "#1458A8")]) }), quick)
+    } else ask = H("div", { style: { textAlign: "center" } }, H("div", { className: "lk-note" }, `Waiting for ${oppName}\u2026`), quick);
+    return page(note, H(Scoreboard, { m, myTeamId, small: !batting }), ask)
   }
 
   function CapsTable({ code }) {
     const s = useLive(`sessions/${code}/stats`), L = ENG.leaders(s.v);
     const list = (title, color, rows, val) => H("div", { style: B.card }, H("div", { style: { ...B.label, color, marginBottom: 8 } }, title),
-      ...(rows.length ? rows.slice(0, 10).map((x, i) => H("div", { key: x.team + x.name, style: { display: "flex", gap: 8, fontSize: 13, padding: "5px 0", borderBottom: `1px solid ${d.border}` } }, H("span", { style: { width: 18, color: d.muted } }, i + 1), H("span", { style: { flex: 1 } }, x.name, H("span", { style: { color: d.muted, fontSize: 11 } }, " " + x.team)), H("span", { style: { fontWeight: 700, color } }, val(x)))) : [H("div", { key: 0, style: { fontSize: 13, color: d.muted } }, "No matches played yet")]));
+      ...(rows.length ? rows.slice(0, 10).map((x, i) => H("div", { key: x.team + x.name, style: { display: "flex", gap: 8, fontSize: 13, padding: "5px 0", borderBottom: `1px solid ${d.border}` } }, H("span", { style: { width: 18, color: d.muted } }, i + 1), H("span", { style: { flex: 1 } }, x.name, H("span", { style: { color: d.muted, fontSize: 13 } }, " " + x.team)), H("span", { style: { fontWeight: 700, color } }, val(x)))) : [H("div", { key: 0, style: { fontSize: 13, color: d.muted } }, "No matches played yet")]));
     return H("div", null, list("\u{1F7E7} Orange Cap \u2014 most runs", d.gold, L.bat, x => `${x.r} \u00b7 SR ${Math.round(100 * x.r / Math.max(1, x.b))}`), list("\u{1F7EA} Purple Cap \u2014 most wickets", d.purple, L.bowl, x => `${x.w} \u00b7 Econ ${(6 * x.r / Math.max(1, x.b)).toFixed(1)}`))
   }
   function ExitBar({ code, onExit }) {
-    return H("div", { style: { maxWidth: 480, margin: "0 auto", height: 32, padding: "0 14px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 11, color: d.muted, background: d.bg } },
+    return H("div", { style: { maxWidth: 480, margin: "0 auto", height: 32, padding: "0 9px", gap: 6, whiteSpace: "nowrap", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: d.muted, background: d.bg, fontFamily: "Baloo,system-ui", fontWeight: 700 } },
       H("span", null, "Game ", H("b", { style: { color: d.soft, letterSpacing: 1 } }, code)),
-      H("a", { href: reportLink(), onClick: e => { e.currentTarget.href = reportLink() }, target: "_blank", rel: "noopener noreferrer", style: { marginLeft: "auto", marginRight: 14, color: d.soft, fontSize: 11 } }, "Report a problem"),
-      H("button", { onClick: () => window.confirm("Leave this game? It is saved \u2014 you can come back from the main screen.") && onExit(), style: { background: "none", border: `1px solid ${d.border}`, borderRadius: 8, color: d.soft, fontSize: 11, padding: "4px 10px", fontFamily: "inherit" } }, "Exit game"))
+      H("a", { href: reportLink(), onClick: e => { e.currentTarget.href = reportLink() }, target: "_blank", rel: "noopener noreferrer", style: { marginLeft: "auto", color: d.soft, fontSize: 13 } }, "Report a problem"), H(MuteToggle),
+      H("button", { onClick: () => window.confirm("Leave this game? It is saved \u2014 you can come back from the main screen.") && onExit(), style: { background: "none", border: `2px solid ${d.faint}`, borderRadius: 9, color: d.soft, fontSize: 13, padding: "2px 9px", fontFamily: "inherit" } }, "Exit game"))
   }
 
   function ballCommentary(r, batterName, bowlerName, ballIndex) {
@@ -4947,15 +4825,22 @@ Error generating stack: `+e.message+`
             marginBottom: 20
           },
           children: [
-            (0, f.jsx)(Pt, {
-              id: teamId,
-              size: 56,
-              ring: !0
+            (0, f.jsx)("div", {
+              style: {
+                display: "grid",
+                placeItems: "center"
+              },
+              children: (0, f.jsx)(Pt, {
+                id: teamId,
+                size: 84,
+                ring: !0
+              })
             }),
             (0, f.jsx)("div", {
               style: {
                 fontSize: 20,
-                fontWeight: 800,
+                fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
                 color: team.color || d.gold,
                 marginTop: 10
               },
@@ -4965,7 +4850,7 @@ Error generating stack: `+e.message+`
               style: {
                 ...B.tag(tier.color),
                 marginTop: 8,
-                fontSize: 11
+                fontSize: 13
               },
               children: `${tier.icon} ${tier.label}`
             })
@@ -4975,7 +4860,7 @@ Error generating stack: `+e.message+`
           style: {
             ...B.card,
             background: `linear-gradient(145deg,${tier.color}14,${d.card})`,
-            border: `1px solid ${tier.color}44`,
+            border: `3px solid ${d.border}`,
             padding: 20
           },
           children: [
@@ -5064,7 +4949,8 @@ Error generating stack: `+e.message+`
         (0, f.jsx)("div", {
           style: {
             fontSize: 22,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             color: d.gold,
             textAlign: "center",
             marginBottom: 6
@@ -5169,7 +5055,8 @@ Error generating stack: `+e.message+`
         (0, f.jsx)("div", {
           style: {
             fontSize: 20,
-            fontWeight: 800,
+            fontFamily: "Lilita,Baloo,system-ui",
+ fontWeight: 400,
             color: d.gold,
             textAlign: "center",
             marginBottom: 4
@@ -5217,7 +5104,7 @@ Error generating stack: `+e.message+`
               }),
               (0, f.jsx)("span", {
                 style: {
-                  fontSize: 9,
+                  fontSize: 11.5,
                   opacity: .75
                 },
                 children: roleRatingLabel(p)
@@ -5257,7 +5144,7 @@ Error generating stack: `+e.message+`
               }),
               (0, f.jsx)("span", {
                 style: {
-                  fontSize: 9,
+                  fontSize: 11.5,
                   opacity: .75
                 },
                 children: roleRatingLabel(p)
@@ -5275,7 +5162,7 @@ Error generating stack: `+e.message+`
         }),
         !canSave && (0, f.jsx)("div", {
           style: {
-            fontSize: 11,
+            fontSize: 13,
             color: d.muted,
             textAlign: "center",
             marginTop: 10
@@ -5391,7 +5278,7 @@ Error generating stack: `+e.message+`
         typeof window < "u" && window.removeEventListener("lcb:writeError", on)
       }
     }, []);
-    const [cut, setCut] = (0, R.useState)(!1);
+    const [look] = (0, R.useState)(() => LOOK.pick(mt)), [cut, setCut] = (0, R.useState)(!1);
     (0, R.useEffect)(() => {
       if (!n) return;
       let id = null;
@@ -5488,38 +5375,21 @@ Error generating stack: `+e.message+`
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        padding: 24,
+        padding: "8px 20px 14px",
+        position: "relative",
         textAlign: "center"
       },
-      children: [(0, f.jsx)("div", {
-        style: {
-          fontSize: 52,
-          marginBottom: 16
-        },
-        children: "\u{1F3C6}"
+      children: [H(Stadium, {
+        team: look
+      }), H("div", { className: "lk-corner" }, H(MuteToggle)), H(TitleArt, {
+        team: look
       }), (0, f.jsx)("div", {
         style: {
-          fontSize: 28,
-          fontWeight: 800,
-          color: d.gold
-        },
-        children: "LEAGUE CRICKET BOSS"
-      }), (0, f.jsx)("div", {
-        style: {
+          color: "#fff",
           fontSize: 12,
-          color: d.muted,
-          marginTop: 6,
-          letterSpacing: 2
+          textShadow: `0 2px 0 ${d.bg}`
         },
-        children: "MULTIPLAYER \xB7 v1.5"
-      }), (0, f.jsx)("div", {
-        style: {
-          color: d.gold,
-          marginTop: 4,
-          fontSize: 10,
-          letterSpacing: 1
-        },
-        children: "BUILD " + BUILD_ID
+        children: "MULTIPLAYER \xB7 BUILD " + BUILD_ID
       }), o === "connecting" && (0, f.jsx)("div", {
         style: {
           color: d.muted,
@@ -5560,11 +5430,11 @@ Error generating stack: `+e.message+`
           onClick: () => resume(lastCode),
           children: ["\u21A9 Resume game ", lastCode]
         }), (0, f.jsx)("button", {
-          style: B.btn(`linear-gradient(135deg,${d.gold},#B87B10)`, "#000"),
+          style: B.btn(d.red, "#fff"),
           onClick: () => l("host"),
           children: "\u{1F3DF} Host a Game"
         }), (0, f.jsx)("button", {
-          style: B.btn(`linear-gradient(135deg,${d.blue},#2355A8)`, "#fff"),
+          style: B.btn(d.gold, "#000"),
           onClick: () => l("join"),
           children: "\u{1F517} Join a Game"
         })]
