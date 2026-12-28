@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const fs=require('fs');const mode=process.argv[2],old=process.argv[3]==='old';
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>{log('DIALOG',d.message());d.accept()});let bad=0;const log=(...a)=>console.log(`[${mode}${old?' OLD':''}]`,...a),ok=(c,t,x='')=>{if(!c)bad++;log(c?'PASS':'FAIL',t,c?'':x)};
 const file=()=>fs.readFileSync(__dirname+'/../../LeagueCricketBoss_SP_v2.2.html');await p.route('**/*',r=>r.request().url().startsWith('http://localhost:9/')?r.fulfill({body:file(),contentType:'text/html'}):r.abort());
-await p.addInitScript(()=>{const o=window.setTimeout;window.setTimeout=(f,t,...a)=>o(f,(t||0)/8,...a)});
+await p.addInitScript(y=>{y&&setInterval(()=>{const b=[...document.querySelectorAll('button[aria-pressed=false]')].find(x=>x.innerText.includes(y+' players'));b&&b.click()},40)},process.env.YEAR);await p.addInitScript(()=>{const o=window.setTimeout;window.setTimeout=(f,t,...a)=>o(f,(t||0)/8,...a)});
 const T=()=>p.locator('#root').innerText();const st=()=>p.evaluate(()=>JSON.parse(localStorage.iplmgr_slot_0||'{"state":{}}').state);const au=()=>p.evaluate(()=>JSON.parse(localStorage.lcb_auction_v2||'null'));
 const tap=async re=>{const l=p.locator('button:enabled',{hasText:re});if(!await l.count())return false;return l.first().click({timeout:800}).then(()=>true,()=>false)};
 const wait=async(re,ms=6000)=>{const t=Date.now();while(Date.now()-t<ms){const s=await T();if(re.test(s))return s;await p.waitForTimeout(40)}throw Error('timeout '+re+' '+(await T()).slice(0,200))};

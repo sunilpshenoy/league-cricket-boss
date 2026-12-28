@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');const who=process.
 const file=()=>{let s=fs.readFileSync(REPO,'utf8');const r=(a,b)=>{const g=new RegExp([...a.replace(/\s/g,'')].map(c=>c.replace(/[^\w]/,'\\$&')).join('\\s*'),'g');if((s.match(g)||[]).length!==1)throw Error('inject '+a);s=s.replace(g,()=>b)};
  r('return c.total>f.total?(g=d?t:e','window.__tie&&(c.total=f.total);return c.total>f.total?(g=d?t:e');r('P.total>_.total?(xe=A?o:t','window.__tie&&(P.total=_.total),P.total>_.total?(xe=A?o:t');r('function st(S){','function st(S){if(window.__w)S={...S,winner:window.__w==="me"?i:window.__w==="tie"?null:R.home===i?R.away:R.home,result:window.__w==="tie"?"Match tied":"forced result"};');return s};
 await p.route('**/*',r=>r.request().url().startsWith('http://localhost:9/')?r.fulfill({body:file(),contentType:'text/html'}):r.abort());
-await p.addInitScript(()=>{const o=window.setTimeout;window.setTimeout=(f,t,...a)=>o(f,(t||0)/8,...a)});
+await p.addInitScript(y=>{y&&setInterval(()=>{const b=[...document.querySelectorAll('button[aria-pressed=false]')].find(x=>x.innerText.includes(y+' players'));b&&b.click()},40)},process.env.YEAR);await p.addInitScript(()=>{const o=window.setTimeout;window.setTimeout=(f,t,...a)=>o(f,(t||0)/8,...a)});
 const T=()=>p.locator('#root').innerText();const st=()=>p.evaluate(()=>JSON.parse(localStorage.iplmgr_slot_0||'{"state":{}}').state);
 const go=async(stop,ms=45000)=>{const t0=Date.now();while(Date.now()-t0<ms){const s=await T();if(await stop(s))return s;
  if(/PICK YOUR FRANCHISE/.test(s)){await p.getByText('Mumbai',{exact:true}).first().click();await p.waitForTimeout(150);continue}

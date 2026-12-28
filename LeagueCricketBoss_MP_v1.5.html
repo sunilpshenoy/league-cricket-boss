@@ -254,6 +254,319 @@ Error generating stack: `+e.message+`
       }
     }, [t, l, a])
   }
+  // === 2027 PLAYER LIST ===
+  // Squads, prices, overseas players and captains: official 2027 squad lists, December 2026.
+  // Names are altered as in the 2026 list. Ratings are this game's own estimates. Prices of
+  // strong players sold cheaply are raised so that the computer teams bid sensibly.
+  var EDITION27 = {
+    teams: {
+      MUM: {
+        captain: "Rohit Varma",
+        coach: { name: "Kieron Polaard", nationality: "West Indies", style: "\u{1F3CF} Batting-focused", rating: 80 },
+        p: [
+          ["Matheesha Pathiranaa", "BOWL", 15, 85, 2, 28],
+          ["Arshdeep Singhh", "BOWL", 18, 79, 3, 18],
+          ["Jaspreet Bhumra", "BOWL", 15, 95, 1, 18],
+          ["Suryakant Yadav", "BAT", 87, 10, 3, 16.35],
+          ["Rohit Varma", "BAT", 84, 15, 4, 16.3],
+          ["Tilak Verma", "AR", 76, 30, 3, 8],
+          ["Naman Dheer", "AR", 68, 50, 3, 5.25],
+          ["Will Jacobs", "AR", 73, 65, 2, 5.25],
+          ["Sherfane Rutherfield", "BAT", 70, 15, 2, 2.6],
+          ["Mitch Santnerr", "AR", 52, 81, 4, 2.5],
+          ["Quinton du Koch", "WKB", 78, 5, 5, 2.5],
+          ["Ryan Rickleton", "WKB", 78, 5, 5, 2.5],
+          ["Shardul Thakkar", "AR", 58, 71, 4, 2],
+          ["Corbin Boschh", "AR", 55, 74, 5, 1],
+          ["Ashwani Kumaar", "BOWL", 10, 71, 5, 0.3],
+          ["Divyansh Joshii", "AR", 58, 58, 1, 0.3],
+          ["Jhathavedh Subramaniyan", "BOWL", 14, 66, 1, 0.3],
+          ["Kartik Yadaw", "AR", 57, 58, 1, 0.3],
+          ["Krish Bhagatt", "AR", 56, 60, 1, 0.3],
+          ["Navpreet Singhh", "BOWL", 12, 64, 1, 0.3],
+          ["Raghu Sharman", "BOWL", 12, 68, 1, 0.3],
+          ["Rahul Kumaar", "BAT", 63, 10, 1, 0.3],
+          ["Raj Angad Bawa", "AR", 62, 55, 2, 0.3],
+          ["SDNV Prasaad", "WK", 62, 5, 1, 0.3]
+        ]
+      },
+      CHN: {
+        captain: "Ruturaj Gaikwaad",
+        coach: { name: "Zaheer Khaan", nationality: "India", style: "\u{1F3B3} Bowling-focused", rating: 80 },
+        p: [
+          ["Ruturaj Gaikwaad", "BAT", 80, 10, 3, 18],
+          ["Sanju Samsan", "WKB", 82, 5, 4, 18],
+          ["Kartik Sharman", "WKB", 76, 10, 3, 14.2],
+          ["Shivam Dubbe", "AR", 74, 55, 3, 12],
+          ["Noor Ahamed", "BOWL", 15, 83, 3, 10],
+          ["Rahul Chaahar", "BOWL", 18, 75, 2, 5.2],
+          ["Samant Jakharr", "AR", 66, 64, 1, 5.2],
+          ["Anshul Kambhoj", "BOWL", 15, 76, 5, 3.4],
+          ["Avesh Khaan", "BOWL", 15, 74, 3, 3.2],
+          ["Tushar Deshpaande", "BOWL", 15, 74, 2, 3.2],
+          ["Jack Edwardes", "AR", 66, 72, 1, 3],
+          ["Jamie Ovartun", "AR", 58, 78, 4, 2.5],
+          ["Ayush Mhaatre", "BAT", 81, 45, 4, 2.5],
+          ["Dewald Breeves", "BAT", 72, 10, 2, 2.2],
+          ["Gurjapneet Singhh", "BOWL", 12, 71, 1, 2.2],
+          ["Akeal Hussain", "BOWL", 15, 70, 3, 2],
+          ["Nathan Smithe", "AR", 55, 73, 1, 2],
+          ["Sarfaraaz Khan", "BAT", 75, 5, 3, 1],
+          ["Nitish Raana", "BAT", 74, 35, 3, 1],
+          ["Shreyas Gopaal", "BOWL", 20, 75, 2, 1],
+          ["Urvil Patell", "WKB", 75, 5, 2, 1],
+          ["Daksh Kaamra", "AR", 52, 58, 1, 0.3],
+          ["Mukesh Chaudharry", "BOWL", 12, 72, 3, 0.3],
+          ["Prashant Veerr", "AR", 66, 62, 2, 0.3],
+          ["Ramakrishna Ghoshh", "AR", 60, 64, 1, 0.3]
+        ]
+      },
+      BNG: {
+        captain: "Rajat Patidaar",
+        p: [
+          ["Virat Kohali", "BAT", 92, 10, 5, 21],
+          ["Josh Hazelwood", "BOWL", 14, 84, 4, 12.5],
+          ["Phil Saltt", "WKB", 83, 5, 4, 11.5],
+          ["Jitesh Sharman", "WK", 70, 5, 1, 11],
+          ["Rajat Patidaar", "BAT", 80, 10, 4, 11],
+          ["Bhuvneshver Kumar", "BOWL", 20, 79, 5, 10.75],
+          ["Venkatesh Aiyer", "AR", 73, 60, 4, 7],
+          ["Rasikh Darr", "BOWL", 12, 73, 5, 6],
+          ["Krunal Pandey", "AR", 64, 74, 3, 5.75],
+          ["Yash Dayyal", "BOWL", 12, 75, 2, 5],
+          ["Tim Davids", "AR", 76, 30, 2, 3],
+          ["Suyash Sharman", "BOWL", 12, 70, 2, 2.6],
+          ["Devdutt Padikkel", "BAT", 75, 10, 4, 2],
+          ["Jacob Duffey", "BOWL", 14, 76, 5, 2],
+          ["Tom Curraan", "AR", 60, 73, 1, 2],
+          ["Nuwan Thusharaa", "BOWL", 8, 76, 1, 1.6],
+          ["Shah Rukh Khaan", "BAT", 70, 15, 1, 1.6],
+          ["Romario Sheppard", "AR", 70, 68, 1, 1.5],
+          ["Jordan Coxe", "BAT", 65, 5, 1, 0.75],
+          ["Abhinandan Singhh", "BOWL", 12, 66, 3, 0.3],
+          ["Badal Raawat", "BOWL", 12, 64, 1, 0.3],
+          ["Kanishk Chauhaan", "AR", 60, 66, 1, 0.3],
+          ["Manvanth Kumaar", "AR", 58, 62, 1, 0.3],
+          ["Pratyush Kumaar", "BOWL", 12, 64, 1, 0.3],
+          ["Vicky Ostwaal", "BOWL", 25, 68, 1, 0.3]
+        ]
+      },
+      GJ: {
+        captain: "Shubhman Gill",
+        p: [
+          ["Rasheed Khan", "AR", 25, 88, 4, 18],
+          ["Shubhman Gill", "BAT", 87, 10, 5, 16.5],
+          ["Jos Buttlar", "WKB", 84, 5, 4, 15.75],
+          ["Mohammad Siraj", "BOWL", 15, 79, 3, 12.25],
+          ["Kagiso Rabaada", "BOWL", 15, 86, 5, 10.75],
+          ["Prasidh Krishnaa", "BOWL", 15, 79, 4, 9.5],
+          ["Sai Sudhaarsan", "BAT", 81, 10, 5, 8.5],
+          ["Jason Holdaar", "AR", 62, 76, 5, 7],
+          ["Anrich Nortjee", "BOWL", 15, 82, 2, 5],
+          ["Manav Suthaar", "BOWL", 28, 82, 1, 5],
+          ["Harshal Patell", "AR", 35, 77, 1, 4],
+          ["Rahul Tiwatia", "AR", 69, 60, 1, 4],
+          ["Washington Sundarr", "AR", 59, 72, 3, 3.2],
+          ["Glenn Philips", "AR", 72, 55, 1, 2],
+          ["Sai Kishorr", "BOWL", 20, 76, 1, 2],
+          ["Tom Bantonn", "BAT", 76, 5, 1, 2],
+          ["Arshad Khan", "BOWL", 14, 70, 2, 1.3],
+          ["Suryansh Shedgee", "AR", 70, 55, 3, 1],
+          ["Ashok Sharman", "BOWL", 10, 72, 3, 0.9],
+          ["Jayant Yadaw", "AR", 45, 65, 2, 0.75],
+          ["Kumar Kushaagraa", "WK", 65, 5, 1, 0.65],
+          ["Anuj Raawat", "WK", 68, 5, 2, 0.3],
+          ["Md Kounain Quraishie", "AR", 57, 57, 1, 0.3],
+          ["Nishant Sindhuu", "AR", 60, 60, 1, 0.3],
+          ["Yash Rathodd", "AR", 64, 45, 1, 0.3]
+        ]
+      },
+      KOL: {
+        captain: "Ben Stoakes",
+        p: [
+          ["Cameron Greene", "AR", 75, 74, 3, 25.2],
+          ["Ben Stoakes", "AR", 82, 78, 1, 14],
+          ["Rinku Singhh", "BAT", 73, 10, 3, 13],
+          ["Sunil Narayan", "AR", 74, 87, 4, 12],
+          ["Varun Chakravarthi", "BOWL", 20, 84, 3, 12],
+          ["Dan Lawrencee", "AR", 76, 60, 1, 9],
+          ["Nehal Wadherra", "BAT", 68, 10, 1, 6],
+          ["Harshit Raana", "BOWL", 35, 79, 2, 4],
+          ["Ramandeep Singhh", "AR", 65, 55, 1, 4],
+          ["Ankhrish Raghuvanshi", "BAT", 75, 10, 4, 3],
+          ["Finn Allan", "BAT", 76, 10, 4, 2],
+          ["Vaibhav Aroraa", "BOWL", 15, 74, 3, 1.8],
+          ["Rovman Powel", "BAT", 71, 20, 2, 1.5],
+          ["Tim Seifart", "WK", 65, 5, 1, 1.5],
+          ["Shamar Josephh", "BOWL", 14, 75, 1, 1],
+          ["Kartik Tyagii", "BOWL", 12, 74, 4, 1],
+          ["Manish Pandeyy", "BAT", 70, 10, 1, 0.75],
+          ["Rahul Tripaathi", "BAT", 70, 10, 2, 0.75],
+          ["Anukool Roy", "AR", 45, 69, 2, 0.4],
+          ["Onkar Tarmalle", "BOWL", 12, 66, 1, 0.3],
+          ["Prashant Solankee", "BOWL", 12, 67, 1, 0.3],
+          ["Sairaj Patill", "AR", 62, 60, 1, 0.3],
+          ["Sarthak Ranjaan", "AR", 50, 55, 1, 0.3],
+          ["Saurabh Dubbey", "BOWL", 8, 66, 4, 0.3],
+          ["Yudhvir Singh Chaarak", "AR", 55, 65, 1, 0.3]
+        ]
+      },
+      DEL: {
+        captain: "KL Raahul",
+        coach: { name: "Sourav Gangulee", nationality: "India", style: "\u{1F3CF} Batting-focused", rating: 78 },
+        p: [
+          ["Sonny Bakerr", "BOWL", 12, 81, 1, 24],
+          ["Axar Patell", "AR", 69, 79, 2, 16.5],
+          ["Rishabh Paant", "WKB", 84, 10, 3, 15],
+          ["KL Raahul", "WKB", 86, 5, 5, 14],
+          ["Tristan Stubbz", "BAT", 75, 15, 2, 10],
+          ["Auqib Nabii", "BOWL", 30, 78, 1, 8.4],
+          ["Mukesh Kumaar", "BOWL", 12, 71, 2, 8],
+          ["Paul Waltar", "AR", 74, 60, 1, 5.2],
+          ["Mahli Beardmann", "BOWL", 10, 77, 1, 4.4],
+          ["Ashutosh Sharman", "AR", 68, 55, 3, 3.8],
+          ["Lungi Ngidii", "BOWL", 15, 78, 3, 2.5],
+          ["David Millar", "BAT", 76, 10, 2, 2],
+          ["Kyle Jamiesun", "BOWL", 30, 75, 1, 2],
+          ["Jaydev Unadkatt", "BOWL", 20, 72, 3, 1],
+          ["Sukhdeep Singh Bajwaa", "AR", 60, 63, 1, 1],
+          ["Sameer Rizwi", "BAT", 68, 10, 3, 0.95],
+          ["Prithvi Shaaw", "BAT", 73, 10, 2, 0.75],
+          ["Vipraj Nigaam", "BOWL", 15, 73, 1, 0.5],
+          ["Madhav Tiwarii", "AR", 60, 68, 4, 0.4],
+          ["Zeeshan Ansarii", "BOWL", 12, 68, 1, 0.4],
+          ["Aryaman Singh Dhaliwaal", "AR", 58, 60, 1, 0.3],
+          ["Ashwin Hebbaar", "BAT", 66, 8, 1, 0.3],
+          ["Sahil Paarakh", "BAT", 68, 8, 1, 0.3],
+          ["Tripurana Vijayy", "BOWL", 28, 66, 1, 0.3],
+          ["Vivek Shelaar", "BOWL", 12, 64, 1, 0.3]
+        ]
+      },
+      LKO: {
+        captain: "Nicholas Poohraan",
+        p: [
+          ["Nicholas Poohraan", "WKB", 83, 5, 2, 21],
+          ["Siddharth Joonn", "WKB", 78, 5, 1, 19.75],
+          ["Kuldeep Yadaw", "BOWL", 25, 84, 2, 13.25],
+          ["Mayank Yadaw", "BOWL", 15, 78, 1, 11],
+          ["Josh Ingliss", "WK", 76, 5, 5, 8.6],
+          ["Uday Sahaaran", "BAT", 74, 15, 1, 6.4],
+          ["Abdul Samaad", "BAT", 70, 45, 2, 4.2],
+          ["Ayush Baadoni", "AR", 69, 40, 3, 4],
+          ["Deepak Chaahar", "AR", 35, 76, 3, 4],
+          ["Mohsin Khaan", "BOWL", 14, 74, 5, 4],
+          ["Mukul Chaudharry", "BAT", 72, 5, 2, 2.6],
+          ["Sam Curraan", "AR", 67, 74, 2, 2.4],
+          ["Shahbaaz Ahmed", "AR", 65, 70, 3, 2.4],
+          ["Akshat Raghuvanshee", "BAT", 68, 8, 1, 2.2],
+          ["Aiden Markraam", "BAT", 76, 50, 2, 2],
+          ["Spencer Johnston", "BOWL", 15, 73, 2, 2],
+          ["Dushmantha Chameeraa", "BOWL", 18, 76, 2, 1],
+          ["Prince Yadaw", "BOWL", 15, 76, 3, 1],
+          ["Akash Singhh", "BOWL", 10, 69, 1, 0.3],
+          ["Arjun Tendulkarr", "BOWL", 35, 66, 1, 0.3],
+          ["Arshin Kulkarnee", "AR", 62, 60, 1, 0.3],
+          ["Digvesh Singhh", "BOWL", 12, 70, 1, 0.3],
+          ["Emanjot Singh Chahaal", "AR", 60, 60, 1, 0.3],
+          ["Raj Limbaani", "BOWL", 20, 67, 1, 0.3],
+          ["Rohan Raana", "AR", 57, 58, 1, 0.3]
+        ]
+      },
+      PJB: {
+        captain: "Shreyas Aiyer",
+        p: [
+          ["Shreyas Aiyer", "BAT", 83, 10, 4, 26.75],
+          ["Hardik Pandey", "AR", 75, 74, 3, 18],
+          ["Yuzvendra Chahall", "BOWL", 12, 81, 3, 18],
+          ["Marcus Stoyniss", "AR", 74, 66, 2, 11],
+          ["Shashank Singhh", "BAT", 71, 15, 1, 5.5],
+          ["Trent Bolte", "BOWL", 18, 81, 1, 5.2],
+          ["Ben Dwarshuiss", "BOWL", 35, 77, 1, 4.4],
+          ["Prabhsimran Singhh", "WK", 77, 5, 5, 4],
+          ["Priyansh Aarya", "BAT", 79, 10, 4, 3.8],
+          ["Akaash Deep", "BOWL", 15, 80, 1, 3.2],
+          ["Cooper Connelly", "AR", 66, 60, 4, 3],
+          ["Azmatullah Omarzaii", "AR", 68, 73, 3, 2.4],
+          ["Vyshak Vijaykumaar", "BOWL", 15, 70, 3, 1.8],
+          ["Yash Thakkur", "BOWL", 10, 69, 2, 1.6],
+          ["Harprit Braar", "AR", 55, 69, 2, 1.5],
+          ["Richard Gleesonn", "BOWL", 10, 75, 1, 1.5],
+          ["Gurnoor Braar", "BOWL", 15, 75, 1, 1.3],
+          ["Nikhil Chaudharry", "AR", 66, 66, 1, 1],
+          ["Vishnu Vinodd", "BAT", 65, 5, 1, 0.95],
+          ["Tejasvi Dahiyaa", "WK", 70, 5, 1, 0.8],
+          ["Xavier Bartlitt", "BOWL", 15, 65, 2, 0.8],
+          ["Kartik Chadhaa", "BOWL", 12, 66, 1, 0.65],
+          ["Amaan Khan", "AR", 58, 55, 1, 0.3],
+          ["Harnoor Singhh", "BAT", 68, 8, 1, 0.3],
+          ["Musheer Khaan", "AR", 72, 55, 1, 0.3]
+        ]
+      },
+      RJN: {
+        captain: "Riyan Paarag",
+        p: [
+          ["Yashasvi Jaiswaal", "BAT", 85, 10, 3, 18],
+          ["Nahid Raana", "BOWL", 14, 72, 1, 15],
+          ["Dhruv Jurall", "WK", 72, 5, 4, 14],
+          ["Ravindra Jaadeja", "AR", 71, 82, 2, 14],
+          ["Riyan Paarag", "AR", 76, 55, 3, 14],
+          ["Jofra Archhar", "BOWL", 25, 85, 5, 12.5],
+          ["Mohammad Shaamii", "BOWL", 15, 80, 3, 8],
+          ["Vaibhav Suryavanshii", "BAT", 89, 10, 5, 8],
+          ["James Colles", "AR", 75, 70, 1, 7.2],
+          ["Ravi Bishnoy", "BOWL", 15, 78, 4, 7.2],
+          ["Sandeep Sharman", "BOWL", 12, 72, 2, 4],
+          ["Nandre Burgar", "BOWL", 15, 74, 3, 3.5],
+          ["Vikalp Tiwarii", "AR", 64, 66, 1, 2.6],
+          ["Dasun Shanaaka", "AR", 65, 60, 1, 2],
+          ["Donovan Ferreiraa", "BAT", 69, 10, 3, 1],
+          ["Sushant Mishraa", "BOWL", 10, 70, 1, 0.9],
+          ["Shubham Dubbey", "BAT", 68, 10, 1, 0.8],
+          ["Manimaran Siddharthh", "BOWL", 12, 73, 5, 0.75],
+          ["Aman Raao", "BAT", 68, 8, 1, 0.3],
+          ["Brijesh Sharman", "BOWL", 10, 73, 3, 0.3],
+          ["JJ Bassonn", "BOWL", 14, 70, 1, 0.3],
+          ["Kodimela Himatejaa", "BAT", 64, 10, 1, 0.3],
+          ["Lhuan-Dre Pretorious", "BAT", 62, 10, 1, 0.3],
+          ["Pukhraj Maann", "BAT", 64, 8, 1, 0.3],
+          ["Yash Punjaa", "BOWL", 10, 73, 3, 0.3]
+        ]
+      },
+      HYD: {
+        captain: "Pat Cummans",
+        p: [
+          ["Heinrich Klaassen", "WKB", 85, 5, 5, 23],
+          ["Pat Cummans", "AR", 50, 83, 3, 18],
+          ["Bailapudi Yeshwanth", "BOWL", 14, 77, 1, 15.25],
+          ["Abhishek Sharman", "AR", 84, 60, 5, 14],
+          ["Ishan Kishaan", "WKB", 79, 5, 5, 11.25],
+          ["Nitish Kumar Reddii", "AR", 71, 66, 3, 6],
+          ["T Nataraajan", "BOWL", 12, 75, 1, 5],
+          ["Khaleel Ahamed", "BOWL", 10, 72, 1, 4.8],
+          ["Shai Hoape", "WKB", 80, 5, 1, 3.8],
+          ["Ravi Singhh", "BAT", 70, 5, 1, 3.2],
+          ["Abishek Porall", "WK", 71, 5, 3, 3],
+          ["Nathan Elliss", "BOWL", 14, 81, 1, 2.5],
+          ["Eshan Maalinga", "BOWL", 12, 79, 4, 2.5],
+          ["Rachin Ravindraa", "AR", 73, 65, 1, 2],
+          ["Shimron Hetmier", "BAT", 72, 10, 1, 2],
+          ["Salil Aroraa", "WK", 60, 5, 1, 1.5],
+          ["Brydon Caarse", "AR", 55, 72, 1, 1],
+          ["Abhilash Shettyy", "BOWL", 12, 66, 1, 0.3],
+          ["Aniket Vermaa", "BAT", 71, 10, 1, 0.3],
+          ["Harsh Dubbey", "AR", 45, 72, 3, 0.3],
+          ["Krains Fuletraa", "BOWL", 10, 67, 1, 0.3],
+          ["Praful Hingee", "BOWL", 10, 68, 5, 0.3],
+          ["Ravichandran Smaaran", "BAT", 62, 10, 1, 0.3],
+          ["Sakib Hussaain", "BOWL", 14, 73, 4, 0.3],
+          ["Shivang Kumaar", "AR", 55, 64, 2, 0.3]
+        ]
+      },
+    },
+    overseas: ["Matheesha Pathiranaa", "Will Jacobs", "Sherfane Rutherfield", "Mitch Santnerr", "Quinton du Koch", "Ryan Rickleton", "Corbin Boschh", "Noor Ahamed", "Jack Edwardes", "Dewald Breeves", "Akeal Hussain", "Nathan Smithe", "Jamie Ovartun", "Josh Hazelwood", "Phil Saltt", "Tim Davids", "Jacob Duffey", "Tom Curraan", "Nuwan Thusharaa", "Romario Sheppard", "Jordan Coxe", "Rasheed Khan", "Jos Buttlar", "Kagiso Rabaada", "Jason Holdaar", "Anrich Nortjee", "Glenn Philips", "Tom Bantonn", "Cameron Greene", "Ben Stoakes", "Sunil Narayan", "Dan Lawrencee", "Finn Allan", "Rovman Powel", "Tim Seifart", "Shamar Josephh", "Sonny Bakerr", "Tristan Stubbz", "Paul Waltar", "Mahli Beardmann", "David Millar", "Kyle Jamiesun", "Lungi Ngidii", "Nicholas Poohraan", "Josh Ingliss", "Sam Curraan", "Aiden Markraam", "Spencer Johnston", "Dushmantha Chameeraa", "Marcus Stoyniss", "Trent Bolte", "Ben Dwarshuiss", "Cooper Connelly", "Azmatullah Omarzaii", "Richard Gleesonn", "Nikhil Chaudharry", "Xavier Bartlitt", "Nahid Raana", "Jofra Archhar", "James Colles", "Nandre Burgar", "Dasun Shanaaka", "Donovan Ferreiraa", "JJ Bassonn", "Lhuan-Dre Pretorious", "Heinrich Klaassen", "Pat Cummans", "Shai Hoape", "Nathan Elliss", "Rachin Ravindraa", "Shimron Hetmier", "Eshan Maalinga", "Brydon Caarse"],
+    spinners: ["Mitch Santnerr", "Jhathavedh Subramaniyan", "Raghu Sharman", "Vicky Ostwaal", "Prashant Solankee", "Tripurana Vijayy", "Shahbaaz Ahmed", "Nikhil Chaudharry", "James Colles", "Manimaran Siddharthh", "Yash Punjaa", "Krains Fuletraa"]
+  };
+  // === END 2027 PLAYER LIST ===
   var zm = {
       MUM: {
         name: "Mumbai",
@@ -535,7 +848,7 @@ Error generating stack: `+e.message+`
     }])),
     Za = 120,
     mt = Object.keys(Q),
-    g1 = new Set(["Rasheed Khan", "Varun Chakravarthi", "Noor Ahamed", "Kuldeep Yadaw", "Ravi Bishnoy", "Yuzvendra Chahall", "Rahul Chaahar", "Shreyas Gopaal", "Mayank Markanday", "Vipraj Nigaam", "Adam Zampa", "Washington Sundarr", "Krunal Pandey", "Harprit Braar", "Allah Ghazanfer"]);
+    g1 = new Set(["Rasheed Khan", "Varun Chakravarthi", "Noor Ahamed", "Kuldeep Yadaw", "Ravi Bishnoy", "Yuzvendra Chahall", "Rahul Chaahar", "Shreyas Gopaal", "Mayank Markanday", "Vipraj Nigaam", "Adam Zampa", "Washington Sundarr", "Krunal Pandey", "Harprit Braar", "Allah Ghazanfer", ...EDITION27.spinners]);
 
   function Ct(t) {
     return Math.round(t * 10) / 10
@@ -572,9 +885,16 @@ Error generating stack: `+e.message+`
     return l >= 15 ? 2 : l >= 8 ? 1.5 : l >= 4 ? 1 : l >= 1.5 ? .75 : l >= .5 ? .4 : .2
   }
 
-  function Em() {
+  // Games made before the choice existed have no year stored: they are 2026 games.
+  const gameYear = meta => meta && meta.year === 2027 ? 2027 : 2026;
+
+  function clubPlayers(team, year) {
+    return year === 2027 ? EDITION27.teams[team].p.map(([name, role, bat, bowl, form, price]) => ({ name, role, bat, bowl, form, price })) : Q[team].players
+  }
+
+  function Em(year) {
     let t = [];
-    mt.forEach(a => Q[a].players.forEach(e => t.push({
+    mt.forEach(a => clubPlayers(a, year).forEach(e => t.push({
       ...e,
       team: a
     })));
@@ -1016,7 +1336,7 @@ Error generating stack: `+e.message+`
     })
   }
   // Recent trouble on this phone, kept only here until the player sends it.
-  const BUILD_ID = "2026-12-28-D · new How to Play guide", trouble = [], where = { code: null, screen: "start" };
+  const BUILD_ID = "2026-12-28-E · 2027 players", trouble = [], where = { code: null, screen: "start" };
   const noteTrouble = x => {
     trouble.push(new Date().toISOString().slice(11, 19) + " " + String(x && x.message || x).slice(0, 200)), trouble.length > 8 && trouble.shift()
   };
@@ -1108,7 +1428,7 @@ Error generating stack: `+e.message+`
     uid: t,
     onCreated: l
   }) {
-    let [a, e] = (0, R.useState)("team"), [n, u] = (0, R.useState)(null), [i, c] = (0, R.useState)(""), [o, h] = (0, R.useState)(!1), [g, p] = (0, R.useState)("");
+    let [a, e] = (0, R.useState)("team"), [n, u] = (0, R.useState)(null), [i, c] = (0, R.useState)(""), [o, h] = (0, R.useState)(!1), [g, p] = (0, R.useState)(""), [year, setYear] = (0, R.useState)(2027);
     async function r() {
       if (!i.trim()) {
         p("Enter your name");
@@ -1123,6 +1443,7 @@ Error generating stack: `+e.message+`
             created: Date.now(),
             hostUid: t,
             v: 2,
+            year,
             status: "lobby"
           },
           players: {
@@ -1246,6 +1567,15 @@ Error generating stack: `+e.message+`
             onChange: m => c(m.target.value),
             autoFocus: !0
           })]
+        }), (0, f.jsxs)("div", {
+          style: B.card,
+          children: [(0, f.jsx)("div", {
+            style: {
+              ...B.label,
+              marginBottom: 10
+            },
+            children: "PLAYERS IN THE AUCTION"
+          }), H(YearPick, { value: year, onPick: setYear })]
         }), g && (0, f.jsx)("div", {
           style: {
             color: d.red,
@@ -1676,7 +2006,7 @@ Error generating stack: `+e.message+`
               color: d.gold,
               textAlign: "center"
             },
-            children: "\u{1F3CF} Invite friends \xB7 AI fills empty slots \xB7 Start with 1+ human"
+            children: `${gameYear(a?.meta)} players \xB7 Invite friends \xB7 AI fills empty slots \xB7 Start with 1+ human`
           })
         }), (0, f.jsxs)("div", {
           style: {
@@ -1890,7 +2220,7 @@ Error generating stack: `+e.message+`
         const id = setTimeout(async () => {
           A.current = !0;
           try {
-            const pool = Em(),
+            const pool = Em(gameYear((await Kn(`sessions/${t}/meta`).get()).val())),
               fixtures = Object.fromEntries(Om(y).map(w => [w.id, w]));
             await Kn(`sessions/${t}/fixtures`).transaction(ct => ct ? void 0 : fixtures, void 0, !1);
             await Kn(`sessions/${t}/auction`).transaction(ct => ct ? void 0 : {
@@ -2786,7 +3116,7 @@ Error generating stack: `+e.message+`
     }, {
       key: "final",
       col: d.gold,
-      sub: "T20 League 2026 Final"
+      sub: `T20 League ${gameYear(met)} Final`
     }];
     return (0, f.jsxs)("div", {
       style: {
@@ -2804,7 +3134,7 @@ Error generating stack: `+e.message+`
         },
         children: [(0, f.jsx)("div", {
           style: B.label,
-          children: "T20 LEAGUE 2026 PLAYOFFS"
+          children: `T20 LEAGUE ${gameYear(met)} PLAYOFFS`
         }), (0, f.jsx)("div", {
           style: {
             fontSize: 18,
@@ -3070,7 +3400,7 @@ Error generating stack: `+e.message+`
             color: d.gold,
             fontWeight: 700
           },
-          children: "T20 LEAGUE 2026 \xB7 SEASON END"
+          children: `T20 LEAGUE ${gameYear(u)} \xB7 SEASON END`
         }), (0, f.jsx)("div", {
           style: {
             fontSize: 22,
@@ -3310,7 +3640,7 @@ Error generating stack: `+e.message+`
               fontWeight: 700,
               marginBottom: 16
             },
-            children: "T20 LEAGUE 2026 CHAMPION"
+            children: `T20 LEAGUE ${gameYear(u)} CHAMPION`
           }), (0, f.jsx)("div", {
             style: {
               fontSize: 64,
@@ -3375,7 +3705,7 @@ Error generating stack: `+e.message+`
                 color: d.soft,
                 lineHeight: 1.5
               },
-              children: "Congratulations! You are the T20 League 2026 Champion. Outstanding coaching."
+              children: `Congratulations! You are the T20 League ${gameYear(u)} Champion. Outstanding coaching.`
             })]
           }), !A && x && (0, f.jsx)("div", {
             style: {
@@ -4307,6 +4637,12 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
     })();
     return () => { live = false; cancelAnimationFrame(raf); clearTimeout(tm); reset() }
   }
+  // Which year's players a new game uses.
+  function YearPick({ value, onPick }) {
+    return H("div", { role: "group", "aria-label": "Player list", style: { display: "flex", gap: 8 } }, [[2027, "2027 players", "Latest squads"], [2026, "2026 players", "Last year\u2019s squads"]].map(([y, name, sub]) =>
+      H("button", { key: y, type: "button", "aria-pressed": value === y, onClick: () => { LOOK.SND.tap(); onPick(y) }, style: { flex: 1, minHeight: 58, padding: "9px 6px", borderRadius: 14, border: "4px solid #1D1030", cursor: "pointer", fontFamily: "inherit", background: value === y ? "#FFC83D" : "#4A2F9E", color: value === y ? "#1D1030" : "#fff" } },
+        H("div", { style: { fontFamily: "Lilita,Baloo,system-ui", fontSize: 17 } }, (value === y ? "\u2713 " : "") + name), H("div", { style: { fontSize: 12.5, marginTop: 2 } }, sub))))
+  }
   function moment(r) {
     if (r === "6") { LOOK.boom("SIX!", "#FFC83D", "#FF7A45"); LOOK.SND.horn(); LOOK.SND.cheer(.7); LOOK.buzz([50, 40, 90]); LOOK.shake() }
     else if (r === "4") { LOOK.boom("FOUR!", "#4FC3FF", "#1F6FD6"); LOOK.SND.cheer(.5); LOOK.buzz(60) }
@@ -4734,7 +5070,7 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
       note: "Good, even surface. Historically among the highest-scoring grounds in the competition."
     }
   };
-  const MP_OVERSEAS = new Set(["Adam Milnee", "Akeal Hussain", "Allah Ghazanfer", "Azmatullah Omarzaii", "Blessing Muzarabanni", "Cameron Greene", "David Millar", "Heinrich Klaassen", "Jacob Bethall", "Jofra Archhar", "Jos Buttlar", "Josh Hazelwood", "Kagiso Rabaada", "Kamindu Mendiss", "Keshav Mahraj", "Kyle Jamiesun", "Liam Livingstonne", "Lockie Fergusson", "Marco Janssen", "Marcus Stoyniss", "Matheesha Pathiranaa", "Matt Hendry", "Mitchell Marrsh", "Mitchell Staarc", "Nandre Burgar", "Nicholas Poohraan", "Noor Ahamed", "Pat Cummans", "Phil Saltt", "Quinton du Koch", "Rachin Ravindraa", "Rasheed Khan", "Rehan Ahamed", "Romario Sheppard", "Rovman Powel", "Ryan Rickleton", "Shimron Hetmier", "Spencer Johnston", "Sunil Narayan", "Travis Hedd", "Trent Bolte", "Tristan Stubbz", "Will Jacobs"]);
+  const MP_OVERSEAS = new Set(["Adam Milnee", "Akeal Hussain", "Allah Ghazanfer", "Azmatullah Omarzaii", "Blessing Muzarabanni", "Cameron Greene", "David Millar", "Heinrich Klaassen", "Jacob Bethall", "Jofra Archhar", "Jos Buttlar", "Josh Hazelwood", "Kagiso Rabaada", "Kamindu Mendiss", "Keshav Mahraj", "Kyle Jamiesun", "Liam Livingstonne", "Lockie Fergusson", "Marco Janssen", "Marcus Stoyniss", "Matheesha Pathiranaa", "Matt Hendry", "Mitchell Marrsh", "Mitchell Staarc", "Nandre Burgar", "Nicholas Poohraan", "Noor Ahamed", "Pat Cummans", "Phil Saltt", "Quinton du Koch", "Rachin Ravindraa", "Rasheed Khan", "Rehan Ahamed", "Romario Sheppard", "Rovman Powel", "Ryan Rickleton", "Shimron Hetmier", "Spencer Johnston", "Sunil Narayan", "Travis Hedd", "Trent Bolte", "Tristan Stubbz", "Will Jacobs", ...EDITION27.overseas]);
   const CHAIRMAN_TIERS = {
     elite: {
       color: d.gold,
@@ -4891,7 +5227,7 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
       ["Get ready", "Everyone taps I\u2019m Ready, then the host starts the game."]
     ]],
     ["Build your squad", [
-      ["Mega Auction", "Every team has \u20B9120 Cr. You get 2 minutes to decide on each player, and every bid restarts the clock. Bid, pass, set an auto-bid, or pause to think."],
+      ["Mega Auction", "Every team has \u20B9120 Cr. You get 2 minutes to decide on each player, and every bid restarts the clock. Bid, pass, set an auto-bid, or pause to think. The host chooses 2027 players (249) or 2026 players (185) when creating the game."],
       ["Choose your leaders", "Name a captain and a vice-captain."]
     ]],
     ["Play the season", [

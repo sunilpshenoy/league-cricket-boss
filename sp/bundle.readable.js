@@ -9912,6 +9912,25 @@ Error generating stack: ` + l.message + `
     ...n
   }))]));
 
+  // @ROSTER27@
+  // Which year's players this career uses. Careers saved before the choice existed are 2026.
+  var YEAR = 2026;
+  const BOOKS = {
+    2026: Object.fromEntries(Object.entries(M).map(([e, t]) => [e, { captain: t.captain, coach: t.coach, players: ur[e] }])),
+    2027: Object.fromEntries(Object.entries(EDITION27.teams).map(([e, t]) => [e, {
+      captain: t.captain,
+      coach: t.coach || M[e].coach,
+      players: t.p.map(([name, role, bat, bowl, form, price]) => ({ name, role, bat, bowl, form, price, overseas: EDITION27.overseas.includes(name) }))
+    }]))
+  };
+
+  function useYear(y) {
+    YEAR = y === 2027 ? 2027 : 2026;
+    Object.entries(BOOKS[YEAR]).forEach(([e, t]) => {
+      ur[e] = t.players, M[e].captain = t.captain, M[e].coach = { ...t.coach }, M[e].players = t.players.map(n => ({ ...n }))
+    })
+  }
+
   function or() {
     Object.keys(M).forEach(e => {
       M[e].players = ur[e].map(t => ({
@@ -10342,6 +10361,8 @@ Error generating stack: ` + l.message + `
   function q1(e, t) {
     let n = e.squad.length;
     if (n >= ri || n >= ca) return 0;
+    // The 2027 list has more players than places: computer teams leave the weakest for the end.
+    if (YEAR === 2027 && Math.max(t.bat, t.bowl) < 70) return 0;
     let l = Et(e.squad);
     if (t.overseas && l.ov >= Mn) return 0;
     let i = Sn(t),
@@ -10358,11 +10379,11 @@ Error generating stack: ` + l.message + `
       w = e.persona;
     return w === "galacticos" ? A >= 2.8 ? (c *= 1.5, v *= 1.6) : A >= 1.8 ? c *= 1.15 : c *= .8 : w === "bargain" ? (t.price >= 8 ? (c *= .68, v *= .8) : A < 1.8 && (c *= 1.18), v *= .92) : w === "needdriven" && (c *= o >= 1.3 ? 1.4 : o <= .4 ? .55 : 1), Math.max(0, Math.min(c, h, v))
   }
-  var yr = new Set(["Rasheed Khan", "Varun Chakravarthi", "Noor Ahamed", "Kuldeep Yadaw", "Ravi Bishnoy", "Yuzvendra Chahall", "Piyush Chawla", "Rahul Chaahar", "Shreyas Gopaal", "Anukool Roy", "Kumar Kartikeya", "Karn Sharma", "Akash Maharaj Singh", "Sai Kishorr", "Tanvir Sangha", "Mayank Markanday", "Vipraj Nigaam", "Mahesh Theekshana", "M Siddharth", "Naman Teotia", "Wanindu Hasarangaa", "Maheesh Theekshana", "Adam Zampa", "Sandeep Lamichhaane", "Mitchell Santner", "Ish Sodhi", "Tabraiz Shamsi", "Keshav Mahraj", "Shadab Khan", "Imad Wasim", "Sufiyan Muqeeem", "Khalid Usmaan", "Nayeem Hasaan", "Mehidy Hasan Miraz", "Dunith Wellalaage", "Mohammad Nawaaz", "Akeal Hussain", "Mahedi Hasaan", "Mujeeb Ur Rahman", "Qais Ahmad", "Zahir Khan", "Abrar Ahmed", "Usama Mir", "Michael Bracewill", "Rachin Ravindraa", "Glenn Philips", "Washington Sundarr", "Krunal Pandey", "Krishnappa Gowtham", "Harpreet Brar", "Shivam Dubbe", "Akash Deep", "Manav Suthaar", "Swapneel Singh", "Allah Ghazanfer", "Zeeshan Ansarii", "Suyash Sharman", "Digvesh Singhh", "Riyan Paarag", "M. Siddharth", "George Lindee", "Mahipal Lomror", "Harsh Dubbey", "Rehan Ahamed", "Jayant Yadaw", "Will Jacobs", "Musheer Khaan", "Harprit Braar", "Nitish Rana", "Ravi Jadeja", "Axar Patell"]);
+  var yr = new Set(["Rasheed Khan", "Varun Chakravarthi", "Noor Ahamed", "Kuldeep Yadaw", "Ravi Bishnoy", "Yuzvendra Chahall", "Piyush Chawla", "Rahul Chaahar", "Shreyas Gopaal", "Anukool Roy", "Kumar Kartikeya", "Karn Sharma", "Akash Maharaj Singh", "Sai Kishorr", "Tanvir Sangha", "Mayank Markanday", "Vipraj Nigaam", "Mahesh Theekshana", "M Siddharth", "Naman Teotia", "Wanindu Hasarangaa", "Maheesh Theekshana", "Adam Zampa", "Sandeep Lamichhaane", "Mitchell Santner", "Ish Sodhi", "Tabraiz Shamsi", "Keshav Mahraj", "Shadab Khan", "Imad Wasim", "Sufiyan Muqeeem", "Khalid Usmaan", "Nayeem Hasaan", "Mehidy Hasan Miraz", "Dunith Wellalaage", "Mohammad Nawaaz", "Akeal Hussain", "Mahedi Hasaan", "Mujeeb Ur Rahman", "Qais Ahmad", "Zahir Khan", "Abrar Ahmed", "Usama Mir", "Michael Bracewill", "Rachin Ravindraa", "Glenn Philips", "Washington Sundarr", "Krunal Pandey", "Krishnappa Gowtham", "Harpreet Brar", "Shivam Dubbe", "Akash Deep", "Manav Suthaar", "Swapneel Singh", "Allah Ghazanfer", "Zeeshan Ansarii", "Suyash Sharman", "Digvesh Singhh", "Riyan Paarag", "M. Siddharth", "George Lindee", "Mahipal Lomror", "Harsh Dubbey", "Rehan Ahamed", "Jayant Yadaw", "Will Jacobs", "Musheer Khaan", "Harprit Braar", "Nitish Rana", "Ravi Jadeja", "Axar Patell", ...EDITION27.spinners]);
 
   function Y1(e) {
     let t = [];
-    Object.values(M).forEach(i => i.players.forEach(o => t.push(o))), (e || Ty).forEach(i => {
+    Object.values(M).forEach(i => i.players.forEach(o => t.push(o))), (e || (YEAR === 2027 ? [] : Ty)).forEach(i => {
       t.some(o => o.name === i.name) || t.push({
         ...i
       })
@@ -10384,7 +10405,10 @@ Error generating stack: ` + l.message + `
 
   function K1(e, t, n) {
     let l = Object.keys(e),
-      i = [...t].sort((c, g) => c.price - g.price),
+      best = c => Math.max(c.bat, c.bowl),
+      places = l.reduce((c, g) => c + ri - e[g].squad.length, 0),
+      // When there are more players than places, the best are handed out first.
+      i = [...t].sort((c, g) => t.length > places ? best(g) - best(c) : c.price - g.price),
       o = (c, g) => !(g.overseas && Et(e[c].squad).ov >= Mn) && e[c].squad.length < ri;
     l.forEach(c => {
       if (Et(e[c].squad).wk > 0) return;
@@ -11220,7 +11244,7 @@ Error generating stack: ` + l.message + `
         away: o
       });
     let n = Q1(e),
-      l = new Date("2026-03-28"),
+      l = new Date(`${YEAR}-03-28`),
       i = 0;
     return n.map((o, r) => {
       let u = {
@@ -14117,14 +14141,14 @@ function mv({playerTeamId:e,
         label: "Real Squads",
         tagline: "Jump straight in",
         flow: ["Pick your city franchise", "Review current squad", "Set your XI", "70-match tournament \u2014 your team plays 14 fixtures", "Playoffs (QF1 \u2192 Eliminator \u2192 QF2 \u2192 Final) \u2192 T20L Champion"],
-        detail: "Your squad is pre-built from real 2026 rosters. Focus on tactics, match decisions, and the race for the trophy. Best for first-timers."
+        detail: "Your squad is pre-built from real squad lists, 2027 or 2026. Focus on tactics, match decisions, and the race for the trophy. Best for first-timers."
       }, {
         id: "auction",
         icon: "\u{1F528}",
         color: "#6CC8FF",
         label: "Mega Auction",
         tagline: "Build from scratch",
-        flow: ["All 180 players go under the hammer", "\u20B9120 Cr purse each \u2014 10 teams bidding", "You vs 9 AI personas (Gal\xE1cticos, Bargain, Need-Driven\u2026)", "Build your dream XI from your squad", "Take it through the full T20L season"],
+        flow: ["Every player goes under the hammer", "\u20B9120 Cr purse each \u2014 10 teams bidding", "You vs 9 AI personas (Gal\xE1cticos, Bargain, Need-Driven\u2026)", "Build your dream XI from your squad", "Take it through the full T20L season"],
         detail: "The complete coach experience. Every squad decision is yours. Categories: Batsmen \u2192 Fast Bowlers \u2192 Spinners \u2192 All-Rounders \u2192 Keepers."
       }], f = [{
         label: "S1",
@@ -19836,7 +19860,7 @@ function Cv({
     onSetDifficulty: u,
     onBack: d
   }) {
-    let [f, c] = (0, D.useState)(0), g = {
+    let [year, setYear] = (0, D.useState)(2027), [f, c] = (0, D.useState)(0), g = {
       Easy: {
         label: "Easy",
         desc: "Your players get the rub of the green. AI bids conservatively. Match outcomes favour you on the margins.",
@@ -19972,7 +19996,7 @@ function Cv({
             n: 1,
             icon: "\u{1F3D9}\uFE0F",
             t: "Pick your franchise",
-            d: "Choose from 10 city teams. Each has a fictional 2026-style squad, a coach, and an owner with specific expectations."
+            d: "Choose from 10 city teams. Each has a fictional 2027 or 2026-style squad, a coach, and an owner with specific expectations."
           }, {
             n: 2,
             icon: "\u{1F4CB}",
@@ -20108,7 +20132,7 @@ function Cv({
             ...y.btn(`linear-gradient(135deg,${s.gold},#E8870A)`, "#000"),
             fontSize: 17,
           },
-          onClick: () => e("real"),
+          onClick: () => e("real", year),
           children: "\u{1F3DF}\uFE0F Play with Real Squads \u2192"
         })
       })]
@@ -20362,7 +20386,7 @@ function Cv({
             ...y.btn(`linear-gradient(135deg,${s.blue},#2355A8)`, "#fff"),
             fontSize: 17,
           },
-          onClick: () => e("auction"),
+          onClick: () => e("auction", year),
           children: "\u{1F528} Enter the Auction \u2192"
         })
       })]
@@ -20562,6 +20586,9 @@ function Cv({
             marginBottom: 10
           },
           children: "NEW GAME"
+        }), (0, a.jsx)("div", {
+          style: { marginBottom: 12 },
+          children: (0, a.jsx)(LCB.YearPick, { value: year, onPick: setYear })
         }), (0, a.jsxs)("div", {
           style: {
             ...y.card,
@@ -20604,7 +20631,7 @@ function Cv({
                   fontSize: 13,
                   color: s.muted
                 },
-                children: "Current 2026 rosters \xB7 Jump straight in"
+                children: `${year} squads \xB7 Jump straight in`
               })]
             })]
           }), (0, a.jsx)("div", {
@@ -20614,7 +20641,7 @@ function Cv({
               lineHeight: 1.7,
               marginBottom: 12
             },
-            children: "Your squad is pre-built from real 2026 player data. Focus on match strategy and the race for the title. Perfect for first-time players."
+            children: "Your squad is pre-built from the real squad lists. Focus on match strategy and the race for the title. Perfect for first-time players."
           }), (0, a.jsxs)("div", {
             style: {
               display: "flex",
@@ -20626,7 +20653,7 @@ function Cv({
                 flex: 2,
                 fontSize: 14
               },
-              onClick: () => e("real"),
+              onClick: () => e("real", year),
               children: "\u25B6 Play Now"
             }), (0, a.jsx)("button", {
               style: {
@@ -20686,7 +20713,7 @@ function Cv({
                   fontSize: 13,
                   color: s.muted
                 },
-                children: "180 players \xB7 \u20B9120 Cr \xB7 10 teams bidding"
+                children: `${year} players \xB7 \u20B9120 Cr \xB7 10 teams bidding`
               })]
             })]
           }), (0, a.jsx)("div", {
@@ -20708,7 +20735,7 @@ function Cv({
                 flex: 2,
                 fontSize: 14
               },
-              onClick: () => e("auction"),
+              onClick: () => e("auction", year),
               children: "\u{1F528} Enter Auction"
             }), (0, a.jsx)("button", {
               style: {
@@ -21032,7 +21059,7 @@ function Cv({
                   marginTop: 4,
                   lineHeight: 1.6
                 },
-                children: "180 players go under the hammer. You bid against 9 AI teams, each with a unique strategy. Build the best squad for the season ahead."
+                children: `${h.current.pool.length} players go under the hammer. You bid against 9 AI teams, each with a unique strategy. Build the best squad for the season ahead.`
               })]
             }), (0, a.jsxs)("div", {
               style: {
@@ -24471,7 +24498,7 @@ function Cv({
         return
       }
       // Clear whatever was in memory, then put the saved career back.
-      or(), nn(1), te([]), xn([]), q(0), J(!1), Z(null), G(null), Oe(null), ot("GROUP"), pn(null), Ct(null), Kt("QF1"), at(null), V(null);
+      useYear(S.career?.year), or(), nn(1), te([]), xn([]), q(0), J(!1), Z(null), G(null), Oe(null), ot("GROUP"), pn(null), Ct(null), Kt("QF1"), at(null), V(null);
       if (S.career && !_l(S.career)) return;
       setLcbPrev(S.career?.prev || null), o(S.playerTeamId), ie(S), t("auction")
     }
@@ -24489,6 +24516,7 @@ function Cv({
     function Nn() {
       return {
         v: 2,
+        year: YEAR,
         mode: n,
         playerTeamId:i,screen:e,clScreen:/^cl(briefing|group|bracket)$/.test(e)?e:R?.clMatch?R.clBracketKey?"clbracket":"clgroup":null,difficulty:C,
         records: Y,
@@ -24530,6 +24558,7 @@ function Cv({
     function _l(S) {
       if (!S) return !1;
       try {
+        useYear(S.year);
         if (Object.keys(S.rosters || {}).forEach(j => {
             M[j] && (M[j].players = S.rosters[j].map(ee => ({
               ...ee
@@ -24721,8 +24750,8 @@ function st(S){if(R.clMatch)return lcbFinishCL(S);let U=R.home===i?R.away:R.home
           H(S), py(S)
         },
         onBack: () => t("splash"),
-        onSelect: S => {
-          l(S), or(), Object.keys(M).forEach(U => {
+        onSelect: (S, year) => {
+          l(S), useYear(year), or(), Object.keys(M).forEach(U => {
             delete M[U]._retainedNames
           }), ie(null), K({}), V(null), B(null), at(null), Ct(null), Kt("QF1"), An(0), q(0), J(!1), Z(null), G(null), Oe(null), ot("GROUP"), pn(null), te([]), nn(1), De(Object.fromEntries(Object.keys(M).map(U => [U, {
             season: [],

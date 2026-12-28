@@ -67,4 +67,4 @@
   }
   // every screen opens at its top
   const useTop = screen => R.useLayoutEffect(() => { window.scrollTo(0, 0) }, [screen]);
-  return { useTop, Crest, Stadium, crest, Start, pickTeam, Lot, Ground, useResult }
+  return { useTop, YearPick, Crest, Stadium, crest, Start, pickTeam, Lot, Ground, useResult }

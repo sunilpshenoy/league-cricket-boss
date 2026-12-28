@@ -43,13 +43,13 @@ ok(!G.shareOut(pool, [], {}).log.length, "ten coaches and no computer team: noth
 let broke = 0, uneven = 0; for (let i = 0; i < 200; i++) {
   let a = { idx: 0, bid: pool[0].baseP, pool, bidAt: 1 }; const stop = Math.floor(Math.random() * 186);
   while (a.idx < stop) { const m = Math.random(), p = pool[a.idx], sq = G.squadsFrom(a); a = m < .3 && sq.MUM.purse > 3 ? G.sellLot({ ...a, bid: G.nextBid(a, p), bidder: "MUM" }, p, false, AI) : G.sellLot(a, p, true, AI) }
-  const passer = { MUM: true }, block = pool[a.idx]; a = a.idx < 185 ? G.completeRest({ ...a, passed: passer }) : a;
+  const passer = { MUM: true }, block = pool[a.idx]; a = a.idx < pool.length ? G.completeRest({ ...a, passed: passer }) : a;
   if (block && (a.log || []).find(x => x.name === block.name).team === "MUM") broke++;
   a = { ...a, log: [...(a.log || []), ...G.shareOut(G.unsold(a), AI, G.squadsFrom(a)).log] };
   const again = G.shareOut(G.unsold(a), AI, G.squadsFrom(a)).log.length, sq = G.withReserves(G.squadsFrom(a)), real = Object.values(sq).flatMap(q => q.players).filter(p => !/Reserve/.test(p.name));
-  if (again || real.length !== 185 || new Set(real.map(p => p.name)).size !== 185 || real.some(p => !p.role) || Object.values(sq).some(q => q.purse < 0 || q.players.length < 18)) broke++;
+  if (again || real.length !== pool.length || new Set(real.map(p => p.name)).size !== pool.length || real.some(p => !p.role) || Object.values(sq).some(q => q.purse < 0 || q.players.length < 18)) broke++;
 }
-ok(!broke, "200 whole auctions: 185 players, one team each, no overspending, squads of 18 or more", broke);
+ok(!broke, `200 whole auctions: ${pool.length} players, one team each, no overspending, squads of 18 or more`, broke);
 ok(G.runners("CHN", ["MUM", "CHN", "DEL"], on).join() === "CHN,MUM,DEL", "the host's phone runs the auction");
 ok(G.runners("CHN", ["MUM", "CHN", "DEL"], t => t === "CHN").join() === "MUM,DEL,CHN", "the next coach's phone takes over when the host is away");
 {

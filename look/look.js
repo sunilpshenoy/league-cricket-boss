@@ -118,6 +118,12 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
     })();
     return () => { live = false; cancelAnimationFrame(raf); clearTimeout(tm); reset() }
   }
+  // Which year's players a new game uses.
+  function YearPick({ value, onPick }) {
+    return H("div", { role: "group", "aria-label": "Player list", style: { display: "flex", gap: 8 } }, [[2027, "2027 players", "Latest squads"], [2026, "2026 players", "Last year\u2019s squads"]].map(([y, name, sub]) =>
+      H("button", { key: y, type: "button", "aria-pressed": value === y, onClick: () => { LOOK.SND.tap(); onPick(y) }, style: { flex: 1, minHeight: 58, padding: "9px 6px", borderRadius: 14, border: "4px solid #1D1030", cursor: "pointer", fontFamily: "inherit", background: value === y ? "#FFC83D" : "#4A2F9E", color: value === y ? "#1D1030" : "#fff" } },
+        H("div", { style: { fontFamily: "Lilita,Baloo,system-ui", fontSize: 17 } }, (value === y ? "\u2713 " : "") + name), H("div", { style: { fontSize: 12.5, marginTop: 2 } }, sub))))
+  }
   function moment(r) {
     if (r === "6") { LOOK.boom("SIX!", "#FFC83D", "#FF7A45"); LOOK.SND.horn(); LOOK.SND.cheer(.7); LOOK.buzz([50, 40, 90]); LOOK.shake() }
     else if (r === "4") { LOOK.boom("FOUR!", "#4FC3FF", "#1F6FD6"); LOOK.SND.cheer(.5); LOOK.buzz(60) }

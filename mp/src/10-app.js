@@ -111,6 +111,7 @@
       }
     }, [t, l, a])
   }
+  // @ROSTER27@
   var zm = {
       MUM: {
         name: "Mumbai",
@@ -392,7 +393,7 @@
     }])),
     Za = 120,
     mt = Object.keys(Q),
-    g1 = new Set(["Rasheed Khan", "Varun Chakravarthi", "Noor Ahamed", "Kuldeep Yadaw", "Ravi Bishnoy", "Yuzvendra Chahall", "Rahul Chaahar", "Shreyas Gopaal", "Mayank Markanday", "Vipraj Nigaam", "Adam Zampa", "Washington Sundarr", "Krunal Pandey", "Harprit Braar", "Allah Ghazanfer"]);
+    g1 = new Set(["Rasheed Khan", "Varun Chakravarthi", "Noor Ahamed", "Kuldeep Yadaw", "Ravi Bishnoy", "Yuzvendra Chahall", "Rahul Chaahar", "Shreyas Gopaal", "Mayank Markanday", "Vipraj Nigaam", "Adam Zampa", "Washington Sundarr", "Krunal Pandey", "Harprit Braar", "Allah Ghazanfer", ...EDITION27.spinners]);
 
   function Ct(t) {
     return Math.round(t * 10) / 10
@@ -429,9 +430,16 @@
     return l >= 15 ? 2 : l >= 8 ? 1.5 : l >= 4 ? 1 : l >= 1.5 ? .75 : l >= .5 ? .4 : .2
   }
 
-  function Em() {
+  // Games made before the choice existed have no year stored: they are 2026 games.
+  const gameYear = meta => meta && meta.year === 2027 ? 2027 : 2026;
+
+  function clubPlayers(team, year) {
+    return year === 2027 ? EDITION27.teams[team].p.map(([name, role, bat, bowl, form, price]) => ({ name, role, bat, bowl, form, price })) : Q[team].players
+  }
+
+  function Em(year) {
     let t = [];
-    mt.forEach(a => Q[a].players.forEach(e => t.push({
+    mt.forEach(a => clubPlayers(a, year).forEach(e => t.push({
       ...e,
       team: a
     })));
@@ -965,7 +973,7 @@
     uid: t,
     onCreated: l
   }) {
-    let [a, e] = (0, R.useState)("team"), [n, u] = (0, R.useState)(null), [i, c] = (0, R.useState)(""), [o, h] = (0, R.useState)(!1), [g, p] = (0, R.useState)("");
+    let [a, e] = (0, R.useState)("team"), [n, u] = (0, R.useState)(null), [i, c] = (0, R.useState)(""), [o, h] = (0, R.useState)(!1), [g, p] = (0, R.useState)(""), [year, setYear] = (0, R.useState)(2027);
     async function r() {
       if (!i.trim()) {
         p("Enter your name");
@@ -980,6 +988,7 @@
             created: Date.now(),
             hostUid: t,
             v: 2,
+            year,
             status: "lobby"
           },
           players: {
@@ -1103,6 +1112,15 @@
             onChange: m => c(m.target.value),
             autoFocus: !0
           })]
+        }), (0, f.jsxs)("div", {
+          style: B.card,
+          children: [(0, f.jsx)("div", {
+            style: {
+              ...B.label,
+              marginBottom: 10
+            },
+            children: "PLAYERS IN THE AUCTION"
+          }), H(YearPick, { value: year, onPick: setYear })]
         }), g && (0, f.jsx)("div", {
           style: {
             color: d.red,
@@ -1533,7 +1551,7 @@
               color: d.gold,
               textAlign: "center"
             },
-            children: "\u{1F3CF} Invite friends \xB7 AI fills empty slots \xB7 Start with 1+ human"
+            children: `${gameYear(a?.meta)} players \xB7 Invite friends \xB7 AI fills empty slots \xB7 Start with 1+ human`
           })
         }), (0, f.jsxs)("div", {
           style: {
@@ -1747,7 +1765,7 @@
         const id = setTimeout(async () => {
           A.current = !0;
           try {
-            const pool = Em(),
+            const pool = Em(gameYear((await Kn(`sessions/${t}/meta`).get()).val())),
               fixtures = Object.fromEntries(Om(y).map(w => [w.id, w]));
             await Kn(`sessions/${t}/fixtures`).transaction(ct => ct ? void 0 : fixtures, void 0, !1);
             await Kn(`sessions/${t}/auction`).transaction(ct => ct ? void 0 : {
@@ -2643,7 +2661,7 @@
     }, {
       key: "final",
       col: d.gold,
-      sub: "T20 League 2026 Final"
+      sub: `T20 League ${gameYear(met)} Final`
     }];
     return (0, f.jsxs)("div", {
       style: {
@@ -2661,7 +2679,7 @@
         },
         children: [(0, f.jsx)("div", {
           style: B.label,
-          children: "T20 LEAGUE 2026 PLAYOFFS"
+          children: `T20 LEAGUE ${gameYear(met)} PLAYOFFS`
         }), (0, f.jsx)("div", {
           style: {
             fontSize: 18,
@@ -2927,7 +2945,7 @@
             color: d.gold,
             fontWeight: 700
           },
-          children: "T20 LEAGUE 2026 \xB7 SEASON END"
+          children: `T20 LEAGUE ${gameYear(u)} \xB7 SEASON END`
         }), (0, f.jsx)("div", {
           style: {
             fontSize: 22,
@@ -3167,7 +3185,7 @@
               fontWeight: 700,
               marginBottom: 16
             },
-            children: "T20 LEAGUE 2026 CHAMPION"
+            children: `T20 LEAGUE ${gameYear(u)} CHAMPION`
           }), (0, f.jsx)("div", {
             style: {
               fontSize: 64,
@@ -3232,7 +3250,7 @@
                 color: d.soft,
                 lineHeight: 1.5
               },
-              children: "Congratulations! You are the T20 League 2026 Champion. Outstanding coaching."
+              children: `Congratulations! You are the T20 League ${gameYear(u)} Champion. Outstanding coaching.`
             })]
           }), !A && x && (0, f.jsx)("div", {
             style: {
@@ -3659,7 +3677,7 @@
       note: "Good, even surface. Historically among the highest-scoring grounds in the competition."
     }
   };
-  const MP_OVERSEAS = new Set(["Adam Milnee", "Akeal Hussain", "Allah Ghazanfer", "Azmatullah Omarzaii", "Blessing Muzarabanni", "Cameron Greene", "David Millar", "Heinrich Klaassen", "Jacob Bethall", "Jofra Archhar", "Jos Buttlar", "Josh Hazelwood", "Kagiso Rabaada", "Kamindu Mendiss", "Keshav Mahraj", "Kyle Jamiesun", "Liam Livingstonne", "Lockie Fergusson", "Marco Janssen", "Marcus Stoyniss", "Matheesha Pathiranaa", "Matt Hendry", "Mitchell Marrsh", "Mitchell Staarc", "Nandre Burgar", "Nicholas Poohraan", "Noor Ahamed", "Pat Cummans", "Phil Saltt", "Quinton du Koch", "Rachin Ravindraa", "Rasheed Khan", "Rehan Ahamed", "Romario Sheppard", "Rovman Powel", "Ryan Rickleton", "Shimron Hetmier", "Spencer Johnston", "Sunil Narayan", "Travis Hedd", "Trent Bolte", "Tristan Stubbz", "Will Jacobs"]);
+  const MP_OVERSEAS = new Set(["Adam Milnee", "Akeal Hussain", "Allah Ghazanfer", "Azmatullah Omarzaii", "Blessing Muzarabanni", "Cameron Greene", "David Millar", "Heinrich Klaassen", "Jacob Bethall", "Jofra Archhar", "Jos Buttlar", "Josh Hazelwood", "Kagiso Rabaada", "Kamindu Mendiss", "Keshav Mahraj", "Kyle Jamiesun", "Liam Livingstonne", "Lockie Fergusson", "Marco Janssen", "Marcus Stoyniss", "Matheesha Pathiranaa", "Matt Hendry", "Mitchell Marrsh", "Mitchell Staarc", "Nandre Burgar", "Nicholas Poohraan", "Noor Ahamed", "Pat Cummans", "Phil Saltt", "Quinton du Koch", "Rachin Ravindraa", "Rasheed Khan", "Rehan Ahamed", "Romario Sheppard", "Rovman Powel", "Ryan Rickleton", "Shimron Hetmier", "Spencer Johnston", "Sunil Narayan", "Travis Hedd", "Trent Bolte", "Tristan Stubbz", "Will Jacobs", ...EDITION27.overseas]);
   const CHAIRMAN_TIERS = {
     elite: {
       color: d.gold,
@@ -3816,7 +3834,7 @@
       ["Get ready", "Everyone taps I\u2019m Ready, then the host starts the game."]
     ]],
     ["Build your squad", [
-      ["Mega Auction", "Every team has \u20B9120 Cr. You get 2 minutes to decide on each player, and every bid restarts the clock. Bid, pass, set an auto-bid, or pause to think."],
+      ["Mega Auction", "Every team has \u20B9120 Cr. You get 2 minutes to decide on each player, and every bid restarts the clock. Bid, pass, set an auto-bid, or pause to think. The host chooses 2027 players (249) or 2026 players (185) when creating the game."],
       ["Choose your leaders", "Name a captain and a vice-captain."]
     ]],
     ["Play the season", [
