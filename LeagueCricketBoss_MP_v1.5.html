@@ -1016,7 +1016,7 @@ Error generating stack: `+e.message+`
     })
   }
   // Recent trouble on this phone, kept only here until the player sends it.
-  const BUILD_ID = "2026-12-28-C · club crests, auction pause", trouble = [], where = { code: null, screen: "start" };
+  const BUILD_ID = "2026-12-28-D · new How to Play guide", trouble = [], where = { code: null, screen: "start" };
   const noteTrouble = x => {
     trouble.push(new Date().toISOString().slice(11, 19) + " " + String(x && x.message || x).slice(0, 200)), trouble.length > 8 && trouble.shift()
   };
@@ -4884,109 +4884,41 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
     })
   }
 
+  const GUIDE = [
+    ["Before you play", [
+      ["Host or join", "One person hosts and shares the invite link or the 6-character code. Up to 10 friends can play."],
+      ["Pick a team", "Each coach takes one team. The computer runs the rest."],
+      ["Get ready", "Everyone taps I\u2019m Ready, then the host starts the game."]
+    ]],
+    ["Build your squad", [
+      ["Mega Auction", "Every team has \u20B9120 Cr. You get 2 minutes to decide on each player, and every bid restarts the clock. Bid, pass, set an auto-bid, or pause to think."],
+      ["Choose your leaders", "Name a captain and a vice-captain."]
+    ]],
+    ["Play the season", [
+      ["Your 14 matches", "Play them in any order, whenever you like. Several matches can run at the same time without affecting each other, and each result reaches the table when that match ends."],
+      ["Every match", "Toss, pick your XI, then play ball by ball. Batting: choose the shot. Bowling: choose the bowler and the delivery. This is the same against a friend or the computer."],
+      ["In a hurry?", "Tap Quick Sim and the computer finishes the match for you. The host taps Sim All AI Matches for games between computer teams."]
+    ]],
+    ["Win the title", [
+      ["Playoffs", "After all 70 matches the top 4 go through. 1st plays 2nd for a place in the final. 3rd plays 4th, and the loser is out. The loser of the first match then plays the winner of the second for the other final place."],
+      ["Final and awards", "The winner is champion. Then see the player awards and coach points."]
+    ]]
+  ];
+
   function HowToPlay({
     onDone
   }) {
-    const steps = [{
-        icon: "\ud83c\udfdf\ufe0f",
-        title: "Host or Join",
-        text: "Create a game and share the 6-character code, or join a friend\u2019s game with theirs."
-      },
-      {
-        icon: "\ud83d\udcb0",
-        title: "Mega Auction",
-        text: "Bid for players to build your squad. Unfilled teams are handled by AI."
-      },
-      {
-        icon: "\u2694\ufe0f",
-        title: "Play or Simulate",
-        text: "Matches against another human are played ball-by-ball. Matches involving AI teams simulate instantly."
-      },
-      {
-        icon: "\ud83c\udfc6",
-        title: "Playoffs & Awards",
-        text: "Top 4 teams battle through Qualifiers and the Eliminator for the title, then celebrate the season\u2019s awards."
-      }
-    ];
-    return (0, f.jsxs)("div", {
-      style: {
-        ...B.app,
-        minHeight: "calc(100dvh - 32px)",
-        display: "flex",
-        flexDirection: "column",
-        padding: 24,
-        justifyContent: "center"
-      },
-      children: [
-        (0, f.jsx)("div", {
-          style: {
-            fontSize: 22,
-            fontFamily: "Lilita,Baloo,system-ui",
- fontWeight: 400,
-            color: d.gold,
-            textAlign: "center",
-            marginBottom: 6
-          },
-          children: "How to Play"
-        }),
-        (0, f.jsx)("div", {
-          style: {
-            fontSize: 12,
-            color: d.muted,
-            textAlign: "center",
-            marginBottom: 20
-          },
-          children: "A quick tour before you take charge"
-        }),
-        steps.map((s, idx) => (0, f.jsxs)("div", {
-          style: {
-            ...B.card,
-            display: "flex",
-            gap: 12,
-            alignItems: "flex-start"
-          },
-          children: [
-            (0, f.jsx)("div", {
-              style: {
-                fontSize: 28
-              },
-              children: s.icon
-            }),
-            (0, f.jsxs)("div", {
-              style: {
-                flex: 1
-              },
-              children: [
-                (0, f.jsx)("div", {
-                  style: {
-                    fontSize: 14,
-                    fontWeight: 700,
-                    marginBottom: 4
-                  },
-                  children: s.title
-                }),
-                (0, f.jsx)("div", {
-                  style: {
-                    fontSize: 13,
-                    color: d.soft,
-                    lineHeight: 1.5
-                  },
-                  children: s.text
-                })
-              ]
-            })
-          ]
-        }, idx)),
-        (0, f.jsx)("button", {
-          style: {
-            ...B.btn(`linear-gradient(135deg,${d.gold},${d.goldDim})`, "#000"),
-            marginTop: 16
-          },
-          onClick: onDone,
-          children: "Got it, let\u2019s play \u2192"
-        })
-      ]
-    })
+    let n = 0;
+    return H("div", { style: { ...B.app, minHeight: "100dvh", padding: "14px 14px 0", boxSizing: "border-box" } },
+      H("div", { style: { fontSize: 26, fontFamily: "Lilita,Baloo,system-ui", fontWeight: 400, color: d.gold, textAlign: "center" } }, "How to Play"),
+      ...GUIDE.map(([part, steps]) => H("div", { key: part },
+        H("div", { style: { ...B.label, margin: "12px 2px 6px" } }, part),
+        H("div", { style: { ...B.card, padding: "4px 12px" } }, ...steps.map(([title, text], i) => H("div", { key: title, style: { display: "flex", gap: 11, padding: "9px 0", borderTop: i ? `2px solid ${d.border}` : "none" } },
+          H("div", { style: { flex: "none", width: 30, height: 30, borderRadius: "50%", background: d.gold, color: d.bg, border: `3px solid ${d.border}`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Lilita,Baloo,system-ui", fontWeight: 400, fontSize: 15 } }, ++n),
+          H("div", { style: { minWidth: 0 } }, H("div", { style: { fontSize: 16, fontWeight: 700 } }, title), H("div", { style: { fontSize: 14, color: d.soft, lineHeight: 1.4 } }, text))))))),
+      H("div", { style: { ...B.card, padding: "9px 12px", fontSize: 14, color: d.soft, lineHeight: 1.4 } }, "Your game saves itself. If you leave or lose connection, open the game again on the same phone to carry on."),
+      H("div", { style: { position: "sticky", bottom: 0, margin: "0 -14px", padding: "10px 14px 8px", background: "#2F1A70", borderTop: `4px solid ${d.border}` } },
+        H("button", { style: B.btn(d.gold, "#000"), onClick: onDone }, "Got it, let\u2019s play \u2192")))
   }
 
   function SquadSetup({
@@ -5279,6 +5211,7 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
       try {
         localStorage.setItem("lcb_seen_howto", "1")
       } catch {}
+      window.scrollTo(0, 0);
       W(!1)
     }
     return (0, f.jsxs)(f.Fragment, {
@@ -5409,6 +5342,12 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
           style: B.btn(d.gold, "#000"),
           onClick: () => l("join"),
           children: "\u{1F517} Join a Game"
+        }), (0, f.jsx)("button", {
+          style: B.btn(d.card, d.text),
+          onClick: () => {
+            window.scrollTo(0, 0), W(!0)
+          },
+          children: "How to Play"
         })]
       })]
     })]
