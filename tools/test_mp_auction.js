@@ -6,7 +6,7 @@ let bad = 0; const ok = (c, t, x = "") => { if (!c) bad++; console.log((c ? "ok 
 const a = src.indexOf("// === AUCTION RULES"), z = src.indexOf("// === END AUCTION RULES");
 if (a < 0) { ok(false, "Pass does nothing in this version"); process.exit(1) }
 const cut = (from, to) => { const i = src.indexOf(from); return src.slice(i, src.indexOf(to, i)) };
-const G = new Function("mt", "Za", cut("function Ct(t)", "// Invite links") + cut("function Ka(t)", "function Em(") + cut("var Mm = {", "// === AUCTION RULES") + src.slice(a, z) + ";return{LOT_MS,lotState,settleAI,aiMax,aiKeen,nextBid,Vl,unsold,shareOut,squadsFrom,sellLot,completeRest,withReserves,runners}")(Object.keys(Q), 120);
+const G = new Function("mt", "Za", cut("function Ct(t)", "// Invite links") + cut("function Ka(t)", "function Em(") + cut("var Mm = {", "// === AUCTION RULES") + src.slice(a, z) + ";return{LOT_MS,lotState,settleAI,aiMax,aiKeen,nextBid,Vl,unsold,shareOut,squadsFrom,sellLot,completeRest,withReserves,runners,pauseLot,resumeLot}")(Object.keys(Q), 120);
 const star = { name: "x", bat: 90, bowl: 10, price: 16, baseP: 2 }, cheap = { name: "y", bat: 50, bowl: 10, price: .3, baseP: .2 };
 const H = ["MUM", "CHN"], on = () => false, S = {}, lot = o => ({ idx: 0, bid: 2, bidder: null, bidAt: 1000, ...o }), st = (o, now = 1000, p = star, sq = S, away = on) => G.lotState(lot(o), p, H, sq, away, now);
 ok(G.LOT_MS === 120000 && st({}).wait === 120000, "two minutes to decide");
@@ -52,4 +52,10 @@ let broke = 0, uneven = 0; for (let i = 0; i < 200; i++) {
 ok(!broke, "200 whole auctions: 185 players, one team each, no overspending, squads of 18 or more", broke);
 ok(G.runners("CHN", ["MUM", "CHN", "DEL"], on).join() === "CHN,MUM,DEL", "the host's phone runs the auction");
 ok(G.runners("CHN", ["MUM", "CHN", "DEL"], t => t === "CHN").join() === "MUM,DEL,CHN", "the next coach's phone takes over when the host is away");
+{
+  const now = Date.now(), run = { idx: 0, bid: 2, bidder: "MUM", bidAt: now - 5e4, pool: [star], passed: { CHN: true } }, p = G.pauseLot(run, "CHN"), later = { ...p, paused: { ...p.paused, at: p.paused.at - 3e5 } }, r = G.resumeLot(later);
+  ok(p.paused.by === "CHN" && p.bid === 2 && p.bidder === "MUM", "a pause keeps the bid and the leader");
+  ok(Math.abs((Date.now() - r.bidAt) - (5e4 - 3e5 < 0 ? 5e4 - 3e5 : 0)) < 50 && !r.paused, "resuming gives back exactly the paused time", Date.now() - r.bidAt);
+  ok(!G.pauseLot(p, "MUM") && !G.resumeLot(run) && !G.pauseLot({ ...run, done: true }, "MUM") && !G.pauseLot({ ...run, idx: 1 }, "MUM"), "a second pause, or one with nobody on the block, changes nothing");
+}
 process.exit(bad ? 1 : 0);

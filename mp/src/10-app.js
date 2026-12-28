@@ -640,20 +640,31 @@
     const all = [hostTeam, ...mt].filter((t, i, l) => humans.includes(t) && l.indexOf(t) === i);
     return [...all.filter(t => !isAway(t)), ...all.filter(isAway)]
   }
+  // Any coach can stop the clock and any coach can start it again, so a coach who
+  // drops out while it is paused cannot leave the others stuck. The time left is kept.
+  function pauseLot(auc, team) {
+    if (!auc || auc.done || auc.paused || !auc.pool || !auc.pool[auc.idx]) return;
+    return { ...auc, paused: { by: team, at: srvNow() } }
+  }
+  function resumeLot(auc) {
+    if (!auc || !auc.paused) return;
+    return { ...auc, bidAt: (auc.bidAt || srvNow()) + Math.max(0, srvNow() - auc.paused.at), paused: null }
+  }
   const STANDBY_MS = 6e3; // how long each stand-by phone waits before stepping in
   // === END AUCTION RULES ===
 
 
   // Redraws itself; the rest of the auction screen does not need to.
   function AuctionClock({
-    at
+    at,
+    paused
   }) {
     const [, tick] = (0, R.useState)(0);
     (0, R.useEffect)(() => {
       const id = setInterval(() => tick(x => x + 1), 250);
       return () => clearInterval(id)
     }, []);
-    const left = Math.min(LOT_MS, Math.max(0, LOT_MS - (srvNow() - (at || srvNow())))),
+    const left = Math.min(LOT_MS, Math.max(0, LOT_MS - ((paused ? paused.at : srvNow()) - (at || srvNow())))),
       secs = Math.ceil(left / 1e3),
       pct = left / LOT_MS * 100,
       col = pct > 50 ? d.green : pct > 25 ? d.gold : d.red;
@@ -814,34 +825,7 @@
       })
     };
 
-  function Pt({
-    id: t,
-    size: l = 34,
-    ring: a = !1
-  }) {
-    let e = Q[t];
-    return e ? (0, f.jsx)("div", {
-      style: {
-        width: l,
-        height: l,
-        borderRadius: "50%",
-        background: `radial-gradient(circle at 35% 35%,${e.color},${e.dark})`,
-        border: `${l > 30 ? 3 : 2}px solid ${a ? "#fff" : d.border}`,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flexShrink: 0
-      },
-      children: (0, f.jsx)("span", {
-        style: {
-          fontSize: Math.round(l * .33),
-          fontWeight: 800,
-          color: "#fff"
-        },
-        children: e.short
-      })
-    }) : null
-  }
+  const Pt = p => H(Crest, p);
 
   function mo({
     label: t,
@@ -1598,62 +1582,11 @@
             v = s ? u[s] : null,
             b = s === l,
             M = !s;
-          return (0, f.jsxs)("div", {
-            style: {
-              ...B.card,
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              padding: "10px 12px",
-              border: `3px solid ${b ? "#fff" : d.border}`,
-              marginBottom: 12,
-              background: M ? d.card : `linear-gradient(100deg,${x.dark},${d.card} 85%)`
-            },
-            children: [(0, f.jsx)(Pt, {
-              id: A,
-              size: 32,
-              ring: b
-            }), (0, f.jsxs)("div", {
-              style: {
-                flex: 1,
-                minWidth: 0
-              },
-              children: [(0, f.jsx)("div", {
-                style: {
-                  fontSize: 13,
-                  fontWeight: 700,
-                  color: x.color
-                },
-                children: x.name
-              }), (0, f.jsx)("div", {
-                style: {
-                  fontSize: 12,
-                  color: M ? d.muted : "#fff",
-                  marginTop: 2
-                },
-                children: M ? "\u{1F916} AI" : b ? `\u{1F464} ${v?.name||"You"}${o?" \xB7 Host":""}` : v ? `\u{1F464} ${v.name}` : "\u{1F464} Player"
-              })]
-            }), !M && (0, f.jsx)("div", {
-              style: {
-                ...B.tag(v?.ready ? d.green : d.gold),
-                fontSize: 12
-              },
-              children: v?.ready ? "Ready" : "Waiting"
-            }), o && !M && !b && (0, f.jsx)("button", {
-              onClick: () => remove(A, s, v?.name || "this player"),
-              style: {
-                background: "transparent",
-                border: `1px solid ${d.red}66`,
-                borderRadius: 8,
-                color: d.red,
-                fontSize: 12,
-                fontWeight: 700,
-                padding: "8px 10px",
-                cursor: "pointer"
-              },
-              children: "Remove"
-            })]
-          }, A)
+          return H("div", { key: A, className: "lk-club" + (b ? " me" : M ? " ai" : ""), style: clubStyle(A) },
+            H(Crest, { id: A, size: 62 }),
+            lk("div", "nm", H("span", null, x.name), H("small", null, LOOK.nick(A)), H("em", null, M ? "Computer team" : `${v?.name || "Player"}${b ? " (you)" : ""}${s === a?.meta?.hostUid ? " \xB7 Host" : ""}`)),
+            M ? null : lk("div", "st" + (v?.ready ? " ok" : ""), v?.ready ? "Ready" : "Waiting"),
+            o && !M && !b ? H("button", { onClick: () => remove(A, s, v?.name || "this player"), className: "rm" }, "Remove") : null)
         })
       }), (0, f.jsxs)("div", {
         style: {
@@ -1768,7 +1701,7 @@
       h(null), c(""), p(""), O.current = null
     }, [n?.idx]);
     if ((0, R.useEffect)(() => {
-        if (!n || !o || !O.current) return;
+        if (!n || n.paused || !o || !O.current) return;
         let _ = n.pool?.[n.idx];
         if (!_) return;
         let K = n.bid || _.baseP,
@@ -1776,7 +1709,7 @@
           Tl = parseFloat(O.current),
           zt = purseOf(v);
         isNaN(Tl) || w > Tl || n.bidder === a || (w <= zt ? yo(`sessions/${t}/auction`, ct => {
-          if (!ct || ct.bidder === a || ct.idx !== n.idx) return;
+          if (!ct || ct.paused || ct.bidder === a || ct.idx !== n.idx) return;
           let Tt = Ct((ct.bid || _.baseP) + Ka(ct.bid || _.baseP));
           if (!(Tt > zt || Tt > Tl)) return {
             ...ct,
@@ -1789,16 +1722,16 @@
             }
           }
         }) : (h(null), p("Purse limit \u2014 auto-bid off")))
-      }, [n?.bid, n?.bidder, o]), (0, R.useEffect)(() => {
+      }, [n?.bid, n?.bidder, o, !n?.paused]), (0, R.useEffect)(() => {
         // One interested computer team at a time makes the next bid.
-        const p1 = n && !n.done && n.pool?.[n.idx];
+        const p1 = n && !n.done && !n.paused && n.pool?.[n.idx];
         if (!p1) return;
         const keen = aiKeen(n, p1, ai, s);
         if (!keen.length) return;
         const T = keen[Math.floor(Math.random() * keen.length)];
         const id = setTimeout(() => yo(`sessions/${t}/auction`, ct => {
           if (!ct) return ct;
-          if (ct.idx !== n.idx || !aiKeen(ct, p1, [T], squadsFrom(ct)).length) return;
+          if (ct.paused || ct.idx !== n.idx || !aiKeen(ct, p1, [T], squadsFrom(ct)).length) return;
           return {
             ...ct,
             bid: nextBid(ct, p1),
@@ -1807,7 +1740,7 @@
           }
         }), 450 + Math.random() * 550 + rank * STANDBY_MS);
         return () => clearTimeout(id)
-      }, [n?.bid, n?.bidder, n?.idx, rank]), (0, R.useEffect)(() => {
+      }, [n?.bid, n?.bidder, n?.idx, rank, !n?.paused]), (0, R.useEffect)(() => {
         // Sets up the auction. Only ever fills an empty slot, so a phone that is
         // still loading cannot wipe an auction that is under way.
         if (n || A.current) return;
@@ -1834,7 +1767,7 @@
       }, [n, rank, retry]), (0, R.useEffect)(() => {
         // The hammer. Every phone keeps one ready; the first to act wins and the
         // others find the player already sold.
-        if (!n || n.done || closing.current) return;
+        if (!n || n.done || n.paused || closing.current) return;
         const p1 = n.pool?.[n.idx],
           st = p1 ? lotState(n, p1, humans, s, isAway, srvNow(), T => awayAt.current[T] || 0) : { wait: 0 };
         const id = setTimeout(async () => {
@@ -1936,7 +1869,7 @@
     async function sell(lot, p1, settle) {
       await Kn(`sessions/${t}/auction`).transaction(ct => {
         if (!ct) return ct;
-        if (ct.done || ct.idx !== lot.idx || (ct.bidder || null) !== (lot.bidder || null) || ct.bid !== lot.bid) return;
+        if (ct.done || ct.paused || ct.idx !== lot.idx || (ct.bidder || null) !== (lot.bidder || null) || ct.bid !== lot.bid) return;
         return sellLot(ct, p1, settle, ai)
       })
     }
@@ -1944,7 +1877,7 @@
       if (restRef.current) return;
       restRef.current = !0, m(!0);
       try {
-        await Kn(`sessions/${t}/auction`).transaction(ct => ct ? ct.done || ct.idx >= ct.pool.length ? void 0 : completeRest(ct) : ct)
+        await Kn(`sessions/${t}/auction`).transaction(ct => ct ? ct.done || ct.paused || ct.idx >= ct.pool.length ? void 0 : completeRest(ct) : ct)
       } catch (err) {
         report(err)
       }
@@ -1976,7 +1909,7 @@
         let {
           committed: _
         } = await yo(`sessions/${t}/auction`, K => {
-          if (!K || K.bidder === a || K.idx !== n.idx) return;
+          if (!K || K.paused || K.bidder === a || K.idx !== n.idx) return;
           let w = Ct((K.bid || S.baseP) + Ka(K.bid || S.baseP));
           if (!(w > v.purse)) return {
             ...K,
@@ -1994,6 +1927,14 @@
         p("Bid failed"), setTimeout(() => p(""), 2e3)
       }
     }
+    async function pauseOrResume() {
+      try {
+        const want = !n.paused;
+        await Kn(`sessions/${t}/auction`).transaction(K => K ? want ? K.idx === n.idx ? pauseLot(K, a) : void 0 : resumeLot(K) : K)
+      } catch (err) {
+        report(err), p("That didn\u2019t go through. Try again."), setTimeout(() => p(""), 2e3)
+      }
+    }
     // Out of the bidding for this player, unless you bid again before it is sold.
     async function pass() {
       h(null);
@@ -2001,7 +1942,7 @@
         committed: _
       } = await yo(`sessions/${t}/auction`, K => {
         if (!K) return K;
-        if (K.idx !== n.idx || K.bidder === a) return;
+        if (K.paused || K.idx !== n.idx || K.bidder === a) return;
         return {
           ...K,
           passed: {
@@ -2022,6 +1963,7 @@
       n, S, a, v, price: D, leader: N, nextPrice: E, canBid: U, leaderName: Xt(N), message: g, status, over, passed,
       away: hostTeam && hostTeam !== a && isAway(hostTeam) ? `${who(hostTeam)} is away. The auction carries on without them.` : "",
       spinner: nt, overseas: MP_OVERSEAS.has(S.name), runs: M, resting: r, max: i, autoOn: o,
+      pausedBy: n.paused ? n.paused.by === a ? "You" : who(n.paused.by) : "", onPause: pauseOrResume,
       onBid: Ye, onPass: pass, onRest: autoComplete,
       onMax: _ => {
         c(_.target.value), O.current = _.target.value

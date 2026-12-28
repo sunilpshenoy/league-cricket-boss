@@ -1,0 +1,12 @@
+// Either coach can pause the auction; nothing moves until someone resumes, and the clock keeps its time.
+const C=require('./common'),L=require('./lib');
+C.run('pause',+process.argv[2]||5795,async(b,P,log,ok)=>{const x=await L.phone(b,P,'uidA'),y=await L.phone(b,P,'uidB');for(const p of[x,y])p.on('dialog',d=>d.accept());
+const code=await L.host(x,'Mumbai','Ann');await L.join(y,code,'Chennai','Bob');await L.click(x,"I'm Ready");await L.click(y,"I'm Ready");await L.click(x,/Start \(/);await L.wait(x,/ON THE BLOCK/);await L.wait(y,/ON THE BLOCK/);
+const A=p=>p.evaluate(async c=>(await firebase.database().ref('sessions/'+c+'/auction').once('value')).val(),code),clock=p=>p.locator('[data-clock=time]').innerText();
+await x.waitForTimeout(1500);await y.getByRole('button',{name:'Pause the auction'}).click();await L.wait(x,/Auction paused/i);await L.wait(y,/You stopped the clock/);ok(/Bob stopped the clock/.test(await L.txt(x)),'the other coach sees who paused');
+const a=await A(x),t=await clock(x);ok(a.paused&&a.paused.by==='CHN','saved as paused by Chennai');await x.waitForTimeout(9000);const a2=await A(x);
+ok(a2.idx===a.idx&&a2.bid===a.bid&&a2.bidder===a.bidder,'no bid and no sale while paused, by anyone',JSON.stringify([a.bid,a2.bid,a2.idx]));ok(await clock(x)===t&&await clock(y)===t,'both clocks stand still',t);
+for(const p of[x,y])ok(await p.locator('button',{hasText:/^Bid|^Pass$|Auto-Complete/}).count()===0,'no bidding buttons while paused');
+await x.reload();await L.wait(x,/Auction paused|Continue|Rejoin|Resume/i);await x.waitForTimeout(800);if(!/Auction paused/i.test(await L.txt(x)))await x.locator('button',{hasText:/Continue|Rejoin|Resume/}).first().click();await L.wait(x,/Auction paused/i);ok(true,'still paused after a reload');
+await y.close();await x.waitForTimeout(500);await x.getByRole('button',{name:'Resume the auction'}).first().click();await x.waitForTimeout(300);const t2=await clock(x),a3=await A(x),s=q=>+q.split(':')[0]*60+ +q.split(':')[1];ok(!a3.paused,'the other coach can resume after the one who paused has left');ok(Math.abs(s(t2)-s(t))<=3||a3.bidAt>a.bidAt+9000+1500,'the clock carries on with the time it had',[t,t2].join());
+await L.wait(x,/Leading|Bid/);await x.locator('button:enabled',{hasText:/^Bid/}).first().click({timeout:9000}).catch(()=>{});await x.waitForTimeout(2500);const a4=await A(x);ok(a4.bid>a.bid||a4.idx>a.idx,'bidding goes on afterwards');ok(!x.errs.length,'no errors',x.errs.join())},75000)

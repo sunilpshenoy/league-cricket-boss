@@ -270,8 +270,8 @@
     return H("div", null, list("\u{1F7E7} Orange Cap \u2014 most runs", d.gold, L.bat, x => `${x.r} \u00b7 SR ${Math.round(100 * x.r / Math.max(1, x.b))}`), list("\u{1F7EA} Purple Cap \u2014 most wickets", d.purple, L.bowl, x => `${x.w} \u00b7 Econ ${(6 * x.r / Math.max(1, x.b)).toFixed(1)}`))
   }
   function ExitBar({ code, onExit }) {
-    return H("div", { style: { maxWidth: 480, margin: "0 auto", height: 32, padding: "0 9px", gap: 6, whiteSpace: "nowrap", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: d.muted, background: d.bg, fontFamily: "Baloo,system-ui", fontWeight: 700 } },
-      H("span", null, "Game ", H("b", { style: { color: d.soft, letterSpacing: 1 } }, code)),
-      H("a", { href: reportLink(), onClick: e => { e.currentTarget.href = reportLink() }, target: "_blank", rel: "noopener noreferrer", style: { marginLeft: "auto", color: d.soft, fontSize: 13 } }, "Report a problem"), H(MuteToggle),
-      H("button", { onClick: () => window.confirm("Leave this game? It is saved \u2014 you can come back from the main screen.") && onExit(), style: { background: "none", border: `2px solid ${d.faint}`, borderRadius: 9, color: d.soft, fontSize: 13, padding: "2px 9px", fontFamily: "inherit" } }, "Exit game"))
+    return H("div", { style: { maxWidth: 480, margin: "0 auto", height: 32, padding: "0 9px", gap: 6, whiteSpace: "nowrap", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12.5, color: d.muted, background: d.bg, fontFamily: "Baloo,system-ui", fontWeight: 700 } },
+      H("span", null, "Game ", H("b", { style: { color: d.soft, letterSpacing: .3 } }, code)),
+      H("a", { href: reportLink(), onClick: e => { e.currentTarget.href = reportLink() }, target: "_blank", rel: "noopener noreferrer", style: { marginLeft: "auto", color: d.soft, fontSize: 12.5 } }, "Report a problem"), H(MuteToggle),
+      H("button", { onClick: () => window.confirm("Leave this game? It is saved \u2014 you can come back from the main screen.") && onExit(), style: { background: "none", border: `2px solid ${d.faint}`, borderRadius: 9, color: d.soft, fontSize: 12.5, padding: "2px 9px", fontFamily: "inherit" } }, "Exit game"))
   }

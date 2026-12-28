@@ -6,11 +6,11 @@ const at = f => path.join(__dirname, f), read = f => fs.readFileSync(at(f), "utf
 const BUILD = read("BUILD.txt").trim();
 const app = read("src/10-app.js"), slot = "  // @MATCH-CODE@\n";
 if (app.split(slot).length !== 2) throw new Error("insertion point not found");
-const js = read("src/00-lib.js") + app.replace(slot, () => read("src/20-engine.js") + read("src/25-look.js") + read("src/30-live.js")).replace("@BUILD@", () => BUILD);
+const js = read("src/00-lib.js") + app.replace(slot, () => read("src/20-engine.js") + read("../look/look.js") + read("src/25-look.js") + read("src/30-live.js")).replace("@BUILD@", () => BUILD);
 if (js.includes("@BUILD@")) throw new Error("build marker missing");
 if (/<\/script/i.test(js)) throw new Error("source contains a closing script tag");
 new vm.Script(js); // syntax check
-const out = read("shell.head.html").replace(/\s*$/, "\n") + "  <script>\n" + js.trimEnd() + "\n" + read("shell.tail.html");
+const out = read("shell.head.html").replace("/*@LOOK-CSS@*/\n", () => read("../look/look.css")).replace(/\s*$/, "\n") + "  <script>\n" + js.trimEnd() + "\n" + read("shell.tail.html");
 if (!out.includes("<script>\n" + js.slice(0, 50))) throw new Error("game script is not inside the page");
 const target = at("../LeagueCricketBoss_MP_v1.5.html");
 if (process.argv.includes("--check")) {

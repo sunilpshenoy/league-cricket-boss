@@ -82,9 +82,20 @@
     .lk-over .r{background:var(--cream)}.lk-over .f{background:#4FC3FF}.lk-over .s{background:var(--sun)}.lk-over .w{background:#E2382D;color:#fff}
     .lk-line{color:#fff;background:#1D1030D9;border-radius:11px;padding:3px 11px;width:fit-content;max-width:100%;text-align:center;font-size:15px;line-height:1.2;margin:0 auto 6px}
     .lk-ask{background:var(--sun);border:3px solid var(--ink);border-radius:11px;padding:0 11px;width:fit-content;color:var(--ink);text-align:center;font-size:15px;margin:0 auto 8px}
-    .lk-teams{display:grid;grid-template-columns:1fr 1fr;gap:11px 10px;padding-bottom:6px}
-    .lk-team{display:flex;align-items:center;gap:8px;min-width:0;min-height:60px;padding:5px 8px;border:4px solid var(--ink);border-radius:17px;box-shadow:0 5px 0 var(--ink),inset 0 4px 0 #ffffff40;background:linear-gradient(120deg,var(--k),var(--k2));color:#fff;font:400 18px Lilita,Baloo,system-ui;text-shadow:0 2px 0 var(--ink);text-align:left;cursor:pointer}
-    .lk-team svg{width:42px;height:42px;flex:none}.lk-team.on{background:#fff;color:var(--ink);text-shadow:none;box-shadow:0 5px 0 var(--ink),0 0 0 4px var(--sun)}.lk-team:disabled{filter:grayscale(.8) brightness(.75)}
+    .lk-crest{flex:none;display:block;overflow:visible}.lk-crest.ring{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff)}
+    .lk-teams{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding-bottom:6px}
+    .lk-team,.lk-club{position:relative;overflow:hidden;display:flex;align-items:center;border:4px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink),inset 0 4px 0 #ffffff55;color:#fff;text-align:left;font:400 18px/1.05 Lilita,Baloo,system-ui;background:repeating-linear-gradient(115deg,#ffffff00 0 14px,#ffffff1c 14px 28px),linear-gradient(110deg,var(--k),var(--k2) 85%)}
+    .lk-team{gap:6px;min-width:0;min-height:76px;padding:5px 6px;cursor:pointer}
+    .lk-team .nm,.lk-club .nm{min-width:0;flex:1}.lk-team span,.lk-club .nm span{display:block;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;letter-spacing:.2px}
+    .lk-team small,.lk-club small{display:inline-block;margin-top:3px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:0 6px;font:800 12px/1.35 Baloo,system-ui;transform:rotate(-2deg)}
+    .lk-team.on{box-shadow:0 5px 0 var(--ink),0 0 0 5px var(--sun)}.lk-team.on small{background:var(--sun)}.lk-team.on .lk-crest{animation:pop .35s}@keyframes pop{50%{transform:scale(1.22) rotate(-7deg)}}.lk-team:disabled{filter:grayscale(.85) brightness(.7)}
+    .lk-teams.sp .lk-team em{display:block;font:700 12.5px/1.2 Baloo,system-ui;margin-top:3px;text-shadow:0 1px 0 var(--ink),0 0 5px var(--ink)}
+    .lk-ground.sp{height:clamp(96px,21dvh,230px);flex:none;margin:5px 0 2px}.lk-ground.sp.small{height:clamp(90px,18dvh,190px)}
+    .lk-late{animation:late 1s steps(1) both}@keyframes late{0%{opacity:0}100%{opacity:1}}
+    .lk-club{gap:10px;padding:6px 10px;margin-bottom:13px;min-height:80px}.lk-club .nm span{font-size:24px}.lk-club em{display:inline-block;font:700 14px/1.3 Baloo,system-ui;margin-left:7px;text-shadow:0 1px 0 var(--ink),0 0 5px var(--ink)}
+    .lk-club.me{box-shadow:0 5px 0 var(--ink),0 0 0 4px #fff}.lk-club .st{background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:11px;padding:2px 9px;font-size:15px}.lk-club .st.ok{background:#6BE585}
+    .lk-club .rm{background:var(--cream);border:3px solid var(--ink);border-radius:11px;color:#B3201A;font:800 13px Baloo,system-ui;padding:7px 8px;cursor:pointer}
+    .lk-pause{padding:12px 14px;text-align:center}.lk-pause .lk-h{color:var(--ink);font-size:25px}
     .lk-shots{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:12px}
     .lk-tile{grid-column:span 2;min-height:64px;border-radius:17px;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink),inset 0 4px 0 #ffffff66;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 15px/1.05 Baloo,system-ui;color:var(--ink);cursor:pointer}
     .lk-tile:nth-child(n+4){grid-column:span 3}.lk-tile svg{height:23px;width:36px}
@@ -98,7 +109,7 @@
     .lk-ribbon{position:absolute;top:128px;left:50%;width:max-content;max-width:92%;color:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:5px 14px;font-size:16px;animation:rib 1.7s both}
     @keyframes rib{0%{transform:translate(-50%,-30px) rotate(-6deg);opacity:0}12%,82%{transform:translate(-50%,0) rotate(-2deg);opacity:1}100%{transform:translate(-50%,-16px);opacity:0}}
     .lk-shake{animation:shake .4s}@keyframes shake{20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,0)}}
-    @media (max-width:359px){.lk-line{font-size:13.5px}.lk-team{font-size:15.5px;gap:6px;padding:4px 5px}.lk-team svg{width:34px;height:34px}.lk-stat{font-size:12px;gap:3px}.lk-tile{font-size:13.5px}.lk-bug .s .lk-d{font-size:24px}.lk-bug small{font-size:11px}}
+    @media (max-width:359px){.lk-line{font-size:13.5px}.lk-team{font-size:15px;gap:4px;padding:4px}.lk-team svg{width:42px;height:42px}.lk-team small{font-size:11px;padding:0 4px}.lk-club .nm span{font-size:20px}.lk-club em{margin-left:4px;font-size:13px}.lk-stat{font-size:12px;gap:3px}.lk-tile{font-size:13.5px}.lk-bug .s .lk-d{font-size:24px}.lk-bug small{font-size:11px}}
     @media (max-height:720px){.lk-ground{height:26dvh}}
     @media (max-height:600px){.lk-ground{height:20dvh}.lk-tile{min-height:54px}.lk-tile svg{height:18px}.lk-hero{height:26dvh}}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}.lk-boom,.lk-ribbon{animation:none!important}.lk-ribbon{transform:translate(-50%,0)}}
@@ -772,20 +783,31 @@ Error generating stack: `+e.message+`
     const all = [hostTeam, ...mt].filter((t, i, l) => humans.includes(t) && l.indexOf(t) === i);
     return [...all.filter(t => !isAway(t)), ...all.filter(isAway)]
   }
+  // Any coach can stop the clock and any coach can start it again, so a coach who
+  // drops out while it is paused cannot leave the others stuck. The time left is kept.
+  function pauseLot(auc, team) {
+    if (!auc || auc.done || auc.paused || !auc.pool || !auc.pool[auc.idx]) return;
+    return { ...auc, paused: { by: team, at: srvNow() } }
+  }
+  function resumeLot(auc) {
+    if (!auc || !auc.paused) return;
+    return { ...auc, bidAt: (auc.bidAt || srvNow()) + Math.max(0, srvNow() - auc.paused.at), paused: null }
+  }
   const STANDBY_MS = 6e3; // how long each stand-by phone waits before stepping in
   // === END AUCTION RULES ===
 
 
   // Redraws itself; the rest of the auction screen does not need to.
   function AuctionClock({
-    at
+    at,
+    paused
   }) {
     const [, tick] = (0, R.useState)(0);
     (0, R.useEffect)(() => {
       const id = setInterval(() => tick(x => x + 1), 250);
       return () => clearInterval(id)
     }, []);
-    const left = Math.min(LOT_MS, Math.max(0, LOT_MS - (srvNow() - (at || srvNow())))),
+    const left = Math.min(LOT_MS, Math.max(0, LOT_MS - ((paused ? paused.at : srvNow()) - (at || srvNow())))),
       secs = Math.ceil(left / 1e3),
       pct = left / LOT_MS * 100,
       col = pct > 50 ? d.green : pct > 25 ? d.gold : d.red;
@@ -946,34 +968,7 @@ Error generating stack: `+e.message+`
       })
     };
 
-  function Pt({
-    id: t,
-    size: l = 34,
-    ring: a = !1
-  }) {
-    let e = Q[t];
-    return e ? (0, f.jsx)("div", {
-      style: {
-        width: l,
-        height: l,
-        borderRadius: "50%",
-        background: `radial-gradient(circle at 35% 35%,${e.color},${e.dark})`,
-        border: `${l > 30 ? 3 : 2}px solid ${a ? "#fff" : d.border}`,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flexShrink: 0
-      },
-      children: (0, f.jsx)("span", {
-        style: {
-          fontSize: Math.round(l * .33),
-          fontWeight: 800,
-          color: "#fff"
-        },
-        children: e.short
-      })
-    }) : null
-  }
+  const Pt = p => H(Crest, p);
 
   function mo({
     label: t,
@@ -1021,7 +1016,7 @@ Error generating stack: `+e.message+`
     })
   }
   // Recent trouble on this phone, kept only here until the player sends it.
-  const BUILD_ID = "2026-12-28-B · the new look", trouble = [], where = { code: null, screen: "start" };
+  const BUILD_ID = "2026-12-28-C · club crests, auction pause", trouble = [], where = { code: null, screen: "start" };
   const noteTrouble = x => {
     trouble.push(new Date().toISOString().slice(11, 19) + " " + String(x && x.message || x).slice(0, 200)), trouble.length > 8 && trouble.shift()
   };
@@ -1730,62 +1725,11 @@ Error generating stack: `+e.message+`
             v = s ? u[s] : null,
             b = s === l,
             M = !s;
-          return (0, f.jsxs)("div", {
-            style: {
-              ...B.card,
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              padding: "10px 12px",
-              border: `3px solid ${b ? "#fff" : d.border}`,
-              marginBottom: 12,
-              background: M ? d.card : `linear-gradient(100deg,${x.dark},${d.card} 85%)`
-            },
-            children: [(0, f.jsx)(Pt, {
-              id: A,
-              size: 32,
-              ring: b
-            }), (0, f.jsxs)("div", {
-              style: {
-                flex: 1,
-                minWidth: 0
-              },
-              children: [(0, f.jsx)("div", {
-                style: {
-                  fontSize: 13,
-                  fontWeight: 700,
-                  color: x.color
-                },
-                children: x.name
-              }), (0, f.jsx)("div", {
-                style: {
-                  fontSize: 12,
-                  color: M ? d.muted : "#fff",
-                  marginTop: 2
-                },
-                children: M ? "\u{1F916} AI" : b ? `\u{1F464} ${v?.name||"You"}${o?" \xB7 Host":""}` : v ? `\u{1F464} ${v.name}` : "\u{1F464} Player"
-              })]
-            }), !M && (0, f.jsx)("div", {
-              style: {
-                ...B.tag(v?.ready ? d.green : d.gold),
-                fontSize: 12
-              },
-              children: v?.ready ? "Ready" : "Waiting"
-            }), o && !M && !b && (0, f.jsx)("button", {
-              onClick: () => remove(A, s, v?.name || "this player"),
-              style: {
-                background: "transparent",
-                border: `1px solid ${d.red}66`,
-                borderRadius: 8,
-                color: d.red,
-                fontSize: 12,
-                fontWeight: 700,
-                padding: "8px 10px",
-                cursor: "pointer"
-              },
-              children: "Remove"
-            })]
-          }, A)
+          return H("div", { key: A, className: "lk-club" + (b ? " me" : M ? " ai" : ""), style: clubStyle(A) },
+            H(Crest, { id: A, size: 62 }),
+            lk("div", "nm", H("span", null, x.name), H("small", null, LOOK.nick(A)), H("em", null, M ? "Computer team" : `${v?.name || "Player"}${b ? " (you)" : ""}${s === a?.meta?.hostUid ? " \xB7 Host" : ""}`)),
+            M ? null : lk("div", "st" + (v?.ready ? " ok" : ""), v?.ready ? "Ready" : "Waiting"),
+            o && !M && !b ? H("button", { onClick: () => remove(A, s, v?.name || "this player"), className: "rm" }, "Remove") : null)
         })
       }), (0, f.jsxs)("div", {
         style: {
@@ -1900,7 +1844,7 @@ Error generating stack: `+e.message+`
       h(null), c(""), p(""), O.current = null
     }, [n?.idx]);
     if ((0, R.useEffect)(() => {
-        if (!n || !o || !O.current) return;
+        if (!n || n.paused || !o || !O.current) return;
         let _ = n.pool?.[n.idx];
         if (!_) return;
         let K = n.bid || _.baseP,
@@ -1908,7 +1852,7 @@ Error generating stack: `+e.message+`
           Tl = parseFloat(O.current),
           zt = purseOf(v);
         isNaN(Tl) || w > Tl || n.bidder === a || (w <= zt ? yo(`sessions/${t}/auction`, ct => {
-          if (!ct || ct.bidder === a || ct.idx !== n.idx) return;
+          if (!ct || ct.paused || ct.bidder === a || ct.idx !== n.idx) return;
           let Tt = Ct((ct.bid || _.baseP) + Ka(ct.bid || _.baseP));
           if (!(Tt > zt || Tt > Tl)) return {
             ...ct,
@@ -1921,16 +1865,16 @@ Error generating stack: `+e.message+`
             }
           }
         }) : (h(null), p("Purse limit \u2014 auto-bid off")))
-      }, [n?.bid, n?.bidder, o]), (0, R.useEffect)(() => {
+      }, [n?.bid, n?.bidder, o, !n?.paused]), (0, R.useEffect)(() => {
         // One interested computer team at a time makes the next bid.
-        const p1 = n && !n.done && n.pool?.[n.idx];
+        const p1 = n && !n.done && !n.paused && n.pool?.[n.idx];
         if (!p1) return;
         const keen = aiKeen(n, p1, ai, s);
         if (!keen.length) return;
         const T = keen[Math.floor(Math.random() * keen.length)];
         const id = setTimeout(() => yo(`sessions/${t}/auction`, ct => {
           if (!ct) return ct;
-          if (ct.idx !== n.idx || !aiKeen(ct, p1, [T], squadsFrom(ct)).length) return;
+          if (ct.paused || ct.idx !== n.idx || !aiKeen(ct, p1, [T], squadsFrom(ct)).length) return;
           return {
             ...ct,
             bid: nextBid(ct, p1),
@@ -1939,7 +1883,7 @@ Error generating stack: `+e.message+`
           }
         }), 450 + Math.random() * 550 + rank * STANDBY_MS);
         return () => clearTimeout(id)
-      }, [n?.bid, n?.bidder, n?.idx, rank]), (0, R.useEffect)(() => {
+      }, [n?.bid, n?.bidder, n?.idx, rank, !n?.paused]), (0, R.useEffect)(() => {
         // Sets up the auction. Only ever fills an empty slot, so a phone that is
         // still loading cannot wipe an auction that is under way.
         if (n || A.current) return;
@@ -1966,7 +1910,7 @@ Error generating stack: `+e.message+`
       }, [n, rank, retry]), (0, R.useEffect)(() => {
         // The hammer. Every phone keeps one ready; the first to act wins and the
         // others find the player already sold.
-        if (!n || n.done || closing.current) return;
+        if (!n || n.done || n.paused || closing.current) return;
         const p1 = n.pool?.[n.idx],
           st = p1 ? lotState(n, p1, humans, s, isAway, srvNow(), T => awayAt.current[T] || 0) : { wait: 0 };
         const id = setTimeout(async () => {
@@ -2068,7 +2012,7 @@ Error generating stack: `+e.message+`
     async function sell(lot, p1, settle) {
       await Kn(`sessions/${t}/auction`).transaction(ct => {
         if (!ct) return ct;
-        if (ct.done || ct.idx !== lot.idx || (ct.bidder || null) !== (lot.bidder || null) || ct.bid !== lot.bid) return;
+        if (ct.done || ct.paused || ct.idx !== lot.idx || (ct.bidder || null) !== (lot.bidder || null) || ct.bid !== lot.bid) return;
         return sellLot(ct, p1, settle, ai)
       })
     }
@@ -2076,7 +2020,7 @@ Error generating stack: `+e.message+`
       if (restRef.current) return;
       restRef.current = !0, m(!0);
       try {
-        await Kn(`sessions/${t}/auction`).transaction(ct => ct ? ct.done || ct.idx >= ct.pool.length ? void 0 : completeRest(ct) : ct)
+        await Kn(`sessions/${t}/auction`).transaction(ct => ct ? ct.done || ct.paused || ct.idx >= ct.pool.length ? void 0 : completeRest(ct) : ct)
       } catch (err) {
         report(err)
       }
@@ -2108,7 +2052,7 @@ Error generating stack: `+e.message+`
         let {
           committed: _
         } = await yo(`sessions/${t}/auction`, K => {
-          if (!K || K.bidder === a || K.idx !== n.idx) return;
+          if (!K || K.paused || K.bidder === a || K.idx !== n.idx) return;
           let w = Ct((K.bid || S.baseP) + Ka(K.bid || S.baseP));
           if (!(w > v.purse)) return {
             ...K,
@@ -2126,6 +2070,14 @@ Error generating stack: `+e.message+`
         p("Bid failed"), setTimeout(() => p(""), 2e3)
       }
     }
+    async function pauseOrResume() {
+      try {
+        const want = !n.paused;
+        await Kn(`sessions/${t}/auction`).transaction(K => K ? want ? K.idx === n.idx ? pauseLot(K, a) : void 0 : resumeLot(K) : K)
+      } catch (err) {
+        report(err), p("That didn\u2019t go through. Try again."), setTimeout(() => p(""), 2e3)
+      }
+    }
     // Out of the bidding for this player, unless you bid again before it is sold.
     async function pass() {
       h(null);
@@ -2133,7 +2085,7 @@ Error generating stack: `+e.message+`
         committed: _
       } = await yo(`sessions/${t}/auction`, K => {
         if (!K) return K;
-        if (K.idx !== n.idx || K.bidder === a) return;
+        if (K.paused || K.idx !== n.idx || K.bidder === a) return;
         return {
           ...K,
           passed: {
@@ -2154,6 +2106,7 @@ Error generating stack: `+e.message+`
       n, S, a, v, price: D, leader: N, nextPrice: E, canBid: U, leaderName: Xt(N), message: g, status, over, passed,
       away: hostTeam && hostTeam !== a && isAway(hostTeam) ? `${who(hostTeam)} is away. The auction carries on without them.` : "",
       spinner: nt, overseas: MP_OVERSEAS.has(S.name), runs: M, resting: r, max: i, autoOn: o,
+      pausedBy: n.paused ? n.paused.by === a ? "You" : who(n.paused.by) : "", onPause: pauseOrResume,
       onBid: Ye, onPass: pass, onRest: autoComplete,
       onMax: _ => {
         c(_.target.value), O.current = _.target.value
@@ -4269,6 +4222,20 @@ ${bowl?`<path d="M51 80q-4-50 49-50t49 50q-10-22-22-22-24 10-54 0-14 4-22 22z" f
 ${bowl?`<g ${S}><circle cx="172" cy="172" r="21" fill="#E2382D"/><path d="M160 156q14 14 24 32" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" fill="none"/></g>`:k?`<g ${S}><path d="M154 206v-34q0-9 8-9t8 8q0-13 9-13t9 13q1-8 9-7t8 11v31q-4 18-24 18t-27-18z" fill="#FFC83D"/></g>`:`<g ${S} transform="translate(150 140) rotate(12)"><path d="M0 0h26v68q-13 10-26 0z" fill="#F3C680"/><path d="M9-32h8V0H9z" fill="#E2382D"/></g>`}`}
 const badge=t=>t?`<circle cx="22" cy="22" r="19" fill="${Q[t].color}" stroke="${INK}" stroke-width="4"/><path d="M6 27q16 9 32 0-4 12-16 12T6 27z" fill="${Q[t].dark}"/><text x="22" y="26" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="12" fill="#fff" stroke="${INK}" stroke-width="2.5" paint-order="stroke">${t}</text>`:`<circle cx="22" cy="22" r="19" fill="#fff" stroke="${INK}" stroke-width="4" stroke-dasharray="6 5"/>`;
 
+// Original club crests and nicknames. The city names used by the game do not change.
+const CLUB={
+MUM:["Mariners",'<g fill="none" stroke="#fff" stroke-width="7"><circle cx="50" cy="25" r="6"/><path d="M50 32v38M37 40h26M27 54q3 20 23 20t23-20"/></g><path d="M20 58l7-10 8 9zM80 58l-7-10-8 9z" fill="#fff"/>'],
+CHN:["Thunder",'<path d="M57 13L28 52h17l-6 32 33-43H54z" fill="#fff"/>'],
+BNG:["Blazers",'<path d="M52 12q4 16 15 26t7 25q-5 19-24 20-20-1-24-20-2-14 9-24 1 9 7 12-3-22 10-39z" fill="#fff"/><path d="M51 50q12 11 9 21-3 8-10 8t-10-8q-1-9 11-21z" fill="#FFC83D"/>'],
+GJ:["Kites",'<path d="M56 12L78 40 48 62 27 30z" fill="#fff"/><path d="M56 12L48 62M27 30l51 10" fill="none"/><path d="M48 62q-12 4-6 10t-6 12" fill="none" stroke="#fff"/><path d="M38 70l10 5M33 80l10 4" stroke="#FFC83D"/>'],
+KOL:["Stripes",'<path d="M25 24l13 5h24l13-5 1 15q5 24-12 36-8 7-14 7t-14-7Q19 63 24 39z" fill="#FFB02E"/><path d="M50 29v13M41 30l3 9M59 30l-3 9M25 47l10 3M26 58l9-1M75 47l-10 3M74 58l-9-1" fill="none"/><path d="M42 65q8-7 16 0 1 10-8 11-9-1-8-11z" fill="#fff"/><path d="M45 63h10l-5 6z" fill="#1D1030"/><g fill="#1D1030" stroke="none"><circle cx="40" cy="52" r="4"/><circle cx="60" cy="52" r="4"/></g>'],
+DEL:["Sentinels",'<path d="M24 78V26h10v8h8v-8h16v8h8v-8h10v52H62V62q0-12-12-12T38 62v16z" fill="#fff"/><path d="M24 44h52" fill="none"/>'],
+LKO:["Crowns",'<path d="M22 68L18 32l17 14 15-24 15 24 17-14-4 36z" fill="#FFD65A"/><path d="M23 68h54v10H23z" fill="#fff"/><g fill="#fff"><circle cx="18" cy="31" r="4.5"/><circle cx="50" cy="21" r="4.5"/><circle cx="82" cy="31" r="4.5"/></g><circle cx="50" cy="57" r="5" fill="#E2382D"/>'],
+PJB:["Drummers",'<path d="M20 22l24 22M80 22L56 44" fill="none" stroke="#fff" stroke-width="6"/><path d="M27 42h46q8 17 0 34H27q-8-17 0-34z" fill="#FFB02E"/><path d="M34 42l8 34 8-34 8 34 8-34" fill="none"/><path d="M27 42q-8 17 0 34 7-17 0-34zM73 42q8 17 0 34-7-17 0-34z" fill="#fff"/>'],
+RJN:["Camels",'<path d="M17 36q0-8 9-8h8q2 0 2 5v13q3 6 7 1 2-19 12-19 9 0 11 16 11 3 12 16l1 21h-7l-3-18-9-2-2 20h-7l-2-19H42l-1 19h-7l-2-23q-7-7-5-20h-7q-4 0-3-2z" fill="#fff"/><circle cx="28" cy="33" r="2" fill="#1D1030" stroke="none"/>'],
+HYD:["Diamonds",'<path d="M33 24h34l17 19-34 40L16 43z" fill="#fff"/><path d="M33 24l5 19 12 40 12-40 5-19" fill="none"/><path d="M38 43h24L50 83z" fill="#FFE28A"/><path d="M16 43h68" fill="none"/>']};
+const nick=t=>CLUB[t]?CLUB[t][0]:"";
+const crest=t=>{const q=Q[t];if(!q)return'';const e=CLUB[t],w=String(q.short||t).slice(0,4);return`<path d="M50 3Q70 14 92 13q5 58-42 84Q3 71 8 13q22 1 42-10z" fill="${q.color}" stroke="${INK}" stroke-width="5.5" stroke-linejoin="round"/><path d="M50 3Q70 14 92 13q5 58-42 84z" fill="${q.dark||q.color}"/><path d="M50 3Q70 14 92 13q5 58-42 84Q3 71 8 13q22 1 42-10z" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linejoin="round"/><path d="M50 11q18 9 35 9 1 45-35 68Q14 65 15 20q17 0 35-9z" fill="none" stroke="#fff" stroke-width="2.5" opacity=".75"/><g stroke="${INK}" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">${e?e[1]:`<path d="M50 20l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FFC83D"/><text x="50" y="74" text-anchor="middle" font-family="Lilita" font-size="22" fill="#fff" paint-order="stroke" stroke-width="6">${w}</text>`}</g>`};
 const cache={},html=(k,f)=>cache[k]=cache[k]||{__html:f()};
 const quiet=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 let fx=null;const layer=()=>{if(!fx||!fx.isConnected){fx=document.createElement("div");fx.className="lk-fx";fx.setAttribute("aria-hidden","true");document.body.append(fx)}return fx};
@@ -4281,15 +4248,17 @@ layer().replaceChildren(box);setTimeout(()=>box.remove(),ms+40)}
 // A small ribbon, for sales between other teams.
 function ribbon(txt,c){const e=document.createElement("div");e.className="lk-ribbon";e.style.background=c;e.textContent=txt;layer().replaceChildren(e);setTimeout(()=>e.remove(),1700)}
 const shake=()=>{const r=document.querySelector(".lk-ground");if(!r||quiet())return;r.classList.remove("lk-shake");void r.getBoundingClientRect();r.classList.add("lk-shake");setTimeout(()=>r.classList.remove("lk-shake"),420)};
-return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("sky"+t,()=>skyArt(t)),hero:t=>html("hero"+t,()=>heroArt(t)),face:(n,t,r)=>html("f"+n+t+r,()=>face(n,t,r)),badge:t=>html("b"+t,()=>badge(t))}
+return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("sky"+t,()=>skyArt(t)),hero:t=>html("hero"+t,()=>heroArt(t)),face:(n,t,r)=>html("f"+n+t+r,()=>face(n,t,r)),badge:t=>html("b"+t,()=>badge(t)),crest:t=>html("c"+t,()=>crest(t)),nick}
   })();
   const lk = (tag, cls, ...kids) => H(tag, { className: cls }, ...kids);
   const crore = n => H("span", null, "\u20B9", n, H("small", null, "Cr"));
   const Stadium = ({ team }) => H("svg", { className: "lk-sky", viewBox: "0 0 390 800", preserveAspectRatio: "xMidYMax slice", "aria-hidden": true, dangerouslySetInnerHTML: LOOK.sky(team) });
 
+  const Crest = ({ id, size = 34, ring }) => Q[id] ? H("svg", { viewBox: "0 0 100 100", width: size, height: size, role: "img", "aria-label": Q[id].name, className: "lk-crest" + (ring ? " ring" : ""), dangerouslySetInnerHTML: LOOK.crest(id) }) : null;
+  const clubStyle = t => ({ "--k": Q[t].color, "--k2": Q[t].dark || Q[t].color });
   function TeamTiles({ value, taken, onPick }) {
     return lk("div", "lk-teams", ...mt.map(t => { const no = !!taken && taken.has(t), on = value === t;
-      return H("button", { key: t, disabled: no, "aria-pressed": on, className: "lk-team" + (on ? " on" : ""), style: { "--k": Q[t].color, "--k2": Q[t].dark }, onClick: () => { LOOK.SND.tap(); onPick(t) } }, H("svg", { viewBox: "0 0 44 44", "aria-hidden": true, dangerouslySetInnerHTML: LOOK.badge(t) }), H("span", null, no ? "Taken" : Q[t].name)) }))
+      return H("button", { key: t, disabled: no, "aria-pressed": on, className: "lk-team" + (on ? " on" : ""), style: clubStyle(t), onClick: () => { LOOK.SND.tap(); onPick(t) } }, H(Crest, { id: t, size: 58 }), lk("div", "nm", H("span", null, no ? "Taken" : Q[t].name), H("small", null, LOOK.nick(t)))) }))
   }
 
   function MuteToggle() {
@@ -4303,54 +4272,6 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
     const hit = () => { const h = ref.current && ref.current.querySelector(".lk-hitter"); if (!h) return; h.classList.remove("swing"); void h.getBoundingClientRect(); h.classList.add("swing"); setTimeout(LOOK.SND.bat, 170); setTimeout(() => { LOOK.SND.cheer(.35); LOOK.boom("SIX!", "#FFC83D", "#FF7A45") }, 260) };
     return H("div", { className: "lk-title" + (small ? " small" : "") }, H("h1", { className: "lk-logo", "aria-label": "League Cricket Boss" }, lk("i", "lk-out", "LEAGUE"), lk("b", "lk-out", "CRICKET"), lk("b", "lk-out", "BOSS")),
       H("div", { ref, className: "lk-hero", onClick: hit, dangerouslySetInnerHTML: LOOK.hero(team) }))
-  }
-
-  // Everything the auction screen shows. The bidding itself lives in _m().
-  function AuctionView(P) {
-    const { n, S, a, v, price, leader, nextPrice, canBid, leaderName, message, status, away, over, passed, runs } = P, team = S.team;
-    const seen = R.useRef(null), total = (n.pool || []).length;
-    R.useEffect(() => {
-      const was = seen.current; seen.current = { idx: n.idx, name: S.name };
-      if (!was || n.idx !== was.idx + 1) return;
-      const sale = (n.log || []).filter(x => x.name === was.name).pop();
-      LOOK.SND.hammer();
-      if (sale && sale.team === a) { LOOK.boom("SOLD!", Q[a].color, "#FFC83D"); LOOK.SND.horn(); LOOK.SND.cheer(.4); LOOK.buzz([40, 60, 60]) }
-      else LOOK.ribbon(sale ? `${was.name} to ${Q[sale.team].name}, \u20B9${sale.price}Cr` : `${was.name} is unsold`, sale ? Q[sale.team].dark : "#5A3FA0")
-    }, [n.idx]);
-    const old = R.useRef(null);
-    R.useEffect(() => { const k = n.idx + ":" + price; if (old.current && old.current !== k && old.current.split(":")[0] === String(n.idx)) LOOK.SND.bid(); old.current = k }, [n.idx, price]);
-    const role = P.spinner ? "Spinner" : { WKB: "Keeper-batter", WK: "Keeper", AR: "All-rounder", BOWL: "Fast bowler" }[S.role] || "Batter";
-    const meter = (l, x, c) => lk("div", "lk-stat", l, lk("div", "lk-meter", H("i", { style: { width: x + "%", background: c } })), x);
-    const recent = [...n.log || []].reverse().slice(0, 6), mine = v.players || [];
-    return H("div", { style: { ...B.app, height: "calc(100dvh - 32px)", display: "flex", flexDirection: "column", position: "relative" } }, H(Stadium, { team: a }),
-      H("div", { style: { ...B.hdr, flexShrink: 0, padding: "8px 14px 10px" } },
-        H("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" } },
-          H("div", null, H("div", { style: B.label }, `MEGA AUCTION \xB7 ${(n.idx || 0) + 1}/${total}`), lk("div", "lk-d lk-h", "War Room")),
-          H("div", { style: { textAlign: "right" } }, H("div", { className: "lk-d lk-h", style: { color: v.purse < 20 ? d.red : d.green } }, crore(v.purse)), H("div", { style: { fontSize: 12, color: d.soft } }, `purse \xB7 ${mine.length} players`))),
-        H(AuctionClock, { at: n.bidAt })),
-      H("div", { style: { flex: 1, overflowY: "auto", padding: "12px 14px 16px" } },
-        H("div", { className: "lk-paper lk-lot", key: n.idx },
-          H("div", { className: "lk-stage", style: { "--k": Q[team].color, "--k2": Q[team].dark } },
-            H("svg", { viewBox: "0 20 200 210", "aria-hidden": true, dangerouslySetInnerHTML: LOOK.face(S.name, team, S.role) }),
-            lk("div", "lk-tag", role), P.overseas ? lk("div", "lk-tag two", "Overseas") : null, lk("div", "lk-tag right", "ON THE BLOCK")),
-          lk("div", "lk-who", H("h2", { className: "lk-d" }, S.name), lk("div", "lk-sub", `Base \u20B9${S.baseP}Cr \xB7 ${Q[team].name}`),
-            lk("div", "lk-stats", meter("Bat", S.bat, "#FF7A1F"), (S.bowl || 0) >= 45 ? meter("Bowl", S.bowl, "#1F8BFF") : null, meter("Form", (S.form || 5) * 10, "#35B24A")))),
-        H("div", { className: "lk-paper lk-bid" }, H("div", { className: "lk-d lk-price", key: price }, crore(price)),
-          H("div", { className: "lk-lead" }, leader ? H("span", null, "Leading: ", H("strong", null, leaderName)) : "No bids yet", message ? H("div", { className: "lk-msg", role: "status" }, message) : null),
-          H("svg", { viewBox: "0 0 44 44", width: 44, height: 44, "aria-hidden": true, dangerouslySetInnerHTML: LOOK.badge(leader || "") })),
-        H("div", { style: { display: "flex", gap: 10 } },
-          H("button", { onClick: () => { LOOK.buzz(20); P.onBid() }, disabled: !canBid, style: { ...B.btn(d.red, "#fff", canBid ? 1 : .55), flex: 2.1, fontSize: 22, minHeight: 58 } }, leader === a ? "Leading" : H("span", null, "Bid ", crore(nextPrice))),
-          H("button", { onClick: () => { LOOK.SND.tap(); P.onPass() }, disabled: passed || leader === a, style: { ...B.btn(d.card, d.soft, passed || leader === a ? .55 : 1), flex: 1, fontSize: 19 } }, passed ? "\u2713 Passed" : "Pass")),
-        ...[away, status, over ? `${over} unsold ${over === 1 ? "player" : "players"} so far. The computer teams get them at the end.` : ""].filter(Boolean).map((t, i) => H("div", { key: i, className: "lk-note" }, t)),
-        runs ? H("button", { onClick: P.onRest, disabled: P.resting, style: { ...B.btn(d.purple, "#fff", P.resting ? .6 : 1), fontSize: 16 } }, P.resting ? "\u23E9 Auto-completing\u2026" : "\u23E9 Auto-Complete Rest of Auction") : null,
-        H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 8 } }, "AUTO-BID (THIS PLAYER ONLY)"),
-          H("div", { style: { display: "flex", gap: 10, alignItems: "center" } }, H("input", { type: "number", inputMode: "decimal", placeholder: "Max (\u20B9Cr)", "aria-label": "Highest auto-bid in crore", value: P.max, onChange: P.onMax, style: { ...B.input, flex: 1, minWidth: 0 } }),
-            H("button", { onClick: P.onAuto, style: { ...B.btn(P.autoOn ? d.green : d.blue, "#fff"), width: "auto", marginBottom: 4, padding: "9px 16px" } }, P.autoOn ? "\u26A1 ON" : "\u26A1 Set")),
-          P.autoOn ? H("div", { style: { fontSize: 13, color: d.gold, marginTop: 6 } }, `Auto-bidding up to \u20B9${P.max}Cr`) : null),
-        recent.length ? H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 6 } }, `RECENT SALES \xB7 ${n.log.length} sold`),
-          ...recent.map(x => H("div", { key: x.name, className: "lk-row", style: { color: x.team === a ? d.gold : d.text } }, H(Pt, { id: x.team, size: 28 }), lk("span", "grow", x.name), H("b", null, crore(x.price))))) : null,
-        H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 6 } }, `YOUR SQUAD (${mine.length})`),
-          ...(mine.length ? mine.slice().reverse().map(x => H("div", { key: x.name, className: "lk-row" }, lk("span", "grow", x.name), H("b", { style: { color: d.gold } }, crore(x.paid)))) : [H("div", { key: 0, style: { color: d.soft, fontSize: 14 } }, "No players yet")]))))
   }
 
   // ----- the ground -----
@@ -4390,6 +4311,57 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
     if (r === "6") { LOOK.boom("SIX!", "#FFC83D", "#FF7A45"); LOOK.SND.horn(); LOOK.SND.cheer(.7); LOOK.buzz([50, 40, 90]); LOOK.shake() }
     else if (r === "4") { LOOK.boom("FOUR!", "#4FC3FF", "#1F6FD6"); LOOK.SND.cheer(.5); LOOK.buzz(60) }
     else if (r === "W") { LOOK.boom("OUT!", "#E2382D", "#5B1130", false); LOOK.SND.groan(); LOOK.buzz([120, 50, 120]); LOOK.shake() }
+  }
+
+  // Multiplayer screens drawn in the new look. Drawings and sounds are in look/look.js.
+  // Everything the auction screen shows. The bidding itself lives in _m().
+  function AuctionView(P) {
+    const { n, S, a, v, price, leader, nextPrice, canBid, leaderName, message, status, away, over, passed, runs } = P, team = S.team;
+    const seen = R.useRef(null), total = (n.pool || []).length;
+    R.useEffect(() => {
+      const was = seen.current; seen.current = { idx: n.idx, name: S.name };
+      if (!was || n.idx !== was.idx + 1) return;
+      const sale = (n.log || []).filter(x => x.name === was.name).pop();
+      LOOK.SND.hammer();
+      if (sale && sale.team === a) { LOOK.boom("SOLD!", Q[a].color, "#FFC83D"); LOOK.SND.horn(); LOOK.SND.cheer(.4); LOOK.buzz([40, 60, 60]) }
+      else LOOK.ribbon(sale ? `${was.name} to ${Q[sale.team].name}, \u20B9${sale.price}Cr` : `${was.name} is unsold`, sale ? Q[sale.team].dark : "#5A3FA0")
+    }, [n.idx]);
+    const old = R.useRef(null);
+    R.useEffect(() => { const k = n.idx + ":" + price; if (old.current && old.current !== k && old.current.split(":")[0] === String(n.idx)) LOOK.SND.bid(); old.current = k }, [n.idx, price]);
+    const role = P.spinner ? "Spinner" : { WKB: "Keeper-batter", WK: "Keeper", AR: "All-rounder", BOWL: "Fast bowler" }[S.role] || "Batter";
+    const meter = (l, x, c) => lk("div", "lk-stat", l, lk("div", "lk-meter", H("i", { style: { width: x + "%", background: c } })), x);
+    const recent = [...n.log || []].reverse().slice(0, 6), mine = v.players || [];
+    return H("div", { style: { ...B.app, height: "calc(100dvh - 32px)", display: "flex", flexDirection: "column", position: "relative" } }, H(Stadium, { team: a }),
+      H("div", { style: { ...B.hdr, flexShrink: 0, padding: "8px 14px 10px" } },
+        H("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" } },
+          H("div", null, H("div", { style: B.label }, `MEGA AUCTION \xB7 ${(n.idx || 0) + 1}/${total}`), lk("div", "lk-d lk-h", "War Room")),
+          H("div", { style: { textAlign: "right" } }, H("div", { className: "lk-d lk-h", style: { color: v.purse < 20 ? d.red : d.green } }, crore(v.purse)), H("div", { style: { fontSize: 12, color: d.soft } }, `purse \xB7 ${mine.length} players`))),
+        H("div", { style: { display: "flex", gap: 10, alignItems: "flex-end" } }, H("div", { style: { flex: 1, minWidth: 0 } }, H(AuctionClock, { at: n.bidAt, paused: n.paused })),
+          H("button", { onClick: () => { LOOK.SND.tap(); P.onPause() }, "aria-label": n.paused ? "Resume the auction" : "Pause the auction", style: { ...B.btn(n.paused ? d.green : d.card, d.text), width: "auto", margin: "0 0 2px", padding: "4px 12px", fontSize: 15 } }, n.paused ? "\u25B6 Resume" : "\u23F8 Pause"))),
+      H("div", { style: { flex: 1, overflowY: "auto", padding: "12px 14px 16px" } },
+        H("div", { className: "lk-paper lk-lot", key: n.idx },
+          H("div", { className: "lk-stage", style: { "--k": Q[team].color, "--k2": Q[team].dark } },
+            H("svg", { viewBox: "0 20 200 210", "aria-hidden": true, dangerouslySetInnerHTML: LOOK.face(S.name, team, S.role) }),
+            lk("div", "lk-tag", role), P.overseas ? lk("div", "lk-tag two", "Overseas") : null, lk("div", "lk-tag right", "ON THE BLOCK")),
+          lk("div", "lk-who", H("h2", { className: "lk-d" }, S.name), lk("div", "lk-sub", `Base \u20B9${S.baseP}Cr \xB7 ${Q[team].name}`),
+            lk("div", "lk-stats", meter("Bat", S.bat, "#FF7A1F"), (S.bowl || 0) >= 45 ? meter("Bowl", S.bowl, "#1F8BFF") : null, meter("Form", (S.form || 5) * 10, "#35B24A")))),
+        H("div", { className: "lk-paper lk-bid" }, H("div", { className: "lk-d lk-price", key: price }, crore(price)),
+          H("div", { className: "lk-lead" }, leader ? H("span", null, "Leading: ", H("strong", null, leaderName)) : "No bids yet", message ? H("div", { className: "lk-msg", role: "status" }, message) : null),
+          leader ? H(Crest, { id: leader, size: 50 }) : H("svg", { viewBox: "0 0 44 44", width: 44, height: 44, "aria-hidden": true, dangerouslySetInnerHTML: LOOK.badge("") })),
+        n.paused ? H("div", { className: "lk-paper lk-pause", role: "status" }, lk("div", "lk-d lk-h", "Auction paused"), H("div", null, `${P.pausedBy} stopped the clock. Take your time: nobody can bid or be sold until someone resumes.`),
+          H("button", { onClick: () => { LOOK.SND.tap(); P.onPause() }, style: { ...B.btn(d.green, "#000"), margin: "10px 0 4px" } }, "\u25B6 Resume the auction")) : H("div", { style: { display: "flex", gap: 10 } },
+          H("button", { onClick: () => { LOOK.buzz(20); P.onBid() }, disabled: !canBid, style: { ...B.btn(d.red, "#fff", canBid ? 1 : .55), flex: 2.1, fontSize: 22, minHeight: 58 } }, leader === a ? "Leading" : H("span", null, "Bid ", crore(nextPrice))),
+          H("button", { onClick: () => { LOOK.SND.tap(); P.onPass() }, disabled: passed || leader === a, style: { ...B.btn(d.card, d.soft, passed || leader === a ? .55 : 1), flex: 1, fontSize: 19 } }, passed ? "\u2713 Passed" : "Pass")),
+        ...[away, n.paused ? "" : status, over ? `${over} unsold ${over === 1 ? "player" : "players"} so far. The computer teams get them at the end.` : ""].filter(Boolean).map((t, i) => H("div", { key: i, className: "lk-note" }, t)),
+        runs && !n.paused ? H("button", { onClick: P.onRest, disabled: P.resting, style: { ...B.btn(d.purple, "#fff", P.resting ? .6 : 1), fontSize: 16 } }, P.resting ? "\u23E9 Auto-completing\u2026" : "\u23E9 Auto-Complete Rest of Auction") : null,
+        H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 8 } }, "AUTO-BID (THIS PLAYER ONLY)"),
+          H("div", { style: { display: "flex", gap: 10, alignItems: "center" } }, H("input", { type: "number", inputMode: "decimal", placeholder: "Max (\u20B9Cr)", "aria-label": "Highest auto-bid in crore", value: P.max, onChange: P.onMax, style: { ...B.input, flex: 1, minWidth: 0 } }),
+            H("button", { onClick: P.onAuto, style: { ...B.btn(P.autoOn ? d.green : d.blue, "#fff"), width: "auto", marginBottom: 4, padding: "9px 16px" } }, P.autoOn ? "\u26A1 ON" : "\u26A1 Set")),
+          P.autoOn ? H("div", { style: { fontSize: 13, color: d.gold, marginTop: 6 } }, `Auto-bidding up to \u20B9${P.max}Cr`) : null),
+        recent.length ? H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 6 } }, `RECENT SALES \xB7 ${n.log.length} sold`),
+          ...recent.map(x => H("div", { key: x.name, className: "lk-row", style: { color: x.team === a ? d.gold : d.text } }, H(Pt, { id: x.team, size: 28 }), lk("span", "grow", x.name), H("b", null, crore(x.price))))) : null,
+        H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 6 } }, `YOUR SQUAD (${mine.length})`),
+          ...(mine.length ? mine.slice().reverse().map(x => H("div", { key: x.name, className: "lk-row" }, lk("span", "grow", x.name), H("b", { style: { color: d.gold } }, crore(x.paid)))) : [H("div", { key: 0, style: { color: d.soft, fontSize: 14 } }, "No players yet")]))))
   }
 
   const SHOT_LOOK = { defensive: ["#9BE15D", 1, "M20 2l13 4q1 15-13 20Q6 21 7 6z"], nudge: ["#4FC3FF", 2, "M5 14h30M5 14l7-7M5 14l7 7M35 14l-7-7M35 14l-7 7"], balanced: ["#FFF4D9", 3, "M20 4v20M10 24h20M6 8h28M6 8l-4 9h9zM34 8l-5 9h9z"], aggressive: ["#FF9A3D", 4, "M23 2L10 16h9l-3 10 15-15h-9z"], loft: ["#FF6B6B", 5, "M3 25Q14 0 30 8M33 9l2-3 2 3-2 3z"] };
@@ -4670,10 +4642,10 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
     return H("div", null, list("\u{1F7E7} Orange Cap \u2014 most runs", d.gold, L.bat, x => `${x.r} \u00b7 SR ${Math.round(100 * x.r / Math.max(1, x.b))}`), list("\u{1F7EA} Purple Cap \u2014 most wickets", d.purple, L.bowl, x => `${x.w} \u00b7 Econ ${(6 * x.r / Math.max(1, x.b)).toFixed(1)}`))
   }
   function ExitBar({ code, onExit }) {
-    return H("div", { style: { maxWidth: 480, margin: "0 auto", height: 32, padding: "0 9px", gap: 6, whiteSpace: "nowrap", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: d.muted, background: d.bg, fontFamily: "Baloo,system-ui", fontWeight: 700 } },
-      H("span", null, "Game ", H("b", { style: { color: d.soft, letterSpacing: 1 } }, code)),
-      H("a", { href: reportLink(), onClick: e => { e.currentTarget.href = reportLink() }, target: "_blank", rel: "noopener noreferrer", style: { marginLeft: "auto", color: d.soft, fontSize: 13 } }, "Report a problem"), H(MuteToggle),
-      H("button", { onClick: () => window.confirm("Leave this game? It is saved \u2014 you can come back from the main screen.") && onExit(), style: { background: "none", border: `2px solid ${d.faint}`, borderRadius: 9, color: d.soft, fontSize: 13, padding: "2px 9px", fontFamily: "inherit" } }, "Exit game"))
+    return H("div", { style: { maxWidth: 480, margin: "0 auto", height: 32, padding: "0 9px", gap: 6, whiteSpace: "nowrap", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12.5, color: d.muted, background: d.bg, fontFamily: "Baloo,system-ui", fontWeight: 700 } },
+      H("span", null, "Game ", H("b", { style: { color: d.soft, letterSpacing: .3 } }, code)),
+      H("a", { href: reportLink(), onClick: e => { e.currentTarget.href = reportLink() }, target: "_blank", rel: "noopener noreferrer", style: { marginLeft: "auto", color: d.soft, fontSize: 12.5 } }, "Report a problem"), H(MuteToggle),
+      H("button", { onClick: () => window.confirm("Leave this game? It is saved \u2014 you can come back from the main screen.") && onExit(), style: { background: "none", border: `2px solid ${d.faint}`, borderRadius: 9, color: d.soft, fontSize: 12.5, padding: "2px 9px", fontFamily: "inherit" } }, "Exit game"))
   }
 
   function ballCommentary(r, batterName, bowlerName, ballIndex) {
