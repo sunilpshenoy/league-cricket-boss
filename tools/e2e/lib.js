@@ -21,3 +21,6 @@ exports.leaders=async p=>{await wait(p,/Appoint Your Leaders/,60000);await p.wai
 exports.xi=async p=>{await wait(p,/Playing XI/);await click(p,'Auto XI');await click(p,'Confirm & Continue')};
 exports.db=async port=>{const r=await fetch(`http://127.0.0.1:${port+1}/`);const d=JSON.parse(await r.text());return Object.values(d.sessions)[0]};
 exports.set=(p,path,v)=>p.evaluate(([a,b])=>firebase.database().ref(a).update(b),[path,v]);
+
+// During the auction the sales log is the record; squads are saved at the end.
+exports.squads=d=>{if(d.auction.done)return d.squads;const o={};for(const t of 'MUM CHN BNG GJ KOL DEL LKO PJB RJN HYD'.split(' '))o[t]={players:[],purse:120};for(const x of Object.values(d.auction.log||[])){o[x.team].players.push({name:x.name,paid:x.price});o[x.team].purse=Math.round((o[x.team].purse-x.price)*10)/10}return o};

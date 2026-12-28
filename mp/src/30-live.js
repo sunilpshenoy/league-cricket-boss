@@ -259,5 +259,6 @@
   function ExitBar({ code, onExit }) {
     return H("div", { style: { maxWidth: 480, margin: "0 auto", height: 32, padding: "0 14px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 11, color: d.muted, background: d.bg } },
       H("span", null, "Game ", H("b", { style: { color: d.soft, letterSpacing: 1 } }, code)),
+      H("a", { href: reportLink(), onClick: e => { e.currentTarget.href = reportLink() }, target: "_blank", rel: "noopener noreferrer", style: { marginLeft: "auto", marginRight: 14, color: d.soft, fontSize: 11 } }, "Report a problem"),
       H("button", { onClick: () => window.confirm("Leave this game? It is saved \u2014 you can come back from the main screen.") && onExit(), style: { background: "none", border: `1px solid ${d.border}`, borderRadius: 8, color: d.soft, fontSize: 11, padding: "4px 10px", fontFamily: "inherit" } }, "Exit game"))
   }

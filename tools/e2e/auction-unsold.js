@@ -5,7 +5,7 @@ const au=async()=>(await L.db(port)).auction,set=v=>p.evaluate(([c,v])=>firebase
 const until=async(f,ms,t)=>{const t0=Date.now();while(Date.now()-t0<ms){if(await f())return;await p.waitForTimeout(80)}throw Error('timeout: '+t)};
 await until(async()=>{const x=await au();return x.bidder&&!['MUM','CHN'].includes(x.bidder)},9000,'computer bid');ok((await au()).idx===0,'computer teams bid while both coaches are still deciding');ok((await au()).pool.length===185,'185 players, no duplicates');
 const names=[];for(let i=0;i<4;i++){names.push((await au()).pool[i].name);await set({bid:60,bidder:null,passed:null,bidAt:{'.sv':'timestamp'}});await Promise.all([p,q].map(x=>L.wait(x,/60Cr/)));await L.click(p,/^Pass$/);await L.wait(p,/Waiting for Bob/);ok((await au()).idx===i,'Bob is still offered '+names[i]);await L.click(q,/^Pass$/);await until(async()=>(await au()).idx===i+1,6000,'next player')}
-await L.wait(q,/4 unsold players so far/);ok(1,'both screens count the unsold players');let s=await L.db(port);ok(!Object.values(s.auction.log||[]).length&&Object.values(s.squads).every(x=>!x.players),'nobody has them yet');
+await L.wait(q,/4 unsold players so far/);ok(1,'both screens count the unsold players');let s=await L.db(port);ok(!Object.values(s.auction.log||[]).length&&Object.values(L.squads(s)).every(x=>!x.players.length),'nobody has them yet');
 if(process.env.SHOT)await p.screenshot({path:process.env.SHOT});
 // Ann leads one player and has passed on none: finishing the auction must not take it away
 await set({bid:50,bidder:'MUM',passed:null,bidAt:{'.sv':'timestamp'}});const mine=(await au()).pool[4].name;await L.wait(p,/Leading/);await L.click(p,'Auto-Complete');await L.wait(p,/Appoint Your Leaders/,45000);await L.wait(q,/Appoint Your Leaders/);

@@ -6,7 +6,7 @@ let bad = 0; const ok = (c, t, x = "") => { if (!c) bad++; console.log((c ? "ok 
 const a = src.indexOf("// === AUCTION RULES"), z = src.indexOf("// === END AUCTION RULES");
 if (a < 0) { ok(false, "Pass does nothing in this version"); process.exit(1) }
 const cut = (from, to) => { const i = src.indexOf(from); return src.slice(i, src.indexOf(to, i)) };
-const G = new Function("mt", "Za", cut("function Ct(t)", "// Invite links") + cut("function Ka(t)", "function Em(") + cut("var Mm = {", "// === AUCTION RULES") + src.slice(a, z) + ";return{LOT_MS,lotState,settleAI,aiMax,aiKeen,nextBid,Vl,unsold,shareOut}")(Object.keys(Q), 120);
+const G = new Function("mt", "Za", cut("function Ct(t)", "// Invite links") + cut("function Ka(t)", "function Em(") + cut("var Mm = {", "// === AUCTION RULES") + src.slice(a, z) + ";return{LOT_MS,lotState,settleAI,aiMax,aiKeen,nextBid,Vl,unsold,shareOut,squadsFrom,sellLot,completeRest,withReserves,runners}")(Object.keys(Q), 120);
 const star = { name: "x", bat: 90, bowl: 10, price: 16, baseP: 2 }, cheap = { name: "y", bat: 50, bowl: 10, price: .3, baseP: .2 };
 const H = ["MUM", "CHN"], on = () => false, S = {}, lot = o => ({ idx: 0, bid: 2, bidder: null, bidAt: 1000, ...o }), st = (o, now = 1000, p = star, sq = S, away = on) => G.lotState(lot(o), p, H, sq, away, now);
 ok(G.LOT_MS === 120000 && st({}).wait === 120000, "two minutes to decide");
@@ -17,6 +17,7 @@ r = st({ bidder: "MUM", bid: 14.5, passed: { CHN: true } }); ok(r.wait < 1000 &&
 r = st({ bidder: "MUM", bid: 3, passed: { CHN: true } }); ok(r.wait === 120000, "but not while a computer team would still bid", r);
 r = st({ bidder: "MUM", bid: 14.5 }, 1000, star, { CHN: { purse: 5 } }); ok(r.wait < 1000, "a coach who cannot afford it holds nobody up", r);
 r = st({ passed: { MUM: true } }, 1000, star, S, t => t === "CHN"); ok(r.wait === 12000, "an offline coach gets a short wait only", r);
+r = G.lotState(lot({ passed: { MUM: true } }), star, H, S, t => t === "CHN", 1000, () => -20000); ok(r.wait < 1000 && r.settle, "a coach away for longer holds up nobody", r);
 let hi = 0, wrong = 0; for (let i = 0; i < 2000; i++) { const x = G.settleAI(lot({}), star, Object.keys(Q).filter(t => !H.includes(t)), S); if (!x.bidder || H.includes(x.bidder) || x.bid > G.aiMax(x.bidder, star, S[x.bidder]) || x.bid > 120) wrong++; if (G.aiKeen(x, star, Object.keys(Q).filter(t => !H.includes(t)), S).length) wrong++; hi = Math.max(hi, x.bid) }
 ok(!wrong && hi > 2, "computer teams never exceed their limit and stop only when nobody wants more", [wrong, hi]);
 const u = G.settleAI(lot({ bid: .2 }), cheap, Object.keys(Q).filter(t => !H.includes(t)), S); ok(u.bidder === null, "a player nobody wants goes unsold", u);
@@ -38,4 +39,17 @@ ok(!off, "unsold players all go to computer teams, once each, and nobody overspe
 const e = G.shareOut(pool, AI, {}).squads, n = Object.values(e).map(q => q.players.length);
 ok(Math.max(...n) - Math.min(...n) <= 2 && Object.values(e).every(q => q.players.some(p => /^WK/.test(p.role)) && q.players.filter(p => p.role === "BOWL" || p.bowl >= 55).length >= 5), "shared evenly, each team with a keeper and bowlers", n);
 ok(!G.shareOut(pool, [], {}).log.length, "ten coaches and no computer team: nothing breaks");
+// whole auctions: a random part is played, then Auto-Complete, then the share-out
+let broke = 0, uneven = 0; for (let i = 0; i < 200; i++) {
+  let a = { idx: 0, bid: pool[0].baseP, pool, bidAt: 1 }; const stop = Math.floor(Math.random() * 186);
+  while (a.idx < stop) { const m = Math.random(), p = pool[a.idx], sq = G.squadsFrom(a); a = m < .3 && sq.MUM.purse > 3 ? G.sellLot({ ...a, bid: G.nextBid(a, p), bidder: "MUM" }, p, false, AI) : G.sellLot(a, p, true, AI) }
+  const passer = { MUM: true }, block = pool[a.idx]; a = a.idx < 185 ? G.completeRest({ ...a, passed: passer }) : a;
+  if (block && (a.log || []).find(x => x.name === block.name).team === "MUM") broke++;
+  a = { ...a, log: [...(a.log || []), ...G.shareOut(G.unsold(a), AI, G.squadsFrom(a)).log] };
+  const again = G.shareOut(G.unsold(a), AI, G.squadsFrom(a)).log.length, sq = G.withReserves(G.squadsFrom(a)), real = Object.values(sq).flatMap(q => q.players).filter(p => !/Reserve/.test(p.name));
+  if (again || real.length !== 185 || new Set(real.map(p => p.name)).size !== 185 || real.some(p => !p.role) || Object.values(sq).some(q => q.purse < 0 || q.players.length < 18)) broke++;
+}
+ok(!broke, "200 whole auctions: 185 players, one team each, no overspending, squads of 18 or more", broke);
+ok(G.runners("CHN", ["MUM", "CHN", "DEL"], on).join() === "CHN,MUM,DEL", "the host's phone runs the auction");
+ok(G.runners("CHN", ["MUM", "CHN", "DEL"], t => t === "CHN").join() === "MUM,DEL,CHN", "the next coach's phone takes over when the host is away");
 process.exit(bad ? 1 : 0);

@@ -27,10 +27,15 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 >   and removed from the address. The host can remove a player in the lobby; test:
 >   `tools/e2e/invite.js`.
 > - **Multiplayer auction:** two minutes per player (`LOT_MS`), restarted by every bid and
->   timed on the server's clock. Pass is saved in `auction/passed/{team}`; once nobody else
->   can bid, the player is sold at once. An offline coach holds things up for about 12
->   seconds. The host's phone does the selling, in `sell()`. Tests: `tools/test_mp_auction.js`,
->   `tools/e2e/auction.js`.
+>   timed on the server's clock. `auction/log` is the only record of sales; squads and
+>   purses are worked out from it (`squadsFrom()`) and saved to `squads` once, at the end.
+>   Every bid, pass and sale is one transaction on `auction`, so any phone may run it.
+>   `runners()` decides who does: the host, or the next coach if the host is away; the
+>   others step in after `STANDBY_MS`. An offline coach is waited for once, about 12
+>   seconds, not per player. Never go back to a separate save for squads during a sale.
+>   Tests: `tools/test_mp_auction.js`, `tools/e2e/auction.js`, `auction-host-gone.js`.
+> - **Problem reports:** "Report a problem" opens WhatsApp with the build, game code, screen
+>   and recent errors. Nothing is sent unless the player sends it.
 > - **Unsold players:** a player nobody buys is skipped, then `finish()` shares all of them
 >   among the computer teams at base price (`unsold()`, `shareOut()`). They are worked out
 >   from the pool and the sales log, not stored. Each of the 185 players must be listed in

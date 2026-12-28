@@ -4,9 +4,9 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const at = f => path.join(__dirname, f), read = f => fs.readFileSync(at(f), "utf8");
 const BUILD = read("BUILD.txt").trim();
-const app = read("src/10-app.js"), slot = "  async function ensureMinSquads(";
+const app = read("src/10-app.js"), slot = "  // @MATCH-CODE@\n";
 if (app.split(slot).length !== 2) throw new Error("insertion point not found");
-const js = read("src/00-lib.js") + app.replace(slot, () => read("src/20-engine.js") + read("src/30-live.js") + slot).replace("@BUILD@", () => BUILD);
+const js = read("src/00-lib.js") + app.replace(slot, () => read("src/20-engine.js") + read("src/30-live.js")).replace("@BUILD@", () => BUILD);
 if (js.includes("@BUILD@")) throw new Error("build marker missing");
 if (/<\/script/i.test(js)) throw new Error("source contains a closing script tag");
 new vm.Script(js); // syntax check

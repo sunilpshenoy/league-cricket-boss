@@ -556,6 +556,9 @@ Error generating stack: `+e.message+`
     h1 = ["galacticos", "bargain", "needdriven", "balanced", "needdriven", "galacticos", "bargain", "balanced", "needdriven", "balanced"];
 
   // === AUCTION RULES (no screens, no database; tested by tools/test_mp_auction.js) ===
+  // Phones' clocks disagree, so the countdown runs on the server's.
+  let clockOffset = 0;
+  const srvNow = () => Date.now() + clockOffset;
   const LOT_MS = 12e4; // time to decide, restarted by every bid
   const AWAY_MS = 12e3; // how long a coach whose phone is offline can hold things up
   const nextBid = (lot, p) => Ct((lot.bid || p.baseP) + Ka(lot.bid || p.baseP));
@@ -585,15 +588,16 @@ Error generating stack: `+e.message+`
   }
 
   // Who can still act on this player, and how long until it is sold.
-  function lotState(lot, p, humans, squads, isAway, now) {
+  function lotState(lot, p, humans, squads, isAway, now, since = () => lot.bidAt || now) {
     const ai = mt.filter(t => !humans.includes(t)),
       w = nextBid(lot, p),
       gone = Math.max(0, now - (lot.bidAt || now)),
       open = humans.filter(t => t !== lot.bidder && !(lot.passed || {})[t] && w <= purseOf(squads[t])),
       here = open.filter(t => !isAway(t));
     if (here.length) return { open, wait: Math.max(0, LOT_MS - gone), settle: !1 };
-    // Only offline coaches are left: a short wait in case they come back.
-    const grace = open.length ? Math.max(0, AWAY_MS - gone) : 0;
+    // Only offline coaches are left: one short wait from when they dropped out,
+    // not one for every player.
+    const grace = Math.max(0, ...open.map(t => AWAY_MS - (now - since(t))));
     if (humans.includes(lot.bidder) && aiKeen(lot, p, ai, squads).length) return { open, wait: Math.max(0, LOT_MS - gone), settle: !1 };
     return { open, wait: Math.max(grace, 900), settle: !humans.includes(lot.bidder) }
   }
@@ -626,11 +630,69 @@ Error generating stack: `+e.message+`
     });
     return { squads: out, log }
   }
+  // The sales log is the one record of the auction. Squads and purses are worked
+  // out from it, so a phone dropping out mid-sale can never leave them disagreeing.
+  function squadsFrom(auc) {
+    const by = {}, out = Object.fromEntries(mt.map(t => [t, { players: [], purse: Za }]));
+    (auc.pool || []).forEach(p => by[p.name] = by[p.name] || p);
+    Object.values(auc.log || []).forEach(x => {
+      out[x.team].players.push({ ...by[x.name], paid: x.price }), out[x.team].purse = Ct(out[x.team].purse - x.price)
+    });
+    return out
+  }
+
+  // Ends bidding on the current player and brings up the next.
+  function sellLot(auc, p, settle, ai) {
+    const won = settle ? settleAI(auc, p, ai, squadsFrom(auc)) : { bid: auc.bid, bidder: auc.bidder || null },
+      next = auc.idx + 1;
+    return {
+      ...auc,
+      idx: next,
+      bid: auc.pool[next] ? auc.pool[next].baseP : null,
+      bidder: null,
+      bidAt: srvNow(),
+      passed: null,
+      closing: null,
+      log: won.bidder ? [...Object.values(auc.log || []), { name: p.name, team: won.bidder, price: won.bid }] : auc.log || null
+    }
+  }
+
+  // Auto-Complete: hands out everyone still to come, smallest squad first. The
+  // player on the block goes to the leader, or never to a coach who passed.
+  function completeRest(auc) {
+    const squads = squadsFrom(auc), log = Object.values(auc.log || []);
+    auc.pool.slice(auc.idx).forEach((p, i) => {
+      const lead = i === 0 && auc.bidder,
+        free = i === 0 ? mt.filter(t => !(auc.passed || {})[t]) : mt,
+        can = free.filter(t => squads[t].purse >= p.baseP),
+        from = can.length ? can : free.length ? free : mt,
+        low = Math.min(...from.map(t => squads[t].players.length)),
+        few = from.filter(t => squads[t].players.length === low),
+        team = lead || few[Math.floor(Math.random() * few.length)],
+        price = Ct(Math.min(lead ? auc.bid : p.baseP, squads[team].purse));
+      squads[team].players.push(p), squads[team].purse = Ct(squads[team].purse - price);
+      log.push({ name: p.name, team, price })
+    });
+    return { ...auc, idx: auc.pool.length, bid: null, bidder: null, passed: null, closing: null, log }
+  }
+
+  // Tops short squads up to 18.
+  function withReserves(squads) {
+    Object.keys(squads).forEach(t => {
+      for (let n = 1; squads[t].players.length < 18; n++) squads[t].players.push({ name: `${t} Reserve ${n}`, role: "AR", bat: 55, bowl: 55, form: 1, price: .5, paid: 0 })
+    });
+    return squads
+  }
+
+  // Whose phone runs the auction: the host's, or the next coach's if the host is
+  // away. The others stand by and step in if it goes quiet.
+  function runners(hostTeam, humans, isAway) {
+    const all = [hostTeam, ...mt].filter((t, i, l) => humans.includes(t) && l.indexOf(t) === i);
+    return [...all.filter(t => !isAway(t)), ...all.filter(isAway)]
+  }
+  const STANDBY_MS = 6e3; // how long each stand-by phone waits before stepping in
   // === END AUCTION RULES ===
 
-  // Phones' clocks disagree, so the countdown runs on the server's.
-  let clockOffset = 0;
-  const srvNow = () => Date.now() + clockOffset;
 
   // Redraws itself; the rest of the auction screen does not need to.
   function AuctionClock({
@@ -863,7 +925,20 @@ Error generating stack: `+e.message+`
       })]
     })
   }
+  // Recent trouble on this phone, kept only here until the player sends it.
+  const BUILD_ID = "2026-12-28-A · auction runs without the host", trouble = [], where = { code: null, screen: "start" };
+  const noteTrouble = x => {
+    trouble.push(new Date().toISOString().slice(11, 19) + " " + String(x && x.message || x).slice(0, 200)), trouble.length > 8 && trouble.shift()
+  };
+  window.addEventListener("error", ev => noteTrouble(ev.message));
+  window.addEventListener("unhandledrejection", ev => noteTrouble(ev.reason));
+  window.addEventListener("lcb:writeError", ev => noteTrouble(ev.detail && ev.detail.message));
+  const reportLink = () => "https://wa.me/?text=" + encodeURIComponent(["League Cricket Boss problem report", "What happened: ", "", "BUILD " + BUILD_ID, `Game ${where.code || "none"}, screen: ${where.screen}`, navigator.onLine ? "Online" : "Offline", navigator.userAgent, ...trouble.length ? ["Recent errors (UTC):", ...trouble] : ["No errors recorded"]].join("\n"));
+
   var ho = class extends R.Component {
+    componentDidCatch(l) {
+      noteTrouble(l), this.forceUpdate()
+    }
     constructor(l) {
       super(l), this.state = {
         err: null
@@ -917,6 +992,15 @@ Error generating stack: `+e.message+`
             },
             children: String(this.state.err?.message || this.state.err)
           })]
+        }), (0, f.jsx)("div", {
+          style: { fontSize: 13, color: d.soft, marginTop: 10 },
+          children: "Your game is saved. Reload to carry on."
+        }), (0, f.jsx)("a", {
+          href: reportLink(),
+          target: "_blank",
+          rel: "noopener noreferrer",
+          style: { color: d.gold, fontSize: 14, marginTop: 14, display: "block" },
+          children: "Send a report on WhatsApp"
         }), (0, f.jsx)("button", {
           onClick: () => location.reload(),
           style: {
@@ -1435,6 +1519,8 @@ Error generating stack: `+e.message+`
       u = a?.players || {},
       i = a?.teams || {},
       o = (a?.meta || {}).hostUid === l,
+      hostTeam = u[a?.meta?.hostUid]?.teamId,
+      hostAway = !o && !!hostTeam && (a?.presence || {})[hostTeam] !== "ONLINE",
       h = u[l],
       g = Object.values(u),
       p = g.filter(A => A.ready).length,
@@ -1477,9 +1563,7 @@ Error generating stack: `+e.message+`
     async function O() {
       try {
         setDbgErr("");
-        await yt(`sessions/${t}/meta`, {
-          status: "auction"
-        })
+        await Kn(`sessions/${t}/meta/status`).transaction(q => q && q !== "lobby" ? void 0 : q && "auction")
       } catch (err) {
         setDbgErr("Start game failed: " + (err && err.message ? err.message : String(err)))
       }
@@ -1683,20 +1767,20 @@ Error generating stack: `+e.message+`
           style: B.btn(`linear-gradient(135deg,${d.green},#059669)`, "#fff"),
           onClick: () => m(!0),
           children: "\u2713 I'm Ready"
-        }), o && (0, f.jsx)("button", {
+        }), (o || hostAway && r) && (0, f.jsx)("button", {
           style: {
             ...B.btn(`linear-gradient(135deg,${d.gold},#B87B10)`, "#000", r ? 1 : .5)
           },
           onClick: O,
           children: r ? `\u{1F680} Start (${g.length} human \xB7 ${10-g.length} AI)` : `Waiting for ${g.length-p} more\u2026`
-        }), !o && r && (0, f.jsx)("div", {
+        }), !o && (r || hostAway) && (0, f.jsx)("div", {
           style: {
             textAlign: "center",
             fontSize: 13,
             color: d.gold,
             marginTop: 4
           },
-          children: "Waiting for host to start\u2026"
+          children: hostAway ? r ? "The host is away. You can start the game." : "The host is away. Anyone can start once everyone is ready." : "Waiting for host to start\u2026"
         })]
       })]
     }) : (0, f.jsx)("div", {
@@ -1718,12 +1802,11 @@ Error generating stack: `+e.message+`
     players: e
   }) {
     let n = Nt(`sessions/${t}/auction`, [t]),
-      u = Nt(`sessions/${t}/squads`, [t]),
       met = Nt(`sessions/${t}/meta`, [t]),
       presence = Nt(`sessions/${t}/presence`, [t]),
       closing = (0, R.useRef)(!1),
+      restRef = (0, R.useRef)(!1),
       [retry, setRetry] = (0, R.useState)(0),
-      [seasonWriteState, setSeasonWriteState] = (0, R.useState)("not attempted"),
       [seasonConfirmed, setSeasonConfirmed] = (0, R.useState)(!1),
       [i, c] = (0, R.useState)(""),
       [autoLot, h] = (0, R.useState)(null),
@@ -1732,19 +1815,22 @@ Error generating stack: `+e.message+`
       [r, m] = (0, R.useState)(!1),
       O = (0, R.useRef)(null),
       A = (0, R.useRef)(!1),
-      x = (0, R.useRef)(!1),
       y = new Set(Object.values(e).map(_ => _.teamId)),
-      s = u || Object.fromEntries(mt.map(_ => [_, {
-        players: [],
-        purse: Za
-      }])),
+      s = squadsFrom(n || {}),
       v = s[a] || {
         players: [],
         purse: Za
       },
-      M = met?.hostUid === l,
       humans = [...y].filter(Boolean),
-      isAway = T => T !== a && !!presence && presence[T] !== "ONLINE";
+      ai = mt.filter(T => !y.has(T)),
+      isAway = T => T !== a && !!presence && presence[T] !== "ONLINE",
+      hostTeam = Object.values(e).find(w => w.uid === met?.hostUid)?.teamId,
+      rank = Math.max(0, runners(hostTeam, humans, isAway).indexOf(a)),
+      M = rank === 0, // this phone runs the auction
+      awayAt = (0, R.useRef)({}); // when each coach was seen to drop out
+    humans.forEach(T => {
+      isAway(T) ? awayAt.current[T] = awayAt.current[T] || srvNow() : delete awayAt.current[T]
+    });
     (0, R.useEffect)(() => {
       const ref = Kn(".info/serverTimeOffset"),
         cb = ref.on("value", x => {
@@ -1762,9 +1848,9 @@ Error generating stack: `+e.message+`
         let K = n.bid || _.baseP,
           w = Ct(K + Ka(K)),
           Tl = parseFloat(O.current),
-          zt = v.purse || Za;
+          zt = purseOf(v);
         isNaN(Tl) || w > Tl || n.bidder === a || (w <= zt ? yo(`sessions/${t}/auction`, ct => {
-          if (!ct || ct.bidder === a || ct.idx !== n.idx || ct.closing === ct.idx) return;
+          if (!ct || ct.bidder === a || ct.idx !== n.idx) return;
           let Tt = Ct((ct.bid || _.baseP) + Ka(ct.bid || _.baseP));
           if (!(Tt > zt || Tt > Tl)) return {
             ...ct,
@@ -1778,124 +1864,73 @@ Error generating stack: `+e.message+`
           }
         }) : (h(null), p("Purse limit \u2014 auto-bid off")))
       }, [n?.bid, n?.bidder, o]), (0, R.useEffect)(() => {
-        if (!n || !M) return;
-        let _ = n.pool?.[n.idx];
-        if (!_) return;
-        let K = n.bid || _.baseP,
-          w = Ct(K + Ka(K));
-        mt.filter(zt => !y.has(zt)).forEach(async (zt, ct) => {
-          if (n.bidder === zt) return;
-          let Tt = s[zt] || {
-              purse: Za,
-              players: []
-            },
-            El = aiMax(zt, _, Tt);
-          if (w > El || w > Tt.purse) return;
-          await new Promise(dl => setTimeout(dl, 800 + ct * 400 + Math.random() * 600));
-          let Ge = await vo(`sessions/${t}/auction`);
-          if (!Ge || Ge.bidder === zt || Ge.idx !== n.idx) return;
-          let po = Ct((Ge.bid || _.baseP) + Ka(Ge.bid || _.baseP));
-          po > El || po > Tt.purse || await yo(`sessions/${t}/auction`, dl => {
-            if (!dl || dl.bidder === zt || dl.idx !== n.idx || dl.closing === dl.idx) return;
-            let Ei = Ct((dl.bid || _.baseP) + Ka(dl.bid || _.baseP));
-            if (!(Ei > El || Ei > Tt.purse)) return {
-              ...dl,
-              bid: Ei,
-              bidder: zt,
-              bidAt: srvNow()
-            }
-          })
-        })
-      }, [n?.bid, n?.idx]), (0, R.useEffect)(() => {
-        if (!M || n || A.current) return;
-        A.current = !0;
-        let _ = Em(),
-          K = Om(new Set(Object.values(e).map(z => z.teamId)));
-        yt(`sessions/${t}`, {
-          auction: {
-            idx: 0,
-            bid: _[0]?.baseP,
-            bidder: null,
-            bidAt: srvNow(),
-            pool: _,
-            log: [],
-            done: !1
-          },
-          squads: Object.fromEntries(mt.map(w => [w, {
-            players: [],
-            purse: Za
-          }])),
-          fixtures: Object.fromEntries(K.map(w => [w.id, w]))
-        })
-      }, [n, M]), (0, R.useEffect)(() => {
-        !M || !r || !n || n.done || x.current || (x.current = !0, (async () => {
-          for (; closing.current;) await new Promise(El => setTimeout(El, 50));
-          let _ = await vo(`sessions/${t}/auction`);
-          for (; _ && !_.done && r;) {
-            let K = _.pool || [],
-              w = K[_.idx];
-            if (!w) break;
-            let squadsNow = await vo(`sessions/${t}/squads`) || {};
-            // Never hand a player to a coach who passed on them.
-            let free = mt.filter(cand => !(_.passed || {})[cand]);
-            let affordable = free.filter(cand => purseOf(squadsNow[cand]) >= w.baseP);
-            let pool2 = affordable.length ? affordable : free.length ? free : mt;
-            let zt = _.bidder || [...pool2].sort((a, b) => ((squadsNow[a]?.players || []).length) - ((squadsNow[b]?.players || []).length) || Math.random() - .5)[0];
-            let Tt = squadsNow[zt] || {
-              players: [],
-              purse: Za
-            };
-            let ct = Math.min(_.bidder ? _.bid : w.baseP, Tt.purse || 0);
-            await yt(`sessions/${t}/squads/${zt}`, {
-              players: [...Tt.players || [], {
-                ...w,
-                paid: ct
-              }],
-              purse: Ct((Tt.purse || 0) - ct)
-            });
-            let Aa = [..._.log || [], {
-                name: w.name,
-                team: zt,
-                price: ct
-              }],
-              Jl = (_.idx || 0) + 1;
-            await yt(`sessions/${t}/auction`, {
-              idx: Jl,
-              bid: K[Jl]?.baseP || null,
+        // One interested computer team at a time makes the next bid.
+        const p1 = n && !n.done && n.pool?.[n.idx];
+        if (!p1) return;
+        const keen = aiKeen(n, p1, ai, s);
+        if (!keen.length) return;
+        const T = keen[Math.floor(Math.random() * keen.length)];
+        const id = setTimeout(() => yo(`sessions/${t}/auction`, ct => {
+          if (!ct) return ct;
+          if (ct.idx !== n.idx || !aiKeen(ct, p1, [T], squadsFrom(ct)).length) return;
+          return {
+            ...ct,
+            bid: nextBid(ct, p1),
+            bidder: T,
+            bidAt: srvNow()
+          }
+        }), 450 + Math.random() * 550 + rank * STANDBY_MS);
+        return () => clearTimeout(id)
+      }, [n?.bid, n?.bidder, n?.idx, rank]), (0, R.useEffect)(() => {
+        // Sets up the auction. Only ever fills an empty slot, so a phone that is
+        // still loading cannot wipe an auction that is under way.
+        if (n || A.current) return;
+        const id = setTimeout(async () => {
+          A.current = !0;
+          try {
+            const pool = Em(),
+              fixtures = Object.fromEntries(Om(y).map(w => [w.id, w]));
+            await Kn(`sessions/${t}/fixtures`).transaction(ct => ct ? void 0 : fixtures, void 0, !1);
+            await Kn(`sessions/${t}/auction`).transaction(ct => ct ? void 0 : {
+              idx: 0,
+              bid: pool[0].baseP,
               bidder: null,
               bidAt: srvNow(),
-              passed: null,
-              closing: null,
-              log: Aa
-            }), _ = await vo(`sessions/${t}/auction`), await new Promise(El => setTimeout(El, 40))
-          }
-          x.current = !1, m(!1)
-        })())
-      }, [r]), (0, R.useEffect)(() => {
-        // The hammer. Runs on the host's phone.
-        if (!n || !M || n.done || r || closing.current || !u) return;
-        const p1 = n.pool?.[n.idx];
-        const st = p1 ? n.closing === n.idx ? { wait: 0, settle: !1 } : lotState(n, p1, humans, s, isAway, srvNow()) : { wait: 0 };
-        const id = setTimeout(async () => {
-          closing.current = !0;
-          try {
-            p1 ? await sell(n, p1, st.settle) : n.pool && await finish()
+              pool,
+              done: !1
+            }, void 0, !1)
           } catch (err) {
             report(err), setTimeout(() => setRetry(x => x + 1), 3e3)
           }
-          closing.current = !1, setRetry(x => x + 1)
-        }, st.wait);
+          A.current = !1
+        }, 300 + rank * STANDBY_MS);
         return () => clearTimeout(id)
-      }, [n, u, presence, r, M, retry]), (0, R.useEffect)(() => {
-        if (!n?.done || !M) return;
-        setSeasonWriteState("attempting\u2026");
-        ytStrict(`sessions/${t}/meta`, {
-          status: "season"
-        }).then(() => {
-          setSeasonWriteState("write succeeded");
-          setSeasonConfirmed(!0)
-        }).catch(err => setSeasonWriteState("write FAILED: " + (err && err.message ? err.message : String(err))))
-      }, [n?.done, M]), !n) return (0, f.jsxs)("div", {
+      }, [n, rank, retry]), (0, R.useEffect)(() => {
+        // The hammer. Every phone keeps one ready; the first to act wins and the
+        // others find the player already sold.
+        if (!n || n.done || closing.current) return;
+        const p1 = n.pool?.[n.idx],
+          st = p1 ? lotState(n, p1, humans, s, isAway, srvNow(), T => awayAt.current[T] || 0) : { wait: 0 };
+        const id = setTimeout(async () => {
+          closing.current = !0;
+          let pause = 0;
+          try {
+            p1 ? await sell(n, p1, st.settle) : n.pool && await finish()
+          } catch (err) {
+            report(err), pause = 3e3
+          }
+          setTimeout(() => {
+            closing.current = !1, setRetry(x => x + 1)
+          }, pause)
+        }, st.wait + rank * STANDBY_MS);
+        return () => clearTimeout(id)
+      }, [n, presence, rank, retry]), (0, R.useEffect)(() => {
+        // Any phone may open the season, once.
+        n?.done && Kn(`sessions/${t}/meta/status`).transaction(ct => ct && ct !== "auction" ? void 0 : ct && "season")
+          .then(() => setSeasonConfirmed(!0)).catch(err => {
+            report(err), setTimeout(() => setRetry(x => x + 1), 3e3)
+          })
+      }, [n?.done, retry]), !n) return (0, f.jsxs)("div", {
       style: {
         ...B.app,
         padding: 24,
@@ -1955,61 +1990,38 @@ Error generating stack: `+e.message+`
     // Every player has been offered. The unsold ones go to the computer teams,
     // short squads are topped up, and the season starts. Safe to run again.
     async function finish() {
-      const auc = (await Kn(`sessions/${t}/auction`).get()).val(),
-        squads = (await Kn(`sessions/${t}/squads`).get()).val() || {},
-        left = unsold(auc),
-        share = shareOut(left, mt.filter(T => !y.has(T)), squads);
-      if (share.log.length) {
-        const up = {
-          "auction/log": [...auc.log || [], ...share.log]
-        };
-        Object.keys(share.squads).forEach(T => up[`squads/${T}`] = share.squads[T]);
-        await ytStrict(`sessions/${t}`, up)
-      }
-      await ensureMinSquads(t, mt, y);
-      await ytStrict(`sessions/${t}/auction`, {
-        done: !0
-      })
-    }
-    // Step 1 locks the player, so a late bid cannot slip in. Step 2 moves the
-    // player, the money and the auction on in one all-or-nothing save.
-    async function sell(lot, p1, settle) {
-      const ai = mt.filter(T => !y.has(T)),
-        res = await Kn(`sessions/${t}/auction`).transaction(ct => {
+      const res = await Kn(`sessions/${t}/auction`).transaction(ct => {
           if (!ct) return ct;
-          if (ct.done || ct.idx !== lot.idx || (ct.bidder || null) !== (lot.bidder || null) || ct.bid !== lot.bid) return;
+          if (ct.done || ct.idx < ct.pool.length) return;
           return {
             ...ct,
-            ...settle && ct.closing !== ct.idx ? settleAI(ct, p1, ai, s) : {},
-            closing: ct.idx
+            log: [...Object.values(ct.log || []), ...shareOut(unsold(ct), ai, squadsFrom(ct)).log]
           }
-        });
-      if (!res.committed || !res.snapshot.val()) return;
-      const ct = res.snapshot.val(),
-        next = lot.idx + 1,
-        up = {
-          "auction/idx": next,
-          "auction/bid": ct.pool[next]?.baseP || null,
-          "auction/bidder": null,
-          "auction/bidAt": srvNow(),
-          "auction/passed": null,
-          "auction/closing": null
-        };
-      if (ct.bidder) {
-        const q = (await Kn(`sessions/${t}/squads/${ct.bidder}`).get()).val() || {};
-        up[`squads/${ct.bidder}`] = {
-          players: [...q.players || [], {
-            ...p1,
-            paid: ct.bid
-          }],
-          purse: Ct(purseOf(q) - ct.bid)
-        }, up["auction/log"] = [...ct.log || [], {
-          name: p1.name,
-          team: ct.bidder,
-          price: ct.bid
-        }]
+        }),
+        ct = res.committed && res.snapshot.val();
+      ct && await ytStrict(`sessions/${t}`, {
+        squads: withReserves(squadsFrom(ct)),
+        "auction/done": !0
+      })
+    }
+    // One all-or-nothing save. If a bid arrived or another phone got there first,
+    // nothing happens.
+    async function sell(lot, p1, settle) {
+      await Kn(`sessions/${t}/auction`).transaction(ct => {
+        if (!ct) return ct;
+        if (ct.done || ct.idx !== lot.idx || (ct.bidder || null) !== (lot.bidder || null) || ct.bid !== lot.bid) return;
+        return sellLot(ct, p1, settle, ai)
+      })
+    }
+    async function autoComplete() {
+      if (restRef.current) return;
+      restRef.current = !0, m(!0);
+      try {
+        await Kn(`sessions/${t}/auction`).transaction(ct => ct ? ct.done || ct.idx >= ct.pool.length ? void 0 : completeRest(ct) : ct)
+      } catch (err) {
+        report(err)
       }
-      await ytStrict(`sessions/${t}`, up)
+      restRef.current = !1, m(!1)
     }
     let z = n.pool || [],
       S = z[n.idx];
@@ -2037,7 +2049,7 @@ Error generating stack: `+e.message+`
         let {
           committed: _
         } = await yo(`sessions/${t}/auction`, K => {
-          if (!K || K.bidder === a || K.idx !== n.idx || K.closing === K.idx) return;
+          if (!K || K.bidder === a || K.idx !== n.idx) return;
           let w = Ct((K.bid || S.baseP) + Ka(K.bid || S.baseP));
           if (!(w > v.purse)) return {
             ...K,
@@ -2062,7 +2074,7 @@ Error generating stack: `+e.message+`
         committed: _
       } = await yo(`sessions/${t}/auction`, K => {
         if (!K) return K;
-        if (K.idx !== n.idx || K.bidder === a || K.closing === K.idx) return;
+        if (K.idx !== n.idx || K.bidder === a) return;
         return {
           ...K,
           passed: {
@@ -2258,6 +2270,14 @@ Error generating stack: `+e.message+`
             },
             children: passed ? "\u2713 Passed" : "Pass"
           })]
+        }), hostTeam && hostTeam !== a && isAway(hostTeam) && (0, f.jsx)("div", {
+          style: {
+            fontSize: 12,
+            color: d.soft,
+            textAlign: "center",
+            marginBottom: 12
+          },
+          children: `${who(hostTeam)} is away. The auction carries on without them.`
         }), status && (0, f.jsx)("div", {
           style: {
             fontSize: 13,
@@ -2275,14 +2295,14 @@ Error generating stack: `+e.message+`
           },
           children: `${over} unsold ${over === 1 ? "player" : "players"} so far. The computer teams get them at the end.`
         }), M && (0, f.jsx)("button", {
-          onClick: () => m(!0),
+          onClick: autoComplete,
           disabled: r,
           style: {
             ...B.btn(r ? d.faint : `linear-gradient(135deg,${d.purple},#6B21A8)`, "#fff", r ? .6 : 1),
             fontSize: 13,
             marginBottom: 12
           },
-          children: r ? `\u23E9 Auto-completing\u2026 (${(n.idx||0)+1}/${z.length})` : "\u23E9 Auto-Complete Rest of Auction"
+          children: r ? "\u23E9 Auto-completing\u2026" : "\u23E9 Auto-Complete Rest of Auction"
         }), (0, f.jsxs)("div", {
           style: {
             ...B.card,
@@ -4774,36 +4794,8 @@ Error generating stack: `+e.message+`
   function ExitBar({ code, onExit }) {
     return H("div", { style: { maxWidth: 480, margin: "0 auto", height: 32, padding: "0 14px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 11, color: d.muted, background: d.bg } },
       H("span", null, "Game ", H("b", { style: { color: d.soft, letterSpacing: 1 } }, code)),
+      H("a", { href: reportLink(), onClick: e => { e.currentTarget.href = reportLink() }, target: "_blank", rel: "noopener noreferrer", style: { marginLeft: "auto", marginRight: 14, color: d.soft, fontSize: 11 } }, "Report a problem"),
       H("button", { onClick: () => window.confirm("Leave this game? It is saved \u2014 you can come back from the main screen.") && onExit(), style: { background: "none", border: `1px solid ${d.border}`, borderRadius: 8, color: d.soft, fontSize: 11, padding: "4px 10px", fontFamily: "inherit" } }, "Exit game"))
-  }
-  async function ensureMinSquads(code, teamIds, humanSet) {
-    const squads = await vo(`sessions/${code}/squads`) || {};
-    for (const tid of teamIds) {
-      const cur = squads[tid] || {
-        players: [],
-        purse: 120
-      };
-      let players = [...(cur.players || [])];
-      let n = 1;
-      while (players.length < 18) {
-        players.push({
-          name: `${tid} Reserve ${n}`,
-          role: "AR",
-          bat: 55,
-          bowl: 55,
-          form: 1,
-          price: .5,
-          paid: 0
-        });
-        n++
-      }
-      if (players.length !== (cur.players || []).length) {
-        await yt(`sessions/${code}/squads/${tid}`, {
-          players,
-          purse: cur.purse != null ? cur.purse : 120
-        })
-      }
-    }
   }
 
   function ballCommentary(r, batterName, bowlerName, ballIndex) {
@@ -5399,6 +5391,19 @@ Error generating stack: `+e.message+`
         typeof window < "u" && window.removeEventListener("lcb:writeError", on)
       }
     }, []);
+    const [cut, setCut] = (0, R.useState)(!1);
+    (0, R.useEffect)(() => {
+      if (!n) return;
+      let id = null;
+      const ref = Kn(".info/connected"),
+        cb = ref.on("value", q => {
+          clearTimeout(id), q.val() ? setCut(!1) : id = setTimeout(() => setCut(!0), 3e3)
+        });
+      return () => {
+        clearTimeout(id), setCut(!1), ref.off("value", cb)
+      }
+    }, [n]);
+    where.code = n, where.screen = t;
     let x = m || {},
       s = i || a && x[a]?.teamId || null;
     Am(n, a, s);
@@ -5426,6 +5431,13 @@ Error generating stack: `+e.message+`
           fontSize: 13, textAlign: "center", cursor: "pointer"
         },
         children: "\u26A0 " + ne + " (tap to dismiss)"
+      }), cut && !ne && (0, f.jsx)("div", {
+        style: {
+          position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 9998,
+          background: d.gold, color: "#000", padding: "10px 16px",
+          fontSize: 13, fontWeight: 700, textAlign: "center"
+        },
+        children: "No connection. Reconnecting\u2026 Your game is saved."
       }), n && t !== "splash" && !w && (0, f.jsx)(ExitBar, {
         code: n,
         onExit: exitGame
@@ -5507,7 +5519,7 @@ Error generating stack: `+e.message+`
           fontSize: 10,
           letterSpacing: 1
         },
-        children: "BUILD 2026-12-27-E · auto-bid is for one player only"
+        children: "BUILD " + BUILD_ID
       }), o === "connecting" && (0, f.jsx)("div", {
         style: {
           color: d.muted,
