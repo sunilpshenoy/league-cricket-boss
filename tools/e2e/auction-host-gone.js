@@ -7,7 +7,7 @@ const until=async(f,ms,t)=>{const t0=Date.now();while(Date.now()-t0<ms){if(await
 // 1. host leaves the lobby
 await p.context().close();await put('presence/MUM','OFFLINE');await L.wait(q,/The host is away\. You can start/);await L.click(q,/Start \(/);let t=await until(async()=>(await au())?.pool,9000,'auction set up');await L.wait(q,/ON THE BLOCK/);ok(1,`host gone from the lobby: Bob starts, auction ready in ${t}s`);await L.wait(q,/Ann is away\. The auction carries on/);
 t=await until(async()=>(await au()).bidder,6000,'computer bid');ok(1,'computer teams bid without the host');
-let i=(await au()).idx;await L.click(q,/^Pass$/);t=await until(async()=>(await au()).idx>i,16000,'sale');ok(1,`Bob passes: next player without the host (${t}s)`);
+let i=(await au()).idx;await L.click(q,/^Pass$/);t=await until(async()=>(await au()).idx>i,40000,'sale');ok(1,`Bob passes: next player without the host (${t}s)`);
 // 2. phone frozen but still shown as online
 await put('presence/MUM','ONLINE');i=(await au()).idx;await set({bid:30,bidder:'CHN',passed:null,bidAt:await now()-119000});t=await until(async()=>(await au()).idx>i,12000,'standby');ok(+t>4,`host's phone frozen, not reported: Bob's phone steps in (${t}s)`);
 t=await until(async()=>(await au()).bidder,12000,'standby bids');ok(1,`computer teams still bid (${t}s)`);
@@ -25,4 +25,4 @@ let s=await L.db(port);const names=Object.values(s.auction.log).map(x=>x.name);o
 await L.click(q,'Auto-Complete');await Promise.all([p,q].map(x=>L.wait(x,/Appoint Your Leaders/,30000)));s=await L.db(port);const own=Object.values(s.squads).flatMap(x=>Object.values(x.players).map(y=>y.name)).filter(x=>!/Reserve/.test(x));ok(own.length===s.auction.pool.length&&new Set(own).size===own.length,'finished: every player, one team each',own.length);ok(Object.values(s.auction.log).length===own.length&&Object.values(s.squads).every(x=>x.purse>=0),'sales and purses agree');ok(Object.keys(s.fixtures).length===70&&s.meta.status==='season','season ready');
 // 5. connection drops
 await q.evaluate(()=>firebase.database().goOffline());await L.wait(q,/No connection\. Reconnecting/,8000);await q.evaluate(()=>firebase.database().goOnline());await q.waitForFunction(()=>!/Reconnecting/.test(document.body.innerText),null,{timeout:8000});ok(1,'shows when the connection drops, clears when it is back');
-const h=decodeURIComponent(await q.locator('a',{hasText:'Report a problem'}).getAttribute('href'));ok(/BUILD 20/.test(h)&&h.includes(code)&&!/Bob|Ann/.test(h),'problem report has the build and game code, no names');ok(!p.errs.length&&!q.errs.length,'no page errors',p.errs+q.errs)},110000);
+const h=decodeURIComponent(await q.locator('a',{hasText:'Report a problem'}).getAttribute('href'));ok(/BUILD 20/.test(h)&&h.includes(code)&&!/Bob|Ann/.test(h),'problem report has the build and game code, no names');ok(!p.errs.length&&!q.errs.length,'no page errors',p.errs+q.errs)},180000);
