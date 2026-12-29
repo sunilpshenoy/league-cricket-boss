@@ -37,7 +37,7 @@
   }
   function autoSide(squad, injured) {
     const p = ENG.pickXI(squad, injured);
-    return ENG.buildSide(squad, p.order, p.impact)
+    return ENG.buildSide(squad, p.order)
   }
   // Everything one finished match changes, as a single all-or-nothing save.
   function resultUpdate(m, played) {
@@ -116,19 +116,19 @@
       stop.current = end; svg.current._end = end
     });
     R.useEffect(() => () => { svg.current && svg.current._end && svg.current._end() }, []);
-    const h = held.inn2 || !m.inn2 ? held : m, inn = ENG.curInn(h), log = inn.log || [], left = 120 - ENG.balls(inn), t = ENG.total(inn), bat = h.battingTeam, bowl = h.bowlingTeam;
-    const fig = n => { const s = (inn.bat || {})[n] || {}; return `${s.r || 0}(${s.b || 0})` };
+    const h = held.inn2 || !m.inn2 ? held : m, inn = ENG.curInn(h), log = inn.log || [], left = ENG.ballsLeft(h, inn), t = ENG.total(inn), bat = h.battingTeam, bowl = h.bowlingTeam;
+    const fig = n => { const s = (inn.bat || {})[n] || {}; return `${s.r || 0}(${s.b || 0}${h.ov ? "/" + ENG.FACES : ""})` };
     const bw = m.bowlerChoice, bf = (inn.bowl || {})[bw] || {}, st = ENG.striker(h), ns = ENG.nonStriker(h), lb = inn.lastBall;
     const art = R.useMemo(() => ({ __html: groundArt(bat, bowl) }), [bat, bowl]);
     const cell = (label, name, sub) => H("div", null, H("small", null, label), H("b", null, name || "\u2014"), H("span", null, sub));
     return H("div", null,
       H("div", { className: "lk-bug" }, H("div", { className: "t lk-d", style: { background: Q[bat].dark } }, bat),
-        H("div", { className: "s" }, H("small", null, `${h.inn2 ? "2ND" : "1ST"} INNINGS \u00b7 ${Q[bat].name.toUpperCase()} BATTING`), lk("div", "lk-d", `${t}/${ENG.wkts(inn)}`, H("em", null, ` (${ENG.oversText(inn)} ov)`))),
+        H("div", { className: "s" }, H("small", null, `${h.inn2 ? "2ND" : "1ST"} INNINGS \u00b7 ${Q[bat].name.toUpperCase()} BATTING`), lk("div", "lk-d", `${t}/${ENG.wkts(inn)}`, H("em", null, ` (${ENG.oversText(inn)}${h.ov ? "/" + h.ov : ""} ov)`))),
         h.target ? H("div", { className: "n" }, H("small", null, "Need"), H("b", { className: "lk-d" }, Math.max(0, h.target - t)), H("small", null, `off ${left}`)) : null),
       lk("div", "lk-trio", cell("STRIKER", st, fig(st)), cell("NON-STRIKER", ns, fig(ns)), cell("BOWLER", bw, bw ? `${bf.w || 0}/${bf.r || 0}` : "")),
       H("svg", { ref: svg, className: "lk-ground" + (small ? " small" : ""), viewBox: "-14 -16 388 312", "aria-hidden": true, dangerouslySetInnerHTML: art }),
       lk("div", "lk-over", ...[0, 1, 2, 3, 4, 5].map(i => H("i", { key: i, className: "lk-d " + (log[i] ? { W: "w", 4: "f", 6: "s" }[log[i].r] || "r" : "") }, log[i] ? log[i].r : ""))),
-      H("div", { className: "lk-line", "aria-live": "polite" }, lb ? ballCommentary(lb.r, lb.bat, lb.bowl, ENG.balls(inn)) : `${Q[bat].name} are ready to bat.`))
+      H("div", { className: "lk-line", "aria-live": "polite" }, lb ? ballCommentary(lb.r, lb.bat, lb.bowl, ENG.balls(inn)) + (lb.ret ? ` ${lb.bat} has faced ${ENG.FACES} balls and retires.` : "") : `${Q[bat].name} are ready to bat.`))
   }
 
   function Scorecard({ m }) {
@@ -137,7 +137,7 @@
       const line = (k, a, b, c) => H("div", { key: k, style: { display: "flex", fontSize: 12, padding: "3px 0", color: c || d.soft } }, H("span", { style: { flex: 1 } }, a), H("span", { style: { fontWeight: 700 } }, b));
       return H("div", { key: team, style: { ...B.card, textAlign: "left" } },
         H("div", { style: { display: "flex", justifyContent: "space-between", fontWeight: 800, marginBottom: 6 } }, H("span", null, Q[team].name), H("span", { style: { color: d.gold } }, `${ENG.total(inn)}/${ENG.wkts(inn)} (${ENG.oversText(inn)})`)),
-        ...bt.sort((x, y) => y[1].r - x[1].r).slice(0, 4).map(([n, s]) => line(n, n, `${s.r}${s.out ? "" : "*"} (${s.b})`)),
+        ...bt.sort((x, y) => y[1].r - x[1].r).slice(0, 4).map(([n, s]) => line(n, n, `${s.r}${s.out ? "" : s.ret ? " ret" : "*"} (${s.b})`)),
         H("div", { style: { borderTop: `1px solid ${d.border}`, margin: "6px 0" } }),
         ...bw.sort((x, y) => y[1].w - x[1].w || x[1].r - y[1].r).slice(0, 3).map(([n, s]) => line("b" + n, n, `${s.w}/${s.r} (${Math.floor(s.b / 6)}.${s.b % 6})`, d.muted)))
     };
@@ -232,9 +232,9 @@
     }
     if (!(m.sides && m.sides[myTeamId]) && !flags(m)[myTeamId]) return lastXI.ok ? H(PreMatchOrder, {
       key: id, squad: squad(myTeamId), injured: injured(myTeamId), last: lastXI.v, ground: TEAM_GROUND[m.home],
-      onSave: async (order, impact) => {
-        await change(x => { x.sides = { ...x.sides, [myTeamId]: ENG.buildSide(squad(myTeamId), order, impact, ((lead.v || {})[myTeamId] || {}).captain) }; settle(x); return true });
-        Kn(`sessions/${code}/lastXI/${myTeamId}`).set({ order, impact }).catch(report)
+      onSave: async order => {
+        await change(x => { x.sides = { ...x.sides, [myTeamId]: ENG.buildSide(squad(myTeamId), order, ((lead.v || {})[myTeamId] || {}).captain) }; settle(x); return true });
+        Kn(`sessions/${code}/lastXI/${myTeamId}`).set({ order }).catch(report)
       }
     }) : page("Loading\u2026");
     const oppName = oppHuman ? Object.values(players).find(p => p.teamId === opp).name : Q[opp].name;
@@ -252,9 +252,9 @@
       lk("div", "lk-ask", "Choose your shot for this ball"),
       H(ShotTiles, { shots: ENG.shots(), onPick: k => { LOOK.SND.tap(); decide("battingDecision", k) } }), quick);
     else if (!batting && !m.bowlerChoice) {
-      const done = ENG.curInn(m).bowlerOvers || {};
-      ask = H("div", null, lk("div", "lk-ask", `Pick bowler \u2014 over ${ENG.curInn(m).overs + 1}`),
-        ...ENG.bowlers(m).sort((x, y) => y.bowl - x.bowl).map(p => opt(p.name, () => decide("bowlerChoice", p.name), `${p.name}${p.name === m.sides[myTeamId].captain ? " (C)" : ""}`, `BWL ${p.bowl} \u00b7 ${done[p.name] || 0}/4 overs`)), quick)
+      ask = H("div", null, lk("div", "lk-ask", `Pick bowler \u2014 over ${ENG.curInn(m).overs + 1}${m.ov ? ` of ${m.ov}` : ""}`),
+        m.ov ? lk("div", "lk-note", "Anyone can bowl. Two players can bowl 2 overs, the rest 1 each.") : null,
+        ...ENG.bowlers(m).sort((x, y) => y.bowl - x.bowl).map(p => opt(p.name, () => decide("bowlerChoice", p.name), `${p.name}${p.name === m.sides[myTeamId].captain ? " (C)" : ""}`, `BWL ${p.bowl} \u00b7 ${(n => `${n} over${n === 1 ? "" : "s"} left`)(ENG.oversLeft(m, p.name))}`)), quick)
     } else if (!batting && !m.bowlerDelivery) {
       const b = ENG.sideNow(m, myTeamId).find(p => p.name === m.bowlerChoice) || { bowl: 60 };
       ask = H("div", null, lk("div", "lk-ask", "Choose this ball\u2019s delivery"),

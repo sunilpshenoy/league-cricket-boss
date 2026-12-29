@@ -1336,7 +1336,7 @@ Error generating stack: `+e.message+`
     })
   }
   // Recent trouble on this phone, kept only here until the player sends it.
-  const BUILD_ID = "2026-12-28-E · 2027 players", trouble = [], where = { code: null, screen: "start" };
+  const BUILD_ID = "2026-12-29-A · 7 overs", trouble = [], where = { code: null, screen: "start" };
   const noteTrouble = x => {
     trouble.push(new Date().toISOString().slice(11, 19) + " " + String(x && x.message || x).slice(0, 200)), trouble.length > 8 && trouble.shift()
   };
@@ -3737,18 +3737,16 @@ Error generating stack: `+e.message+`
     const okNow = n => squad.some(p => p.name === n) && !injured[n];
     const kept = ((last && last.order) || []).filter(okNow);
     const [order, setOrder] = R.useState(kept);
-    const [impact, setImpact] = R.useState(last && last.impact && okNow(last.impact) && !kept.includes(last.impact) ? last.impact : null);
     const [saving, setSaving] = R.useState(!1);
     const XI_SIZE = 11;
 
     function autoPick() {
       const a = ENG.pickXI(squad, injured);
-      setOrder(a.order), setImpact(a.impact)
+      setOrder(a.order)
     }
 
     function toggleOrder(name) {
       if (injured[name]) return;
-      if (impact === name) setImpact(null);
       setOrder(o => {
         if (o.includes(name)) return o.filter(x => x !== name);
         if (o.length >= XI_SIZE) return o;
@@ -3758,11 +3756,10 @@ Error generating stack: `+e.message+`
     async function submit() {
       if (order.length !== XI_SIZE) return;
       setSaving(!0);
-      await onSave(order, impact || null);
+      await onSave(order);
       setSaving(!1)
     }
     const pitch = ground && PITCH_DB[ground];
-    const nonXI = squad.filter(p => !order.includes(p.name) && !injured[p.name]);
     const xiPlayers = squad.filter(p => order.includes(p.name));
     const hasWK = xiPlayers.some(p => p.role === "WK" || p.role === "WKB");
     const bowlOptions = xiPlayers.filter(p => p.role === "BOWL" || p.role === "AR").length;
@@ -3882,7 +3879,7 @@ Error generating stack: `+e.message+`
             },
             children: "\u26A1 Auto XI"
           }), (0, f.jsx)("button", {
-            onClick: () => (setOrder([]), setImpact(null)),
+            onClick: () => setOrder([]),
             style: {
               ...B.btn(d.cardHi, d.soft),
               fontSize: 13,
@@ -3984,53 +3981,6 @@ Error generating stack: `+e.message+`
           style: {
             marginBottom: 8
           }
-        }),
-        (0, f.jsx)("div", {
-          style: {
-            ...B.label,
-            marginBottom: 8
-          },
-          children: "IMPACT PLAYER (optional \u2014 must be someone NOT in your XI above)"
-        }),
-        order.length < XI_SIZE ? (0, f.jsx)("div", {
-          style: {
-            fontSize: 12,
-            color: d.muted,
-            marginBottom: 22
-          },
-          children: "Finish picking your XI first"
-        }) : (0, f.jsx)("div", {
-          style: {
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 6,
-            marginBottom: 22
-          },
-          children: nonXI.map(p => (0, f.jsxs)("button", {
-            onClick: () => setImpact(impact === p.name ? null : p.name),
-            style: {
-              ...B.btn(impact === p.name ? `linear-gradient(135deg,${d.purple},#6B21A8)` : d.cardHi, impact === p.name ? "#fff" : d.text),
-              width: "auto",
-              fontSize: 12,
-              padding: "6px 10px",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 2
-            },
-            children: [
-              (0, f.jsx)("span", {
-                children: p.name
-              }),
-              (0, f.jsx)("span", {
-                style: {
-                  fontSize: 11.5,
-                  opacity: .75
-                },
-                children: roleRatingLabel(p)
-              })
-            ]
-          }, p.name))
         }),
         (0, f.jsx)("button", {
           disabled: order.length !== XI_SIZE || saving,
@@ -4228,6 +4178,19 @@ Error generating stack: `+e.message+`
     };
 
     const SPIN = () => typeof g1 !== "undefined" ? g1 : new Set();
+    // The match rules. A match gets them at the toss (m.ov), so one that began under
+    // the old 20-over rules can still be finished under those.
+    const OVERS = 7, FACES = 15, DOUBLES = 2;
+    const maxOvers = m => m.ov || 20;
+    const faces = m => m.ov ? FACES : Infinity;
+    const ballsLeft = (m, inn) => maxOvers(m) * 6 - balls(inn);
+    // Overs this player may still bowl: any two of the eleven can bowl 2, the rest 1.
+    function oversLeft(m, name) {
+      const done = curInn(m).bowlerOvers || {}, n = done[name] || 0;
+      if (!m.ov) return 4 - n;
+      const two = Object.values(done).filter(x => x > 1).length < DOUBLES;
+      return Math.max(0, (two ? 2 : 1) - n);
+    }
     const isWK = p => p.role === "WK" || p.role === "WKB";
     const canBowl = p => p.bowl >= 52 || p.role === "BOWL";
     const other = (m, t) => t === m.home ? m.away : m.home;
@@ -4255,18 +4218,16 @@ Error generating stack: `+e.message+`
       if (short > 0) add(byBowl, short);
       add(best, 11);
       const order = [...xi].sort((x, y) => y.bat - x.bat);
-      const imp = best.find(p => !xi.includes(p));
-      return { order: order.map(p => p.name), impact: imp ? imp.name : null };
+      return { order: order.map(p => p.name) };
     }
-    function buildSide(squad, order, impact, captain) {
+    function buildSide(squad, order, captain) {
       const find = n => (squad || []).find(p => p.name === n);
-      const xi = order.map(find).filter(Boolean).map(slim), imp = impact && find(impact);
-      return { xi, impact: imp ? slim(imp) : null, captain: captain || null };
+      return { xi: order.map(find).filter(Boolean).map(slim), captain: captain || null };
     }
     function newMatch(id, home, away, rng) {
       return { id, home, away, phase: "toss", tossWinner: rng() < .5 ? home : away, inn1: newInn() };
     }
-    // The impact player joins the side for the second innings.
+    // Only matches begun under the old rules can still have an impact player.
     const sideNow = (m, team) => {
       const s = m.sides && m.sides[team];
       if (!s) return [];
@@ -4280,11 +4241,13 @@ Error generating stack: `+e.message+`
       m.bowlingTeam = other(m, m.battingTeam);
       m.tossChoice = bat ? "bat" : "bowl";
       m.phase = "playing";
+      m.ov = OVERS;
       return true;
     }
     function bowlers(m) {
-      const inn = curInn(m), done = inn.bowlerOvers || {}, side = sideNow(m, m.bowlingTeam);
-      const legal = p => p.name !== inn.lastOverBowler && (done[p.name] || 0) < 4;
+      const inn = curInn(m), side = sideNow(m, m.bowlingTeam);
+      const legal = p => p.name !== inn.lastOverBowler && oversLeft(m, p.name) > 0;
+      if (m.ov) return side.filter(legal); // anyone in the eleven may bowl
       const main = side.filter(p => canBowl(p) && legal(p));
       if (main.length) return main;
       // Specialists all bowled out: the best part-timers have to fill in.
@@ -4301,11 +4264,18 @@ Error generating stack: `+e.message+`
       for (const o of opts) if ((r -= o[1]) <= 0) return o[0];
       return opts[opts.length - 1][0];
     }
+    const NEED = [13, 16]; // runs an over the computer bats for when setting a target
+    const CHASE = 4;
     function aiShot(m, rng) {
-      const inn = curInn(m), left = 120 - balls(inn), down = wkts(inn);
+      const inn = curInn(m), left = ballsLeft(m, inn), down = wkts(inn);
       const bat = (byName(sideNow(m, m.battingTeam), striker(m)) || {}).bat || 50;
-      const need = m.target ? (m.target - total(inn)) / Math.max(1, left) * 6 : left < 30 ? 11 : left > 84 ? 8.5 : 7.5;
-      const push = Math.max(0, Math.min(1, (need - 5) / 9)) * (down >= 7 && left > 24 ? .45 : 1);
+      const going = faces(m) - (((inn.bat || {})[striker(m)] || {}).b || 0);
+      let need = m.target ? (m.target - total(inn)) / Math.max(1, left) * 6 : m.ov ? left <= 12 ? NEED[1] : NEED[0] : left < 30 ? 11 : left > 84 ? 8.5 : 7.5;
+      // Seven overs leave no time to pace a chase.
+      if (m.ov && m.target && need > 5) need += CHASE;
+      // His last few balls before he must retire: nothing to protect.
+      if (m.ov && going <= 3 && need > 6) need += 3;
+      const push = Math.max(0, Math.min(1, (need - 5) / 9)) * (down >= 7 && left > maxOvers(m) * 1.2 ? .45 : 1);
       return weighted([
         ["defensive", bat < 40 ? 2 : .5 * (1 - push)],
         ["nudge", 2.2 * (1 - push) + .3],
@@ -4322,7 +4292,10 @@ Error generating stack: `+e.message+`
       const b = byName(sideNow(m, m.bowlingTeam), m.bowlerChoice) || { bowl: 60 };
       return weighted(deliveriesFor(b).map(x => [x.key, x.risk && b.bowl < x.risk.threshold ? .2 : 1]), rng);
     }
-    function resolveBall(batter, bowler, shotKey, deliveryKey, rng) {
+    // Wickets are cheap in a short match, so big shots carry more risk there.
+    // Otherwise hitting every ball in the air would beat any other plan.
+    const RISK = 2.2, LIVELY = 1.15;
+    function resolveBall(batter, bowler, shotKey, deliveryKey, rng, short) {
       const batSkill = (batter?.bat || 60) / 100,
         bowlSkill = (bowler?.bowl || 60) / 100;
       let dWicket = 1,
@@ -4343,16 +4316,15 @@ Error generating stack: `+e.message+`
         sBoundary = smisfire ? s0.risk.misfire.boundary : s0.boundary;
         runBoost = s0.runBoost
       }
-      const wicketMult = dWicket * sWicket,
-        boundaryMult = dBoundary * sBoundary;
+      const boundaryMult = dBoundary * sBoundary;
       // Tuned against thousands of simulated games so a normal innings lands
       // near the pitch reports (150-180), not 86 all out as it used to.
-      const wicketChance = Math.min(.45, (.004 + bowlSkill * .042) * Math.pow(wicketMult, 1.55) * (1.35 - batSkill * .5));
+      const wicketChance = Math.min(.45, (.004 + bowlSkill * .042) * Math.pow(dWicket, 1.55) * Math.pow(sWicket, short ? RISK : 1.55) * (1.35 - batSkill * .5));
       if (rng() < wicketChance) return {
         runs: 0,
         r: "W"
       };
-      const edge = batSkill * (1.3 - bowlSkill * .5) * Math.sqrt(runBoost), reach = Math.pow(boundaryMult, .8);
+      const edge = batSkill * (1.3 - bowlSkill * .5) * Math.sqrt(runBoost), reach = Math.pow(boundaryMult, .8) * (short ? LIVELY : 1);
       const four = .19 * edge * reach, six = .09 * edge * edge * reach, dot = Math.max(.1, .5 - .25 * edge);
       const roll = rng(), rest = Math.max(.1, 1 - four - six - dot);
       const runs = roll < six ? 6 : roll < six + four ? 4 : roll < six + four + dot ? 0 : (roll - six - four - dot) / rest < .8 ? 1 : (roll - six - four - dot) / rest < .98 ? 2 : 3;
@@ -4368,7 +4340,7 @@ Error generating stack: `+e.message+`
       const lift = (p, team, k) => p.name === m.sides[team].captain ? { ...p, [k]: p[k] + 4 } : p;
       const bt = byName(batSide, striker(m)) || batSide[0], bw = byName(bowlSide, m.bowlerChoice) || bowlSide[0];
       let st = striker(m), ns = nonStriker(m), next = inn.nextBatIdx || 2;
-      const res = resolveBall(lift(bt, m.battingTeam, "bat"), lift(bw, m.bowlingTeam, "bowl"), m.battingDecision, m.bowlerDelivery, rng);
+      const res = resolveBall(lift(bt, m.battingTeam, "bat"), lift(bw, m.bowlingTeam, "bowl"), m.battingDecision, m.bowlerDelivery, rng, !!m.ov);
       const out = res.r === "W";
       const bs = { r: 0, b: 0, f: 0, s: 0, ...((inn.bat || {})[bt.name]) }, bf = { b: 0, r: 0, w: 0, ...((inn.bowl || {})[bw.name]) };
       bs.b++; bf.b++;
@@ -4382,12 +4354,18 @@ Error generating stack: `+e.message+`
       inn.curOverRuns = (inn.curOverRuns || 0) + res.runs;
       inn.curOverWkts = (inn.curOverWkts || 0) + (out ? 1 : 0);
       inn.curBallInOver = (inn.curBallInOver || 0) + 1;
-      const last = { r: res.r, bat: bt.name, bowl: bw.name };
+      // Fifteen balls and he makes way for the next batter. It is not a wicket.
+      const retired = !out && bs.b >= faces(m);
+      if (retired) bs.ret = true;
+      const last = { r: res.r, bat: bt.name, bowl: bw.name, ...(retired ? { ret: true } : {}) };
       inn.log = [...(inn.log || []), last];
       inn.lastBall = last;
-      const down = wkts(inn), allOut = down >= 10 || down >= batSide.length - 1;
+      const down = wkts(inn), allOut = down >= 10 || (out || retired) && next >= batSide.length;
       if (out && !allOut) st = batSide[next++].name;
-      else if (res.runs % 2) [st, ns] = [ns, st];
+      else {
+        if (retired && !allOut) st = batSide[next++].name;
+        if (res.runs % 2) [st, ns] = [ns, st]
+      }
       const chased = !!m.target && total(inn) >= m.target;
       const overDone = inn.curBallInOver >= 6;
       if (overDone) {
@@ -4404,7 +4382,7 @@ Error generating stack: `+e.message+`
       }
       inn.striker = st; inn.nonStriker = ns; inn.nextBatIdx = next;
       m.battingDecision = null; m.bowlerDelivery = null;
-      if (!(allOut || chased || inn.overs >= 20)) return true;
+      if (!(allOut || chased || inn.overs >= maxOvers(m))) return true;
       inn.allOut = allOut;
       m.bowlerChoice = null;
       if (!m.inn2) {
@@ -4468,7 +4446,7 @@ Error generating stack: `+e.message+`
     function record(m) {
       const inn = t => {
         const first = m.inn1, chaser = m.battingTeam, i = t === chaser ? m.inn2 : first;
-        return { r: total(i), w: wkts(i), b: balls(i), q: i.allOut ? 120 : balls(i) }
+        return { r: total(i), w: wkts(i), b: balls(i), q: i.allOut ? maxOvers(m) * 6 : balls(i) }
       };
       const bat = [], bowl = [];
       [[m.inn1, m.bowlingTeam], [m.inn2, m.battingTeam]].forEach(([i, t]) => {
@@ -4515,7 +4493,7 @@ Error generating stack: `+e.message+`
       const mk = (label, [t1, t2], x) => ({ label, t1, t2, winner: x ? x.winner : null, result: x ? x.result : null });
       return { qf1: mk("Qualifier 1", [s[0], s[1]], r.qf1), eli: mk("Eliminator", [s[2], s[3]], r.eli), qf2: mk("Qualifier 2", q2, r.qf2), final: mk("Final \u{1F3C6}", fi, r.final) }
     }
-    return { DELIVERIES, SHOT_TYPES, isWK, canBowl, curInn, balls, total, wkts, oversText, pickXI, buildSide, newMatch, sideNow, ready, toss, bowlers, deliveriesFor, shots, striker, nonStriker, ball, advance, simulate, record, table, leaders, bracket, other }
+    return { OVERS, FACES, maxOvers, faces, ballsLeft, oversLeft, DELIVERIES, SHOT_TYPES, isWK, canBowl, curInn, balls, total, wkts, oversText, pickXI, buildSide, newMatch, sideNow, ready, toss, bowlers, deliveriesFor, shots, striker, nonStriker, ball, advance, simulate, record, table, leaders, bracket, other }
   })();
   // ===== THE LOOK: drawings, sounds and big moments ==========================
   // Everything is drawn by the phone. No game rules and no saving in this file.
@@ -4745,7 +4723,7 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
   }
   function autoSide(squad, injured) {
     const p = ENG.pickXI(squad, injured);
-    return ENG.buildSide(squad, p.order, p.impact)
+    return ENG.buildSide(squad, p.order)
   }
   // Everything one finished match changes, as a single all-or-nothing save.
   function resultUpdate(m, played) {
@@ -4824,19 +4802,19 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
       stop.current = end; svg.current._end = end
     });
     R.useEffect(() => () => { svg.current && svg.current._end && svg.current._end() }, []);
-    const h = held.inn2 || !m.inn2 ? held : m, inn = ENG.curInn(h), log = inn.log || [], left = 120 - ENG.balls(inn), t = ENG.total(inn), bat = h.battingTeam, bowl = h.bowlingTeam;
-    const fig = n => { const s = (inn.bat || {})[n] || {}; return `${s.r || 0}(${s.b || 0})` };
+    const h = held.inn2 || !m.inn2 ? held : m, inn = ENG.curInn(h), log = inn.log || [], left = ENG.ballsLeft(h, inn), t = ENG.total(inn), bat = h.battingTeam, bowl = h.bowlingTeam;
+    const fig = n => { const s = (inn.bat || {})[n] || {}; return `${s.r || 0}(${s.b || 0}${h.ov ? "/" + ENG.FACES : ""})` };
     const bw = m.bowlerChoice, bf = (inn.bowl || {})[bw] || {}, st = ENG.striker(h), ns = ENG.nonStriker(h), lb = inn.lastBall;
     const art = R.useMemo(() => ({ __html: groundArt(bat, bowl) }), [bat, bowl]);
     const cell = (label, name, sub) => H("div", null, H("small", null, label), H("b", null, name || "\u2014"), H("span", null, sub));
     return H("div", null,
       H("div", { className: "lk-bug" }, H("div", { className: "t lk-d", style: { background: Q[bat].dark } }, bat),
-        H("div", { className: "s" }, H("small", null, `${h.inn2 ? "2ND" : "1ST"} INNINGS \u00b7 ${Q[bat].name.toUpperCase()} BATTING`), lk("div", "lk-d", `${t}/${ENG.wkts(inn)}`, H("em", null, ` (${ENG.oversText(inn)} ov)`))),
+        H("div", { className: "s" }, H("small", null, `${h.inn2 ? "2ND" : "1ST"} INNINGS \u00b7 ${Q[bat].name.toUpperCase()} BATTING`), lk("div", "lk-d", `${t}/${ENG.wkts(inn)}`, H("em", null, ` (${ENG.oversText(inn)}${h.ov ? "/" + h.ov : ""} ov)`))),
         h.target ? H("div", { className: "n" }, H("small", null, "Need"), H("b", { className: "lk-d" }, Math.max(0, h.target - t)), H("small", null, `off ${left}`)) : null),
       lk("div", "lk-trio", cell("STRIKER", st, fig(st)), cell("NON-STRIKER", ns, fig(ns)), cell("BOWLER", bw, bw ? `${bf.w || 0}/${bf.r || 0}` : "")),
       H("svg", { ref: svg, className: "lk-ground" + (small ? " small" : ""), viewBox: "-14 -16 388 312", "aria-hidden": true, dangerouslySetInnerHTML: art }),
       lk("div", "lk-over", ...[0, 1, 2, 3, 4, 5].map(i => H("i", { key: i, className: "lk-d " + (log[i] ? { W: "w", 4: "f", 6: "s" }[log[i].r] || "r" : "") }, log[i] ? log[i].r : ""))),
-      H("div", { className: "lk-line", "aria-live": "polite" }, lb ? ballCommentary(lb.r, lb.bat, lb.bowl, ENG.balls(inn)) : `${Q[bat].name} are ready to bat.`))
+      H("div", { className: "lk-line", "aria-live": "polite" }, lb ? ballCommentary(lb.r, lb.bat, lb.bowl, ENG.balls(inn)) + (lb.ret ? ` ${lb.bat} has faced ${ENG.FACES} balls and retires.` : "") : `${Q[bat].name} are ready to bat.`))
   }
 
   function Scorecard({ m }) {
@@ -4845,7 +4823,7 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
       const line = (k, a, b, c) => H("div", { key: k, style: { display: "flex", fontSize: 12, padding: "3px 0", color: c || d.soft } }, H("span", { style: { flex: 1 } }, a), H("span", { style: { fontWeight: 700 } }, b));
       return H("div", { key: team, style: { ...B.card, textAlign: "left" } },
         H("div", { style: { display: "flex", justifyContent: "space-between", fontWeight: 800, marginBottom: 6 } }, H("span", null, Q[team].name), H("span", { style: { color: d.gold } }, `${ENG.total(inn)}/${ENG.wkts(inn)} (${ENG.oversText(inn)})`)),
-        ...bt.sort((x, y) => y[1].r - x[1].r).slice(0, 4).map(([n, s]) => line(n, n, `${s.r}${s.out ? "" : "*"} (${s.b})`)),
+        ...bt.sort((x, y) => y[1].r - x[1].r).slice(0, 4).map(([n, s]) => line(n, n, `${s.r}${s.out ? "" : s.ret ? " ret" : "*"} (${s.b})`)),
         H("div", { style: { borderTop: `1px solid ${d.border}`, margin: "6px 0" } }),
         ...bw.sort((x, y) => y[1].w - x[1].w || x[1].r - y[1].r).slice(0, 3).map(([n, s]) => line("b" + n, n, `${s.w}/${s.r} (${Math.floor(s.b / 6)}.${s.b % 6})`, d.muted)))
     };
@@ -4940,9 +4918,9 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
     }
     if (!(m.sides && m.sides[myTeamId]) && !flags(m)[myTeamId]) return lastXI.ok ? H(PreMatchOrder, {
       key: id, squad: squad(myTeamId), injured: injured(myTeamId), last: lastXI.v, ground: TEAM_GROUND[m.home],
-      onSave: async (order, impact) => {
-        await change(x => { x.sides = { ...x.sides, [myTeamId]: ENG.buildSide(squad(myTeamId), order, impact, ((lead.v || {})[myTeamId] || {}).captain) }; settle(x); return true });
-        Kn(`sessions/${code}/lastXI/${myTeamId}`).set({ order, impact }).catch(report)
+      onSave: async order => {
+        await change(x => { x.sides = { ...x.sides, [myTeamId]: ENG.buildSide(squad(myTeamId), order, ((lead.v || {})[myTeamId] || {}).captain) }; settle(x); return true });
+        Kn(`sessions/${code}/lastXI/${myTeamId}`).set({ order }).catch(report)
       }
     }) : page("Loading\u2026");
     const oppName = oppHuman ? Object.values(players).find(p => p.teamId === opp).name : Q[opp].name;
@@ -4960,9 +4938,9 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
       lk("div", "lk-ask", "Choose your shot for this ball"),
       H(ShotTiles, { shots: ENG.shots(), onPick: k => { LOOK.SND.tap(); decide("battingDecision", k) } }), quick);
     else if (!batting && !m.bowlerChoice) {
-      const done = ENG.curInn(m).bowlerOvers || {};
-      ask = H("div", null, lk("div", "lk-ask", `Pick bowler \u2014 over ${ENG.curInn(m).overs + 1}`),
-        ...ENG.bowlers(m).sort((x, y) => y.bowl - x.bowl).map(p => opt(p.name, () => decide("bowlerChoice", p.name), `${p.name}${p.name === m.sides[myTeamId].captain ? " (C)" : ""}`, `BWL ${p.bowl} \u00b7 ${done[p.name] || 0}/4 overs`)), quick)
+      ask = H("div", null, lk("div", "lk-ask", `Pick bowler \u2014 over ${ENG.curInn(m).overs + 1}${m.ov ? ` of ${m.ov}` : ""}`),
+        m.ov ? lk("div", "lk-note", "Anyone can bowl. Two players can bowl 2 overs, the rest 1 each.") : null,
+        ...ENG.bowlers(m).sort((x, y) => y.bowl - x.bowl).map(p => opt(p.name, () => decide("bowlerChoice", p.name), `${p.name}${p.name === m.sides[myTeamId].captain ? " (C)" : ""}`, `BWL ${p.bowl} \u00b7 ${(n => `${n} over${n === 1 ? "" : "s"} left`)(ENG.oversLeft(m, p.name))}`)), quick)
     } else if (!batting && !m.bowlerDelivery) {
       const b = ENG.sideNow(m, myTeamId).find(p => p.name === m.bowlerChoice) || { bowl: 60 };
       ask = H("div", null, lk("div", "lk-ask", "Choose this ball\u2019s delivery"),
@@ -5010,61 +4988,61 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
   };
   const PITCH_DB = {
     "Mumbai Central Ground": {
-      avg: 178,
+      avg: 69,
       pitchType: "flat",
       dew: false,
       note: "Traditionally quick and true, with the best batting strip in the competition. Pace and carry reward genuine fast bowling."
     },
     "Chennai Cricket Ground": {
-      avg: 152,
+      avg: 59,
       pitchType: "dry",
       dew: true,
-      note: "Spin paradise. Dry surface turns square from over 8. Low totals expected."
+      note: "Spin paradise. Dry surface turns square from the third over. Low totals expected."
     },
     "Bengaluru Cricket Ground": {
-      avg: 182,
+      avg: 71,
       pitchType: "flat",
       dew: false,
       note: "High altitude, thin air — the ball carries. A hitter's paradise, chase-friendly under lights."
     },
     "Ahmedabad International Ground": {
-      avg: 168,
+      avg: 66,
       pitchType: "flat",
       dew: false,
       note: "Biggest ground in the world. Good all-round surface — no extreme favours."
     },
     "Kolkata Cricket Ground": {
-      avg: 172,
+      avg: 67,
       pitchType: "spin",
       dew: true,
-      note: "Slow track. Spinners dominate mid-overs. Grip and turn from over 6 onward."
+      note: "Slow track. Spinners dominate the middle overs. Grip and turn from over 3 onward."
     },
     "Delhi Cricket Ground": {
-      avg: 170,
+      avg: 66,
       pitchType: "dry",
       dew: false,
-      note: "Dusty pitch — improves for batting in the death. Pack spinners for overs 7-14."
+      note: "Dusty pitch — improves for batting in the death. Save spinners for overs 3-5."
     },
     "Lucknow Cricket Ground": {
-      avg: 158,
+      avg: 62,
       pitchType: "seam",
       dew: false,
       note: "Fresh, well-grassed square. Historically low-scoring — new-ball swing matters early."
     },
     "Punjab Cricket Ground": {
-      avg: 180,
+      avg: 70,
       pitchType: "flat",
       dew: false,
       note: "Flat, small boundaries. Batting-friendly all through — bowlers need variations to survive."
     },
     "Rajasthan Cricket Ground": {
-      avg: 174,
+      avg: 68,
       pitchType: "flat",
       dew: true,
       note: "Good pace and bounce early, slows down under lights. Chasing sides do well."
     },
     "Hyderabad Cricket Ground": {
-      avg: 184,
+      avg: 72,
       pitchType: "flat",
       dew: false,
       note: "Good, even surface. Historically among the highest-scoring grounds in the competition."
@@ -5232,6 +5210,8 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
     ]],
     ["Play the season", [
       ["Your 14 matches", "Play them in any order, whenever you like. Several matches can run at the same time without affecting each other, and each result reaches the table when that match ends."],
+      ["7 overs a side", "A batter faces at most 15 balls, then retires and the next one comes in. That is not a wicket. Anyone in your eleven can bowl: any two players can bowl 2 overs, everyone else 1."],
+      ["Injuries", "After any match a player may be injured. That player misses 1 or 2 matches, then returns."],
       ["Every match", "Toss, pick your XI, then play ball by ball. Batting: choose the shot. Bowling: choose the bowler and the delivery. This is the same against a friend or the computer."],
       ["In a hurry?", "Tap Quick Sim and the computer finishes the match for you. The host taps Sim All AI Matches for games between computer teams."]
     ]],
@@ -5310,7 +5290,7 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
             textAlign: "center",
             marginBottom: 20
           },
-          children: "This holds for the entire season. Batting order and Impact Player are set fresh before each match."
+          children: "This holds for the entire season. You choose the batting order fresh before each match."
         }),
         (0, f.jsx)("div", {
           style: {

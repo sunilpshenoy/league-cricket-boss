@@ -182,6 +182,19 @@
     };
 
     const SPIN = () => typeof g1 !== "undefined" ? g1 : new Set();
+    // The match rules. A match gets them at the toss (m.ov), so one that began under
+    // the old 20-over rules can still be finished under those.
+    const OVERS = 7, FACES = 15, DOUBLES = 2;
+    const maxOvers = m => m.ov || 20;
+    const faces = m => m.ov ? FACES : Infinity;
+    const ballsLeft = (m, inn) => maxOvers(m) * 6 - balls(inn);
+    // Overs this player may still bowl: any two of the eleven can bowl 2, the rest 1.
+    function oversLeft(m, name) {
+      const done = curInn(m).bowlerOvers || {}, n = done[name] || 0;
+      if (!m.ov) return 4 - n;
+      const two = Object.values(done).filter(x => x > 1).length < DOUBLES;
+      return Math.max(0, (two ? 2 : 1) - n);
+    }
     const isWK = p => p.role === "WK" || p.role === "WKB";
     const canBowl = p => p.bowl >= 52 || p.role === "BOWL";
     const other = (m, t) => t === m.home ? m.away : m.home;
@@ -209,18 +222,16 @@
       if (short > 0) add(byBowl, short);
       add(best, 11);
       const order = [...xi].sort((x, y) => y.bat - x.bat);
-      const imp = best.find(p => !xi.includes(p));
-      return { order: order.map(p => p.name), impact: imp ? imp.name : null };
+      return { order: order.map(p => p.name) };
     }
-    function buildSide(squad, order, impact, captain) {
+    function buildSide(squad, order, captain) {
       const find = n => (squad || []).find(p => p.name === n);
-      const xi = order.map(find).filter(Boolean).map(slim), imp = impact && find(impact);
-      return { xi, impact: imp ? slim(imp) : null, captain: captain || null };
+      return { xi: order.map(find).filter(Boolean).map(slim), captain: captain || null };
     }
     function newMatch(id, home, away, rng) {
       return { id, home, away, phase: "toss", tossWinner: rng() < .5 ? home : away, inn1: newInn() };
     }
-    // The impact player joins the side for the second innings.
+    // Only matches begun under the old rules can still have an impact player.
     const sideNow = (m, team) => {
       const s = m.sides && m.sides[team];
       if (!s) return [];
@@ -234,11 +245,13 @@
       m.bowlingTeam = other(m, m.battingTeam);
       m.tossChoice = bat ? "bat" : "bowl";
       m.phase = "playing";
+      m.ov = OVERS;
       return true;
     }
     function bowlers(m) {
-      const inn = curInn(m), done = inn.bowlerOvers || {}, side = sideNow(m, m.bowlingTeam);
-      const legal = p => p.name !== inn.lastOverBowler && (done[p.name] || 0) < 4;
+      const inn = curInn(m), side = sideNow(m, m.bowlingTeam);
+      const legal = p => p.name !== inn.lastOverBowler && oversLeft(m, p.name) > 0;
+      if (m.ov) return side.filter(legal); // anyone in the eleven may bowl
       const main = side.filter(p => canBowl(p) && legal(p));
       if (main.length) return main;
       // Specialists all bowled out: the best part-timers have to fill in.
@@ -255,11 +268,18 @@
       for (const o of opts) if ((r -= o[1]) <= 0) return o[0];
       return opts[opts.length - 1][0];
     }
+    const NEED = [13, 16]; // runs an over the computer bats for when setting a target
+    const CHASE = 4;
     function aiShot(m, rng) {
-      const inn = curInn(m), left = 120 - balls(inn), down = wkts(inn);
+      const inn = curInn(m), left = ballsLeft(m, inn), down = wkts(inn);
       const bat = (byName(sideNow(m, m.battingTeam), striker(m)) || {}).bat || 50;
-      const need = m.target ? (m.target - total(inn)) / Math.max(1, left) * 6 : left < 30 ? 11 : left > 84 ? 8.5 : 7.5;
-      const push = Math.max(0, Math.min(1, (need - 5) / 9)) * (down >= 7 && left > 24 ? .45 : 1);
+      const going = faces(m) - (((inn.bat || {})[striker(m)] || {}).b || 0);
+      let need = m.target ? (m.target - total(inn)) / Math.max(1, left) * 6 : m.ov ? left <= 12 ? NEED[1] : NEED[0] : left < 30 ? 11 : left > 84 ? 8.5 : 7.5;
+      // Seven overs leave no time to pace a chase.
+      if (m.ov && m.target && need > 5) need += CHASE;
+      // His last few balls before he must retire: nothing to protect.
+      if (m.ov && going <= 3 && need > 6) need += 3;
+      const push = Math.max(0, Math.min(1, (need - 5) / 9)) * (down >= 7 && left > maxOvers(m) * 1.2 ? .45 : 1);
       return weighted([
         ["defensive", bat < 40 ? 2 : .5 * (1 - push)],
         ["nudge", 2.2 * (1 - push) + .3],
@@ -276,7 +296,10 @@
       const b = byName(sideNow(m, m.bowlingTeam), m.bowlerChoice) || { bowl: 60 };
       return weighted(deliveriesFor(b).map(x => [x.key, x.risk && b.bowl < x.risk.threshold ? .2 : 1]), rng);
     }
-    function resolveBall(batter, bowler, shotKey, deliveryKey, rng) {
+    // Wickets are cheap in a short match, so big shots carry more risk there.
+    // Otherwise hitting every ball in the air would beat any other plan.
+    const RISK = 2.2, LIVELY = 1.15;
+    function resolveBall(batter, bowler, shotKey, deliveryKey, rng, short) {
       const batSkill = (batter?.bat || 60) / 100,
         bowlSkill = (bowler?.bowl || 60) / 100;
       let dWicket = 1,
@@ -297,16 +320,15 @@
         sBoundary = smisfire ? s0.risk.misfire.boundary : s0.boundary;
         runBoost = s0.runBoost
       }
-      const wicketMult = dWicket * sWicket,
-        boundaryMult = dBoundary * sBoundary;
+      const boundaryMult = dBoundary * sBoundary;
       // Tuned against thousands of simulated games so a normal innings lands
       // near the pitch reports (150-180), not 86 all out as it used to.
-      const wicketChance = Math.min(.45, (.004 + bowlSkill * .042) * Math.pow(wicketMult, 1.55) * (1.35 - batSkill * .5));
+      const wicketChance = Math.min(.45, (.004 + bowlSkill * .042) * Math.pow(dWicket, 1.55) * Math.pow(sWicket, short ? RISK : 1.55) * (1.35 - batSkill * .5));
       if (rng() < wicketChance) return {
         runs: 0,
         r: "W"
       };
-      const edge = batSkill * (1.3 - bowlSkill * .5) * Math.sqrt(runBoost), reach = Math.pow(boundaryMult, .8);
+      const edge = batSkill * (1.3 - bowlSkill * .5) * Math.sqrt(runBoost), reach = Math.pow(boundaryMult, .8) * (short ? LIVELY : 1);
       const four = .19 * edge * reach, six = .09 * edge * edge * reach, dot = Math.max(.1, .5 - .25 * edge);
       const roll = rng(), rest = Math.max(.1, 1 - four - six - dot);
       const runs = roll < six ? 6 : roll < six + four ? 4 : roll < six + four + dot ? 0 : (roll - six - four - dot) / rest < .8 ? 1 : (roll - six - four - dot) / rest < .98 ? 2 : 3;
@@ -322,7 +344,7 @@
       const lift = (p, team, k) => p.name === m.sides[team].captain ? { ...p, [k]: p[k] + 4 } : p;
       const bt = byName(batSide, striker(m)) || batSide[0], bw = byName(bowlSide, m.bowlerChoice) || bowlSide[0];
       let st = striker(m), ns = nonStriker(m), next = inn.nextBatIdx || 2;
-      const res = resolveBall(lift(bt, m.battingTeam, "bat"), lift(bw, m.bowlingTeam, "bowl"), m.battingDecision, m.bowlerDelivery, rng);
+      const res = resolveBall(lift(bt, m.battingTeam, "bat"), lift(bw, m.bowlingTeam, "bowl"), m.battingDecision, m.bowlerDelivery, rng, !!m.ov);
       const out = res.r === "W";
       const bs = { r: 0, b: 0, f: 0, s: 0, ...((inn.bat || {})[bt.name]) }, bf = { b: 0, r: 0, w: 0, ...((inn.bowl || {})[bw.name]) };
       bs.b++; bf.b++;
@@ -336,12 +358,18 @@
       inn.curOverRuns = (inn.curOverRuns || 0) + res.runs;
       inn.curOverWkts = (inn.curOverWkts || 0) + (out ? 1 : 0);
       inn.curBallInOver = (inn.curBallInOver || 0) + 1;
-      const last = { r: res.r, bat: bt.name, bowl: bw.name };
+      // Fifteen balls and he makes way for the next batter. It is not a wicket.
+      const retired = !out && bs.b >= faces(m);
+      if (retired) bs.ret = true;
+      const last = { r: res.r, bat: bt.name, bowl: bw.name, ...(retired ? { ret: true } : {}) };
       inn.log = [...(inn.log || []), last];
       inn.lastBall = last;
-      const down = wkts(inn), allOut = down >= 10 || down >= batSide.length - 1;
+      const down = wkts(inn), allOut = down >= 10 || (out || retired) && next >= batSide.length;
       if (out && !allOut) st = batSide[next++].name;
-      else if (res.runs % 2) [st, ns] = [ns, st];
+      else {
+        if (retired && !allOut) st = batSide[next++].name;
+        if (res.runs % 2) [st, ns] = [ns, st]
+      }
       const chased = !!m.target && total(inn) >= m.target;
       const overDone = inn.curBallInOver >= 6;
       if (overDone) {
@@ -358,7 +386,7 @@
       }
       inn.striker = st; inn.nonStriker = ns; inn.nextBatIdx = next;
       m.battingDecision = null; m.bowlerDelivery = null;
-      if (!(allOut || chased || inn.overs >= 20)) return true;
+      if (!(allOut || chased || inn.overs >= maxOvers(m))) return true;
       inn.allOut = allOut;
       m.bowlerChoice = null;
       if (!m.inn2) {
@@ -422,7 +450,7 @@
     function record(m) {
       const inn = t => {
         const first = m.inn1, chaser = m.battingTeam, i = t === chaser ? m.inn2 : first;
-        return { r: total(i), w: wkts(i), b: balls(i), q: i.allOut ? 120 : balls(i) }
+        return { r: total(i), w: wkts(i), b: balls(i), q: i.allOut ? maxOvers(m) * 6 : balls(i) }
       };
       const bat = [], bowl = [];
       [[m.inn1, m.bowlingTeam], [m.inn2, m.battingTeam]].forEach(([i, t]) => {
@@ -469,5 +497,5 @@
       const mk = (label, [t1, t2], x) => ({ label, t1, t2, winner: x ? x.winner : null, result: x ? x.result : null });
       return { qf1: mk("Qualifier 1", [s[0], s[1]], r.qf1), eli: mk("Eliminator", [s[2], s[3]], r.eli), qf2: mk("Qualifier 2", q2, r.qf2), final: mk("Final \u{1F3C6}", fi, r.final) }
     }
-    return { DELIVERIES, SHOT_TYPES, isWK, canBowl, curInn, balls, total, wkts, oversText, pickXI, buildSide, newMatch, sideNow, ready, toss, bowlers, deliveriesFor, shots, striker, nonStriker, ball, advance, simulate, record, table, leaders, bracket, other }
+    return { OVERS, FACES, maxOvers, faces, ballsLeft, oversLeft, DELIVERIES, SHOT_TYPES, isWK, canBowl, curInn, balls, total, wkts, oversText, pickXI, buildSide, newMatch, sideNow, ready, toss, bowlers, deliveriesFor, shots, striker, nonStriker, ball, advance, simulate, record, table, leaders, bracket, other }
   })();

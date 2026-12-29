@@ -4,6 +4,17 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 
 ---
 
+> **Seven overs (29 December 2026).** Every match in both games is 7 overs a side. A batter
+> faces at most 15 balls, then retires (not a wicket). Anyone in the eleven may bowl: two
+> players at most bowl 2 overs, the rest 1, nobody two in a row. No Impact Player. If nobody
+> is left to come in, the innings ends. Multiplayer: `OVERS`/`FACES`/`oversLeft` in
+> `mp/src/20-engine.js`; the toss writes `ov: 7` on the match, and a match without `ov` began
+> under the old rules and still finishes as 20 overs. Single player: `OVERS`/`FACES`/
+> `oversLeft`/`aiIntent` in `sp/bundle.readable.js`. Big shots carry extra risk (`RISK`, and
+> Attack in `yy`) because wickets are cheap over 7 overs; if you retune, check that hitting
+> every ball does not beat every other plan. Pitch averages on screen are scaled to match.
+> Sections below that mention 20 overs, 4 overs or Impact Player are out of date.
+>
 > **2027 players (28 December 2026).** Both games offer a 2027 list (249 players) beside the
 > 2026 list. The 2027 list is `look/roster27.js`, shared by both builds. Multiplayer keeps the
 > host's choice in `meta.year`; single player keeps it in the save as `year`. Nothing stored

@@ -10993,7 +10993,7 @@ Error generating stack: ` + l.message + `
         pitchType: "spin",
         weather: "humid",
         dew: !0,
-        note: "Slow track. Spinners dominate mid-overs. Grip and turn from over 6 onward."
+        note: "Slow track. Spinners dominate the middle overs. Grip and turn from over 3 onward."
       },
       "Gujarat International Ground": {
         city: "Gujarat",
@@ -11011,7 +11011,7 @@ Error generating stack: ` + l.message + `
         pitchType: "dry",
         weather: "humid",
         dew: !0,
-        note: "Spin paradise. Dry surface turns square from over 8. Low totals expected."
+        note: "Spin paradise. Dry surface turns square from the third over. Low totals expected."
       },
       "Delhi Cricket Ground": {
         city: "Delhi",
@@ -11020,7 +11020,7 @@ Error generating stack: ` + l.message + `
         pitchType: "dry",
         weather: "clear",
         dew: !1,
-        note: "Dusty pitch \u2014 improves for batting in the death. Pack spinners for overs 7-14."
+        note: "Dusty pitch \u2014 improves for batting in the death. Save spinners for overs 3-5."
       },
       "Hyderabad Cricket Ground": {
         city: "Hyderabad",
@@ -11047,7 +11047,7 @@ Error generating stack: ` + l.message + `
         pitchType: "spin",
         weather: "overcast",
         dew: !1,
-        note: "Slowish track. Spinners effective from over 6. Variable bounce keeps batters guessing."
+        note: "Slowish track. Spinners effective from over 3. Variable bounce keeps batters guessing."
       },
       "Punjab Cricket Ground": {
         city: "Punjab",
@@ -11364,37 +11364,51 @@ Error generating stack: ` + l.message + `
     } : n)
   }
 
-  // Who may bowl the next over. Nobody bowls two in a row, so when the only regular
-  // bowler with overs left has just bowled, the other players are offered instead.
+  // The match rules: seven overs a side and at most 15 balls a batter, who then retires
+  // (not a wicket). Anyone in the eleven can bowl: any two bowl up to 2 overs, the rest 1.
+  var OVERS = 7,
+    FACES = 15;
+
+  function oversLeft(used, name) {
+    let n = used[name] || 0,
+      two = Object.values(used).filter(x => x > 1).length < 2;
+    return Math.max(0, (two ? 2 : 1) - n)
+  }
+  // Ten wickets, or nobody left to come in because the others have retired.
+  function allGone(inn) {
+    return inn.wickets >= 10 || !!inn.closed
+  }
+
+  // Who may bowl the next over. Nobody bowls two in a row.
   function bowlChoices(xi, overs, last) {
     return sd(xi.filter(p => p.name !== last), overs)
   }
 
   function sd(e, t) {
-    let n = new Set,
-      l = [];
-    for (let r of e) n.has(r.name) || (n.add(r.name), l.push(r));
-    let i = l.filter(r => (r.bowl >= 52 || r.role === "BOWL") && (t[r.name] || 0) < 4);
-    if (i.length) return i;
-    let o = l.filter(r => (t[r.name] || 0) < 4);
-    return o.length ? o : l.sort((r, u) => u.bowl - r.bowl)
+    let n = new Set;
+    return e.filter(r => !n.has(r.name) && n.add(r.name) && oversLeft(t, r.name) > 0).sort((r, u) => u.bowl - r.bowl)
   }
 
-  function V1(e, t) {
-    let n = new Set,
-      l = [];
-    for (let i of e) n.has(i.name) || (n.add(i.name), l.push(i));
-    return !l.some(i => (i.bowl >= 52 || i.role === "BOWL") && (t[i.name] || 0) < 4)
+  // How the computer bats an over: it goes hard at the end, or when it is behind the
+  // rate, or while it has plenty of wickets left early on.
+  function aiIntent(over, wkts, total, target) {
+    let left = OVERS - over + 1,
+      rate = target ? (target - total) / left : 0;
+    if (target && rate < 6) return "Balanced";
+    return over >= OVERS - 1 && wkts < 9 || rate > 10 || over <= 2 && wkts < 1 ? "Attack" : "Balanced"
   }
 
   function rd(e, t, n, l) {
-    let i = sd(e, t).filter(o => o.name !== l);
-    return i.length || (i = sd(e, t)), i.length ? n <= 3 || n >= 17 ? i.sort((o, r) => r.bowl - o.bowl)[0] : i.sort((o, r) => r.bowl + r.form * 3 - (t[r.name] || 0) * 15 - (o.bowl + o.form * 3 - (t[o.name] || 0) * 15))[0] : e.find(o => (t[o.name] || 0) < 4 && o.name !== l) || e.find(o => (t[o.name] || 0) < 4) || e[0]
+    let i = bowlChoices(e, t, l),
+      v = o => o.bowl + (n <= 1 || n >= OVERS - 1 ? 0 : o.form * 3 - (t[o.name] || 0) * 15);
+    return i.sort((o, r) => v(r) - v(o))[0]
   }
+  // Tuned for seven overs, where wickets are cheap: attacking every ball must cost enough
+  // that it is a choice and not the only sensible plan.
   var yy = {
       Attack: {
         boundary: 1.38,
-        wicket: 1.55,
+        wicket: 2.6,
         rotate: .88
       },
       Balanced: {
@@ -11403,9 +11417,9 @@ Error generating stack: ` + l.message + `
         rotate: 1
       },
       Anchor: {
-        boundary: .66,
-        wicket: .6,
-        rotate: 1.15
+        boundary: .78,
+        wicket: .45,
+        rotate: 1.3
       }
     },
     ll = 0,
@@ -11429,7 +11443,7 @@ Error generating stack: ` + l.message + `
       A = v ? 1.12 : 1,
       w = v ? .84 : 1,
       R = v ? 1.12 : 1,
-      b = l?.dew && !v ? 0 : l?.dew ? .85 : 1,
+      b = l?.dew ? .85 : 1, // a wet ball: wickets are a little harder to get
       p = 1,
       x = 1,
       T = 1;
@@ -11437,15 +11451,15 @@ Error generating stack: ` + l.message + `
       let V = tl[u];
       V && (V.risk && t.bowl < V.risk.threshold ? (p = V.risk.misfire.wicket, x = V.risk.misfire.boundary, T = .7) : (p = V.wicket, x = V.boundary, T = V.dot))
     }
-    let E = Math.max(.02, Math.min(.35, (.042 + (f - d) / 100 * .08) * h.wicket * A * p * b));
+    let E = Math.max(.02, Math.min(.35, (.055 + (f - d) / 100 * .08) * h.wicket * A * p * b));
     if (Math.random() < E) return {
       r: "W",
       runs: 0
     };
     let z = Math.pow(g / 168, 1.35),
-      k = n <= 6 ? 1.12 : n >= 16 ? 1.27 : .92,
-      m = Math.max(.03, Math.min(.38, (.123 + c * .06) * k * z * h.boundary * w * x)),
-      B = Math.max(.01, Math.min(.26, (.066 + c * .04) * k * z * h.boundary * w * x)),
+      k = n <= 2 ? 1.12 : n >= 6 ? 1.27 : .92,
+      m = Math.max(.03, Math.min(.38, (.13 + c * .06) * k * z * h.boundary * w * x)),
+      B = Math.max(.01, Math.min(.26, (.07 + c * .04) * k * z * h.boundary * w * x)),
       C = .01,
       H = .085,
       $ = Math.max(.18, (.33 - c * .04) * h.rotate * R),
@@ -11474,21 +11488,26 @@ Error generating stack: ` + l.message + `
     }
   }
 
-  function Ey(e, t, n, l, i, o, r, u, d, f, c, g, h, v) {
+  function Ey(e, t, n, l, i, o, r, u, d, f, c, g, h, v, faced = {}) {
     let A = [],
       w = 0,
       R = 0,
       b = n,
       p = l,
-      x = t;
-    for (let T = 1; T <= 6 && !(r + R >= 10 || d !== null && u + w >= d); T++) {
-      let E = zy(b, i, o, f, c, g, h, v);
+      x = t,
+      closed = !1;
+    for (let T = 1; T <= 6 && !closed && !(r + R >= 10 || d !== null && u + w >= d); T++) {
+      let E = zy(b, i, o, f, c, g, h, v),
+        spent = (faced[b.name] = (faced[b.name] || 0) + 1) >= FACES && E.r !== "W";
       A.push({
+        ...(spent ? {
+          ret: !0
+        } : {}),
         b: T,
         r: E.r,
         runs: E.runs,
         batter: b.name
-      }), E.r === "W" ? (R++, r + R < 10 && x < e.length && (b = e[x], x++)) : (w += E.runs, E.runs % 2 === 1 && ([b, p] = [p, b]))
+      }), (E.r === "W" || spent) && (x < e.length ? (b = e[x], x++) : closed = !0), E.r === "W" ? R++ : (w += E.runs, E.runs % 2 === 1 && ([b, p] = [p, b]))
     }
     return [b, p] = [p, b], {
       balls: A,
@@ -11496,7 +11515,8 @@ Error generating stack: ` + l.message + `
       wkts: R,
       nextStriker: b,
       nextNonStriker: p,
-      nextBatIdx: x
+      nextBatIdx: x,
+      closed
     }
   }
 
@@ -11509,11 +11529,13 @@ Error generating stack: ` + l.message + `
       h = 0,
       v = [],
       A = {},
-      w = null;
-    for (let R = 1; R <= 20 && !(h >= 10 || i !== null && g >= i); R++) {
+      w = null,
+      faced = {},
+      closed = !1;
+    for (let R = 1; R <= OVERS && !(h >= 10 || closed || i !== null && g >= i); R++) {
       let b = rd(t, A, R, w);
       A[b.name] = (A[b.name] || 0) + 1, w = b.name;
-      let p = Ey(u, c, d, f, b, R, h, g, i, l, "Balanced", o, r);
+      let p = Ey(u, c, d, f, b, R, h, g, i, l, aiIntent(R, h, g, i), o, r, null, faced);
       if (g += p.runs, h += p.wkts, d = p.nextStriker, f = p.nextNonStriker, c = p.nextBatIdx, v.push({
           over: R,
           runs: p.runs,
@@ -11522,12 +11544,13 @@ Error generating stack: ` + l.message + `
           total: g,
           totalWkts: h,
           balls: p.balls
-        }), h >= 10 || i !== null && g >= i) break
+        }), closed = p.closed, h >= 10 || closed || i !== null && g >= i) break
     }
     return {
       total: g,
       wickets: h,
       overs: v.length,
+      closed,
       overHistory: v
     }
   }
@@ -11556,10 +11579,10 @@ Error generating stack: ` + l.message + `
       inn2Wkts: c.wickets,
       homeRuns: (d ? f : c).total,
       homeOvers: (d ? f : c).overHistory.length,
-      homeAllOut: (d ? f : c).wickets >= 10,
+      homeAllOut: allGone(d ? f : c),
       awayRuns: (d ? c : f).total,
       awayOvers: (d ? c : f).overHistory.length,
-      awayAllOut: (d ? c : f).wickets >= 10,
+      awayAllOut: allGone(d ? c : f),
       sc1: il(f.overHistory),
       sc2: il(c.overHistory)
     }
@@ -11583,7 +11606,7 @@ Error generating stack: ` + l.message + `
           fours: 0,
           sixes: 0,
           out: !1
-        }, t[o.batter].balls++, n[i].balls++, o.r === "W" ? (t[o.batter].out = !0, n[i].wkts++) : (t[o.batter].runs += o.runs, n[i].runs += o.runs, o.r === "4" && t[o.batter].fours++, o.r === "6" && t[o.batter].sixes++)
+        }, t[o.batter].balls++, n[i].balls++, o.ret && (t[o.batter].ret = !0), o.r === "W" ? (t[o.batter].out = !0, n[i].wkts++) : (t[o.batter].runs += o.runs, n[i].runs += o.runs, o.r === "4" && t[o.batter].fours++, o.r === "6" && t[o.batter].sixes++)
       })
     }), {
       batting: Object.values(t),
@@ -11594,7 +11617,7 @@ Error generating stack: ` + l.message + `
   function Z1(e, t, n, l, i) {
     try {
       let c = function(w) {
-          let R = w.runs + w.fours + w.sixes * 2 + (w.runs >= 50 ? 15 : w.runs >= 30 ? 6 : 0),
+          let R = w.runs + w.fours + w.sixes * 2 + (w.runs >= 30 ? 15 : w.runs >= 20 ? 6 : 0),
             b = w.bballs / 6,
             p = b > 0 ? w.conceded / b : 99,
             x = w.wkts * 22 + (b >= 1 ? Math.max(0, 8.5 - p) * b * 1.5 : 0) + (w.wkts >= 3 ? 12 : 0);
@@ -11744,8 +11767,8 @@ Error generating stack: ` + l.message + `
       i = t.home,
       o = t.away;
     if (l[i].p++, l[o].p++, n.winner === null ? (l[i].nr++, l[o].nr++, l[i].pts += 1, l[o].pts += 1) : n.winner === i ? (l[i].w++, l[i].pts += 2, l[o].l++) : (l[o].w++, l[o].pts += 2, l[i].l++), n.homeRuns != null && n.awayRuns != null) {
-      let r = n.homeAllOut ? 20 : n.homeOvers || 20,
-        u = n.awayAllOut ? 20 : n.awayOvers || 20;
+      let r = n.homeAllOut ? OVERS : n.homeOvers || OVERS,
+        u = n.awayAllOut ? OVERS : n.awayOvers || OVERS;
       l[i].runsFor += n.homeRuns, l[i].oversFor += r, l[i].runsAgainst += n.awayRuns, l[i].oversAgainst += u, l[o].runsFor += n.awayRuns, l[o].oversFor += u, l[o].runsAgainst += n.homeRuns, l[o].oversAgainst += r, [i, o].forEach(d => {
         l[d].nrr = l[d].oversFor > 0 && l[d].oversAgainst > 0 ? l[d].runsFor / l[d].oversFor - l[d].runsAgainst / l[d].oversAgainst : 0
       })
@@ -11790,10 +11813,10 @@ Error generating stack: ` + l.message + `
     };
     (e || []).forEach(l => {
       l && (l.batting.forEach(i => {
-        i.runs >= 50 ? n(i.name, .6) : i.runs >= 30 ? n(i.name, .3) : i.balls >= 8 && i.out && i.runs < 10 ? n(i.name, -.5) : i.balls >= 15 && i.runs < i.balls * .9 && n(i.name, -.2)
+        i.runs >= 30 ? n(i.name, .6) : i.runs >= 20 ? n(i.name, .3) : i.balls >= 5 && i.out && i.runs < 5 ? n(i.name, -.5) : i.balls >= 8 && i.runs < i.balls * .9 && n(i.name, -.2)
       }), l.bowling.forEach(i => {
         let o = i.balls / 6;
-        i.wkts >= 3 ? n(i.name, .6) : i.wkts === 2 ? n(i.name, .3) : o >= 3 && i.wkts === 0 && i.runs / o > 10 && n(i.name, -.4)
+        i.wkts >= 3 ? n(i.name, .6) : i.wkts === 2 ? n(i.name, .3) : o >= 2 && i.wkts === 0 && i.runs / o > 10 && n(i.name, -.4)
       }))
     })
   }
@@ -15225,8 +15248,8 @@ function mv({playerTeamId:e,
               d: "Up to 8 overseas in squad, but only 4 in the playing XI at any time."
             }, {
               icon: "\u26A1",
-              t: "Impact Player",
-              d: "Each team gets one substitution per match. Introduce an extra batter or bowler at a key moment."
+              t: "7 overs a side",
+              d: "A batter faces at most 15 balls, then retires for the next one. Anyone in your XI can bowl: any two players bowl up to 2 overs, everyone else 1."
             }, {
               icon: "\u{1F3C5}",
               t: "T20L Retention",
@@ -15279,7 +15302,7 @@ function mv({playerTeamId:e,
     return t === 1 ? (0, a.jsx)(o, {}) : LCB.Start({
       app: y.app,
       btn: y.btn,
-      build: "2026-12-28-E · 2027 players",
+      build: "2026-12-29-A · 7 overs",
       onStart: e,
       onHelp: () => n(1)
     })
@@ -15798,16 +15821,12 @@ function mv({playerTeamId:e,
     teamId: e,
     onConfirm: t,
     initialXI: n,
-    initialSubs: l,
     editMode: i,
     onCancel: o,
     onBack: r
   }) {
     let u = M[e],
-      [d, f] = (0, D.useState)(1),
       [c, g] = (0, D.useState)(() => n && n.length === 11 ? [...n] : Ll(u.players).map(m => m.name)),
-      [h, v] = (0, D.useState)(() => l ? [...l] : []),
-      lcbTop = LCB.useTop(d),
       A = [...u.players].sort((m, B) => {
         let C = {
           WKB: 0,
@@ -15823,7 +15842,7 @@ function mv({playerTeamId:e,
       b = w.some(m => m.role === "WK" || m.role === "WKB"),
       p = w.filter(m => m.bowl >= 55 || m.role === "BOWL").length,
       x = w.filter(m => m.overseas).length,
-      T = c.length === 11 && b && p >= 5 && x <= 4,
+      T = c.length === 11 && b && x <= 4,
       E = m => {
         let B = u.players.find(C => C.name === m);
         return B && B.overseas
@@ -15834,142 +15853,8 @@ function mv({playerTeamId:e,
           return
         }
         c.length >= 11 || E(m) && x >= 4 || g(B => [...B, m])
-      },
-      k = m => h.includes(m) ? v(B => B.filter(C => C !== m)) : h.length < 4 ? v(B => [...B, m]) : null;
-    return d === 2 ? (0, a.jsxs)("div", {
-      style: y.app,
-      children: [(0, a.jsxs)("div", {
-        style: y.hdr,
-        children: [(0, a.jsx)("div", {
-          style: {
-            fontSize: 21,
-            fontFamily: "Lilita,Baloo,system-ui",
-            fontWeight: 400,
-            color: s.gold
-          },
-          children: "NAME 4 IMPACT SUBS"
-        }), (0, a.jsx)("div", {
-          style: {
-            color: s.muted,
-            fontSize: 13
-          },
-          children: "One can replace a player mid-match as Impact Player"
-        }), (0, a.jsxs)("div", {
-          style: {
-            marginTop: 6,
-            ...y.tag(h.length === 4 ? s.green : s.gold)
-          },
-          children: [h.length, "/4 selected"]
-        })]
-      }), (0, a.jsxs)("div", {
-        style: {
-          overflowY: "auto",
-          padding: "8px 16px"
-        },
-        children: [(0, a.jsx)("div", {
-          style: {
-            color: s.muted,
-            fontSize: 12,
-            letterSpacing: 1,
-            padding: "10px 0 6px"
-          },
-          children: "BENCH PLAYERS"
-        }), R.map(m => {
-          let B = h.includes(m.name);
-          return (0, a.jsxs)("div", {
-            onClick: () => k(m.name),
-            style: {
-              ...y.card,
-              padding: "10px 12px",
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              border: `3px solid ${B?u.color+"88":s.border}`,
-              background: B ? u.color + "18" : s.card,
-              cursor: "pointer",
-              marginBottom: 7
-            },
-            children: [(0, a.jsx)("div", {
-              style: {
-                width: 34,
-                height: 34,
-                borderRadius: "50%",
-                background: B ? u.color : "#6C50B8",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 15,
-                flexShrink: 0
-              },
-              children: B ? "\u2713" : "+"
-            }), (0, a.jsxs)("div", {
-              style: {
-                flex: 1
-              },
-              children: [(0, a.jsx)("div", {
-                style: {
-                  fontSize: 15,
-                  fontWeight: 700,
-                  color: B ? s.text : s.soft
-                },
-                children: m.name
-              }), (0, a.jsxs)("div", {
-                style: {
-                  display: "flex",
-                  gap: 5,
-                  marginTop: 2,
-                  flexWrap: "wrap"
-                },
-                children: [Dl(m.role), m.bat > 65 && (0, a.jsxs)("span", {
-                  style: {
-                    fontSize: 13,
-                    color: s.blue
-                  },
-                  children: ["BAT ", m.bat]
-                }), m.bowl > 65 && (0, a.jsxs)("span", {
-                  style: {
-                    fontSize: 13,
-                    color: s.green
-                  },
-                  children: ["BWL ", m.bowl]
-                }), m.form > 5 && (0, a.jsx)("span", {
-                  style: {
-                    fontSize: 13,
-                    color: s.gold
-                  },
-                  children: "\u{1F525}"
-                })]
-              })]
-            })]
-          }, m.name)
-        })]
-      }), (0, a.jsxs)("div", {
-        style: {
-          padding: "12px 16px",
-          borderTop: `3px solid ${s.border}`,
-          background: "#2F1A70",
-          position: "sticky",
-          bottom: 0,
-          zIndex: 5
-        },
-        children: [i && (0, a.jsx)("button", {
-          style: {
-            ...y.btn("#1A2235", s.soft),
-            marginBottom: 8,
-            fontSize: 13,
-            padding: "10px"
-          },
-          onClick: () => o && o(),
-          children: "\u2715 Cancel \u2014 keep current XI"
-        }), (0, a.jsx)("button", {
-          style: {
-            ...y.btn(h.length === 4 ? "linear-gradient(135deg,#F4A200,#E8870A)" : "#1A2235", h.length === 4 ? "#000" : s.muted)
-          },
-          onClick: () => h.length === 4 && t(w, R.filter(m => h.includes(m.name))),
-          children: h.length === 4 ? i ? "\u2713 Confirm XI for this match \u2192" : "\u2713 Confirm & Start Season \u2192" : "Select 4 subs to continue"
-        })]
-      })]
-    }) : (0, a.jsxs)("div", {
+      };
+    return (0, a.jsxs)("div", {
       style: y.app,
       children: [(0, a.jsxs)("div", {
         style: {
@@ -16048,9 +15933,9 @@ function mv({playerTeamId:e,
             children: b ? "\u2713 WK" : "\u2717 Need WK"
           }), (0, a.jsx)("span", {
             style: {
-              ...y.tag(p >= 5 ? s.green : s.red)
+              ...y.tag(p >= 5 ? s.green : s.gold)
             },
-            children: p >= 5 ? `\u2713 ${p} bowlers` : `\u2717 Need ${5-p} more`
+            children: p >= 5 ? `\u2713 ${p} bowlers` : `${p} regular bowler${p===1?"":"s"}`
           }), (0, a.jsx)("span", {
             style: {
               ...y.tag(x <= 4 ? s.green : s.red)
@@ -16223,16 +16108,25 @@ function mv({playerTeamId:e,
               ...y.btn(T ? "linear-gradient(135deg,#F4A200,#E8870A)" : "#1A2235", T ? "#000" : s.muted),
               flex: 2
             },
-            onClick: () => T && f(2),
-            children: "Next: Pick Subs \u2192"
+            onClick: () => T && t(w, []),
+            children: i ? "\u2713 Confirm XI for this match \u2192" : "\u2713 Confirm & Start Season \u2192"
           })]
+        }), i && (0, a.jsx)("button", {
+          style: {
+            ...y.btn("#1A2235", s.soft),
+            marginTop: 8,
+            fontSize: 13,
+            padding: "10px"
+          },
+          onClick: () => o && o(),
+          children: "\u2715 Cancel \u2014 keep current XI"
         }), !T && (0, a.jsx)("div", {
           style: {
             color: s.red,
             fontSize: 12,
             textAlign: "center"
           },
-          children: "Need 11 players, 1 WK, 5+ bowling options, max 4 overseas"
+          children: "Need 11 players, 1 WK, max 4 overseas"
         })]
       })]
     })
@@ -17449,7 +17343,7 @@ function mv({playerTeamId:e,
                   style: {
                     ...y.tag(s.blue)
                   },
-                  children: ["Avg: ", v.avg]
+                  children: ["Avg: ", Math.round(v.avg * (v.spin ? .355 : .39))]
                 }), v.dew && (0, a.jsx)("div", {
                   style: {
                     ...y.tag(s.red),
@@ -17919,7 +17813,6 @@ function mv({playerTeamId:e,
     fix: e,
     playerTeamId: t,
     playerXI: n,
-    playerSubs: l,
     batFirst: i,
     oppTeamId: o,
     onComplete: r,
@@ -17974,16 +17867,20 @@ function mv({playerTeamId:e,
         wickets: 0,
         overNum: 1,
         overHistory: [],
-        impactUsed: !1,
         phase: st ? "PICK_BOWLER" : "AWAIT_OVER",
         currentBowler: null,
         lastOver: null
       }
     }
-    let [T, E] = (0, D.useState)(() => x(w, R, 1, null, A, !A)), [z, k] = (0, D.useState)(null), [m, B] = (0, D.useState)("INN1"), [C, H] = (0, D.useState)(() => !A), [$, W] = (0, D.useState)(null), [Y, K] = (0, D.useState)(null), [re, V] = (0, D.useState)("plan"), [X, ce] = (0, D.useState)(null), [be, Ie] = (0, D.useState)(!1), [Qe, ie] = (0, D.useState)(!1), [Ue, ze] = (0, D.useState)(!1), [de, Yt] = (0, D.useState)("Balanced"), [fe, nn] = (0, D.useState)("BATSMAN"), Mt = (0, D.useRef)(null), te = m === "INN1" ? T : z, Ae = m === "INN1" ? E : k;
+    let [T, E] = (0, D.useState)(() => x(w, R, 1, null, A, !A)), [z, k] = (0, D.useState)(null), [m, B] = (0, D.useState)("INN1"), [C, H] = (0, D.useState)(() => !A), [$, W] = (0, D.useState)(null), [Y, K] = (0, D.useState)(null), [re, V] = (0, D.useState)("plan"), [X, ce] = (0, D.useState)(null), [be, Ie] = (0, D.useState)(!1), [Qe, ie] = (0, D.useState)(!1), [de, Yt] = (0, D.useState)("Balanced"), Mt = (0, D.useRef)(null), te = m === "INN1" ? T : z, Ae = m === "INN1" ? E : k;
     (0, D.useEffect)(() => {
       Mt.current && Mt.current.lastElementChild && (Mt.current.scrollTop = Mt.current.lastElementChild.offsetTop - Mt.current.offsetTop - 4)
     }, [te?.overHistory?.length]);
+
+    // Balls each batter still at the crease has faced so far.
+    function facedBy(scores) {
+      return Object.fromEntries(Object.entries(scores).map(([k, v]) => [k, v.balls]))
+    }
 
     function De(O, _, P) {
       let {
@@ -18000,7 +17897,7 @@ function mv({playerTeamId:e,
         inningsNum: oe,
         target: ae,
         playerBats: ge
-      } = O, ne = Ey(Re, He, st, xe, _, j, U, S, ae, g, ge ? de : "Balanced", ge ? 0 : ll, ge ? ll : 0, ge ? null : P || null), rt = {
+      } = O, ne = Ey(Re, He, st, xe, _, j, U, S, ae, g, ge ? de : aiIntent(j, U, S, ae), ge ? 0 : ll, ge ? ll : 0, ge ? null : P || null, facedBy(ee)), rt = {
         ...Me,
         [_.name]: (Me[_.name] || 0) + 1
       }, mt = {
@@ -18043,15 +17940,18 @@ function mv({playerTeamId:e,
         let Ln = ee[pe] && ee[pe].runs || 0,
           ga = xt[pe].runs,
           ha = pe.split(" ").pop();
-        Ln < 50 && ga >= 50 && ga < 100 && jl.push(`\u2B50 Fifty for ${ha} (${ga})`), Ln < 100 && ga >= 100 && jl.push(`\u{1F4AF} Hundred for ${ha}!`)
+        Ln < 30 && ga >= 30 && ga < 50 && jl.push(`\u2B50 ${ga} for ${ha}`), Ln < 50 && ga >= 50 && jl.push(`\u{1F4AF} Fifty for ${ha} (${ga})!`)
       }), [50, 100, 150, 200, 250].forEach(pe => {
         S < pe && fa >= pe && jl.push(`\u{1F522} ${pe} up`)
+      });
+      ne.balls.forEach(pe => {
+        pe.ret && jl.push(`${pe.batter.split(" ").pop()} retires after ${FACES} balls`)
       });
       {
         let pe = ln[_.name] && ln[_.name].wickets || 0,
           Ln = mt[_.name].wickets,
           ga = _.name.split(" ").pop();
-        [3, 4, 5].forEach(ha => {
+        [2, 3, 4, 5].forEach(ha => {
           pe < ha && Ln >= ha && jl.push(`\u{1F3AF} ${ga} \u2014 ${ha} wickets!`)
         })
       }
@@ -18077,7 +17977,7 @@ function mv({playerTeamId:e,
           milestones: jl,
           ballType: P || null
         },
-        Ot = Ul >= 10 || j >= 20 || ae !== null && fa >= ae;
+        Ot = Ul >= 10 || ne.closed || j >= OVERS || ae !== null && fa >= ae;
       return {
         ...O,
         striker: ne.nextStriker,
@@ -18087,6 +17987,7 @@ function mv({playerTeamId:e,
         bowlerFigures: mt,
         total: fa,
         wickets: Ul,
+        closed: ne.closed,
         overNum: j + 1,
         overHistory: [...O.overHistory, Gl],
         batScores: xt,
@@ -18127,14 +18028,17 @@ function mv({playerTeamId:e,
         striker: xe,
         nonStriker: Me,
         nextBatIdx: ln
-      } = X, S = te, U = S.playerBats ? 0 : ll, j = S.playerBats ? ll : 0, ee = zy(xe, _, S.overNum, g, S.battingIntent || de, U, j, O || null), oe = [...st, {
+      } = X, S = te, U = S.playerBats ? 0 : ll, j = S.playerBats ? ll : 0, ee = zy(xe, _, S.overNum, g, S.playerBats ? de : aiIntent(S.overNum, S.wickets, S.total, S.target), U, j, O || null), spent = ee.r !== "W" && (S.batScores[xe.name]?.balls || 0) + st.filter(Ot => Ot.batter === xe.name).length + 1 >= FACES, closed = (ee.r === "W" || spent) && ln >= S.order.length, oe = [...st, {
+        ...(spent ? {
+          ret: !0
+        } : {}),
         b: P,
         r: ee.r,
         runs: ee.runs,
         batter: xe.name,
         ballType: O
       }], ae = Re, ge = He, Ye = xe, Ze = Me, pt = ln;
-      if (ee.r === "W" ? (ge++, S.wickets + ge < 10 && pt < S.order.length && (Ye = S.order[pt], pt++)) : (ae += ee.runs, ee.runs % 2 === 1 && ([Ye, Ze] = [Ze, Ye])), P >= 6 || S.wickets + ge >= 10 || S.target !== null && S.total + ae >= S.target) {
+      if ((ee.r === "W" || spent) && !closed && (Ye = S.order[pt], pt++), ee.r === "W" ? ge++ : (ae += ee.runs, ee.runs % 2 === 1 && ([Ye, Ze] = [Ze, Ye])), P >= 6 || closed || S.wickets + ge >= 10 || S.target !== null && S.total + ae >= S.target) {
         let ne = ae,
           rt = ge;
         [Ye, Ze] = [Ze, Ye];
@@ -18188,10 +18092,10 @@ function mv({playerTeamId:e,
             balls: oe,
             striker: xe.name,
             note: null,
-            milestones: [],
+            milestones: oe.filter(Ot => Ot.ret).map(Ot => `${Ot.batter.split(" ").pop()} retires after ${FACES} balls`),
             ballType: "ball-by-ball"
           },
-          kt = xt >= 10 || S.overNum >= 20 || S.target !== null && Ul >= S.target,
+          kt = xt >= 10 || closed || S.overNum >= OVERS || S.target !== null && Ul >= S.target,
           Gl = {
             ...S,
             striker: Ye,
@@ -18201,6 +18105,7 @@ function mv({playerTeamId:e,
             bowlerFigures: mt,
             total: Ul,
             wickets: xt,
+            closed,
             overNum: jl,
             overHistory: [...S.overHistory, yi],
             batScores: Pe,
@@ -18237,46 +18142,6 @@ function mv({playerTeamId:e,
         O = De(O, P), _++
       }
       Ae(O), O.phase === "COMPLETE" && Ct(O)
-    }
-
-    function Wl(O) {
-      ze(!1), ie(!1), Ae(_ => {
-        if (_.impactUsed) return _;
-        let P = {
-          ..._.batScores,
-          [O.name]: {
-            runs: 0,
-            balls: 0,
-            fours: 0,
-            sixes: 0,
-            out: !1
-          }
-        };
-        return {
-          ..._,
-          impactUsed: !0,
-          striker: O,
-          batScores: P,
-          phase: _.playerBowls ? "PICK_BOWLER" : "AWAIT_OVER"
-        }
-      })
-    }
-
-    function An(O, _) {
-      ze(!1), Ae(P => {
-        if (P.impactUsed) return P;
-        let Re = [...P.bowlXI.filter(He => He.name !== _.name && He.name !== O.name), O];
-        return {
-          ...P,
-          impactUsed: !0,
-          bowlXI: Re,
-          phase: "PICK_BOWLER"
-        }
-      }), H(!0)
-    }
-
-    function Hl(O) {
-      nn(O), H(!1), ie(!1), ze(!0)
     }
 
     function Ct(O) {
@@ -18342,9 +18207,8 @@ function mv({playerTeamId:e,
       target: G,
       playerBats: F,
       playerBowls: Oe,
-      impactUsed: Ve,
       phase: ot
-    } = te, wn = bowlChoices(te.bowlXI, Se, te.currentBowler?.name), pn = V1(te.bowlXI, Se), da = te.order.slice(te.nextBatIdx).filter(O => O.name !== I?.name && O.name !== J?.name), Wt = te.bowlXI.filter(O => (Se[O.name] || 0) === 0 && O.name !== I?.name && O.name !== J?.name), Nn = q - 1, _l = Nn > 0 ? (it / Nn).toFixed(2) : "0.00", gi = Math.max(0, (21 - q) * 6), hi = G ? Math.max(0, G - it) : null, mr = hi !== null && gi > 0 ? (hi * 6 / gi).toFixed(2) : null, zo = F ? f.short : c.short;
+    } = te, wn = bowlChoices(te.bowlXI, Se, te.currentBowler?.name), da = te.order.slice(te.nextBatIdx).filter(O => O.name !== I?.name && O.name !== J?.name), Nn = q - 1, _l = Nn > 0 ? (it / Nn).toFixed(2) : "0.00", gi = Math.max(0, (OVERS + 1 - q) * 6), hi = G ? Math.max(0, G - it) : null, mr = hi !== null && gi > 0 ? (hi * 6 / gi).toFixed(2) : null, zo = F ? f.short : c.short;
     return (0, a.jsxs)("div", {
       style: {
         ...y.app,
@@ -18405,7 +18269,7 @@ function mv({playerTeamId:e,
                 fontSize: 12,
                 color: s.muted
               },
-              children: [q - 1, " overs"]
+              children: [q - 1, "/", OVERS, " overs"]
             })]
           })]
         }), G && (0, a.jsxs)("div", {
@@ -18439,7 +18303,7 @@ function mv({playerTeamId:e,
                 color: G - it <= 0 ? s.green : s.gold
               },
               children: Math.max(0, G - it)
-            }), " off ", Math.max(0, (21 - q) * 6), "b"]
+            }), " off ", Math.max(0, (OVERS + 1 - q) * 6), "b"]
           })]
         }), (I || J) && (0, a.jsx)("div", {
           style: {
@@ -18481,7 +18345,7 @@ function mv({playerTeamId:e,
                   color: s.muted,
                   fontSize: 13
                 },
-                children: ["(", Q[O.name]?.balls || 0, ")"]
+                children: ["(", Q[O.name]?.balls || 0, "/", FACES, ")"]
               })]
             })]
           }, O.name))
@@ -18782,16 +18646,7 @@ function mv({playerTeamId:e,
               display: "flex",
               gap: 8
             },
-            children: [!Ve && l.length > 0 && (0, a.jsx)("button", {
-              style: {
-                ...y.btn("#1A2235", s.gold),
-                flex: 1,
-                fontSize: 13,
-                padding: "10px"
-              },
-              onClick: () => Hl("BATSMAN"),
-              children: "\u26A1 Impact"
-            }), (0, a.jsx)("button", {
+            children: [(0, a.jsx)("button", {
               style: {
                 ...y.btn("#1A2235", s.soft),
                 flex: 1,
@@ -19155,7 +19010,7 @@ function mv({playerTeamId:e,
               color: s.muted,
               marginBottom: 10
             },
-            children: re === "simple" ? "Select your bowler \u2014 the over will auto-simulate." : re === "plan" ? "Select your bowler, then choose a delivery type for the over." : "Select your bowler, then choose your delivery before each ball."
+            children: (re === "simple" ? "Select your bowler \u2014 the over will auto-simulate." : re === "plan" ? "Select your bowler, then choose a delivery type for the over." : "Select your bowler, then choose your delivery before each ball.") + " Anyone can bowl. Two players can bowl 2 overs, the rest 1 each."
           }), (0, a.jsxs)("div", {
             style: {
               background: "#2F1A70",
@@ -19211,7 +19066,7 @@ function mv({playerTeamId:e,
                   style: {
                     color: s.soft
                   },
-                  children: [" ", Q[O.name]?.runs || 0, "(", Q[O.name]?.balls || 0, ")"]
+                  children: [" ", Q[O.name]?.runs || 0, "(", Q[O.name]?.balls || 0, "/", FACES, ")"]
                 })]
               }, O.name))
             }), (0, a.jsxs)("div", {
@@ -19222,29 +19077,9 @@ function mv({playerTeamId:e,
               },
               children: ["Yet to bat: ", da.length ? da.map(O => O.name.split(" ").pop()).join(", ") : "\u2014 none left \u2014"]
             })]
-          }), !Ve && l.length > 0 && (0, a.jsx)("button", {
-            style: {
-              ...y.btn("#1A2235", s.gold),
-              marginBottom: 10,
-              fontSize: 13,
-              padding: "9px"
-            },
-            onClick: () => Hl("BOWLER"),
-            children: "\u26A1 Use Impact Player (extra bowler)"
-          }), pn && (0, a.jsx)("div", {
-            style: {
-              background: `${s.gold}18`,
-              border: `1px solid ${s.gold}44`,
-              borderRadius: 10,
-              padding: "8px 12px",
-              marginBottom: 8,
-              fontSize: 12,
-              color: s.gold
-            },
-            children: "\u26A0\uFE0F All regular bowlers have completed their 4 overs. Any player can bowl \u2014 choose wisely."
           }), wn.map(O => {
             let _ = Z[O.name],
-              P = 4 - (Se[O.name] || 0),
+              P = oversLeft(Se, O.name),
               Re = fy(O),
               He = gy(O),
               st = fd(O),
@@ -19253,7 +19088,7 @@ function mv({playerTeamId:e,
               style: {
                 ...y.card,
                 marginBottom: 8,
-                border: `3px solid ${xe?s.gold+"88":pn&&O.bowl<52?s.gold+"44":s.border}`,
+                border: `3px solid ${xe?s.gold+"88":s.border}`,
                 background: xe ? `${s.gold}0A` : void 0
               },
               children: [(0, a.jsxs)("div", {
@@ -19303,7 +19138,7 @@ function mv({playerTeamId:e,
                         color: s.muted
                       },
                       children: ["BWL ", O.bowl]
-                    }), pn && O.bowl < 52 && (0, a.jsx)("span", {
+                    }), O.bowl < 52 && O.role !== "BOWL" && (0, a.jsx)("span", {
                       style: {
                         ...y.tag(s.gold),
                         fontSize: 11.5,
@@ -19456,150 +19291,6 @@ function mv({playerTeamId:e,
             }, O.name)
           })]
         })
-      }), Ue && (0, a.jsx)("div", {
-        style: y.modal,
-        children: (0, a.jsxs)("div", {
-          style: y.modalBox,
-          children: [(0, a.jsx)("div", {
-            style: {
-              fontSize: 18,
-              fontFamily: "Lilita,Baloo,system-ui",
-              fontWeight: 400,
-              color: s.gold,
-              marginBottom: 4
-            },
-            children: "\u26A1 IMPACT PLAYER"
-          }), fe === "BATSMAN" ? (0, a.jsxs)(a.Fragment, {
-            children: [(0, a.jsx)("div", {
-              style: {
-                fontSize: 13,
-                color: s.soft,
-                marginBottom: 10
-              },
-              children: "Select your substitute. They come in to bat immediately \u2014 one-time use."
-            }), l.map(O => (0, a.jsx)("div", {
-              onClick: () => Wl(O),
-              style: {
-                ...y.card,
-                cursor: "pointer",
-                marginBottom: 8,
-                border: `1px solid ${s.gold}33`
-              },
-              children: (0, a.jsxs)("div", {
-                style: {
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10
-                },
-                children: [(0, a.jsxs)("div", {
-                  style: {
-                    flex: 1
-                  },
-                  children: [(0, a.jsx)("div", {
-                    style: {
-                      fontSize: 16,
-                      fontFamily: "Lilita,Baloo,system-ui",
-                      fontWeight: 400,
-                      color: s.gold
-                    },
-                    children: O.name
-                  }), (0, a.jsxs)("div", {
-                    style: {
-                      display: "flex",
-                      gap: 6,
-                      marginTop: 2
-                    },
-                    children: [Dl(O.role), (0, a.jsxs)("span", {
-                      style: {
-                        fontSize: 12,
-                        color: s.blue
-                      },
-                      children: ["BAT ", O.bat]
-                    }), O.form > 5 && (0, a.jsx)("span", {
-                      style: {
-                        fontSize: 12,
-                        color: s.gold
-                      },
-                      children: "\u{1F525}"
-                    })]
-                  })]
-                }), (0, a.jsx)("div", {
-                  style: {
-                    fontSize: 13,
-                    color: s.green,
-                    fontWeight: 700
-                  },
-                  children: "SEND IN \u2192"
-                })]
-              })
-            }, O.name))]
-          }) : (0, a.jsxs)(a.Fragment, {
-            children: [(0, a.jsx)("div", {
-              style: {
-                fontSize: 13,
-                color: s.soft,
-                marginBottom: 4
-              },
-              children: "Bring in an extra bowler. They replace someone who hasn't bowled yet."
-            }), (0, a.jsx)("div", {
-              style: {
-                fontSize: 12,
-                color: s.muted,
-                marginBottom: 10
-              },
-              children: "Choose sub \u2192 then choose who they replace:"
-            }), l.map(O => (0, a.jsxs)("div", {
-              style: {
-                ...y.card,
-                marginBottom: 8,
-                border: `1px solid ${s.gold}22`
-              },
-              children: [(0, a.jsxs)("div", {
-                style: {
-                  fontWeight: 700,
-                  fontSize: 15,
-                  color: s.gold,
-                  marginBottom: 6
-                },
-                children: [O.name, " ", (0, a.jsxs)("span", {
-                  style: {
-                    color: s.muted,
-                    fontWeight: 400,
-                    fontSize: 12
-                  },
-                  children: ["BWL ", O.bowl]
-                })]
-              }), Wt.length === 0 ? (0, a.jsx)("div", {
-                style: {
-                  color: s.muted,
-                  fontSize: 13
-                },
-                children: "All players have bowled \u2014 cannot replace anyone"
-              }) : Wt.slice(0, 4).map(_ => (0, a.jsxs)("button", {
-                onClick: () => An(O, _),
-                style: {
-                  ...y.btn("#1A2235", s.soft),
-                  marginBottom: 4,
-                  fontSize: 13,
-                  padding: "8px",
-                  textAlign: "left"
-                },
-                children: ["\u2190 Replace ", _.name]
-              }, _.name))]
-            }, O.name))]
-          }), (0, a.jsx)("button", {
-            style: {
-              ...y.btn("#2F1A70", s.muted),
-              marginTop: 4,
-              fontSize: 13,
-              padding: "10px"
-            },
-            onClick: () => {
-              ze(!1), H(te.phase === "PICK_BOWLER"), ie(te.phase === "PICK_BATSMAN")
-            },
-            children: "\u2715 Cancel"
-          })]
-        })
       })]
     })
   }
@@ -19686,7 +19377,7 @@ function mv({playerTeamId:e,
                   color: s.green,
                   fontSize: 12
                 },
-                children: "not out"
+                children: m.ret ? "retired" : "not out"
               })]
             }), (0, a.jsx)("td", {
               style: {
@@ -20267,7 +19958,6 @@ function Cv({
         fix: z.fix,
         playerTeamId: t,
         playerXI: n,
-        playerSubs: l,
         batFirst: "player",
         oppTeamId: V ? z.t2id : z.t1id,
         onComplete: X => {
@@ -20676,7 +20366,7 @@ function Cv({
             n: 4,
             icon: "\u{1F3CF}",
             t: "Build your XI",
-            d: "Select 11 players from your squad plus 4 Impact Subs. Choose your captain and batting order."
+            d: "Select 11 players from your squad. Anyone in it can bat or bowl. Choose your captain and batting order."
           }, {
             n: 5,
             icon: "\u26A1",
@@ -20685,8 +20375,8 @@ function Cv({
           }, {
             n: 6,
             icon: "\u{1F3AF}",
-            t: "Impact Player",
-            d: "Once per match, swap a player mid-game. Use it to bring in an extra bowler or a power hitter at the right moment."
+            t: "7 overs a side",
+            d: "A batter faces at most 15 balls, then retires for the next one. That is not a wicket. Anyone in your XI can bowl: any two players bowl up to 2 overs, everyone else 1. After a match one of your players may be injured and miss 1 or 2 games."
           }, {
             n: 7,
             icon: "\u{1F3C6}",
@@ -25343,10 +25033,10 @@ function st(S){if(R.clMatch)return lcbFinishCL(S);let U=R.home===i?R.away:R.home
           winner: S.winner,
           homeRuns: ee.total,
           homeOvers: ee.overHistory.length,
-          homeAllOut: ee.wickets >= 10,
+          homeAllOut: allGone(ee),
           awayRuns: oe.total,
           awayOvers: oe.overHistory.length,
-          awayAllOut: oe.wickets >= 10
+          awayAllOut: allGone(oe)
         },
         ge = h.map(rt => rt.id === R.id ? {
           ...rt,
@@ -25478,7 +25168,6 @@ function st(S){if(R.clMatch)return lcbFinishCL(S);let U=R.home===i?R.away:R.home
         teamId: i,
         editMode: !0,
         initialXI: d.map(S => S.name),
-        initialSubs: c.map(S => S.name),
         onConfirm: (S, U) => {
           if (f(S), g(U), k(null), !S.some(j => j.name === m)) {
             let j = [...S].sort((ee, oe) => oe.bat + oe.bowl + oe.form * 4 - (ee.bat + ee.bowl + ee.form * 4))[0];
@@ -25544,7 +25233,6 @@ function st(S){if(R.clMatch)return lcbFinishCL(S);let U=R.home===i?R.away:R.home
         fix: R,
         playerTeamId: i,
         playerXI: d,
-        playerSubs: c,
         batFirst: R.batFirst || "player",
         oppTeamId: R.oppTeamId || Object.keys(M).find(S => S !== i),
         batOrderNames: z,

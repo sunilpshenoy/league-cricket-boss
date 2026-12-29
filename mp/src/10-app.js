@@ -3282,18 +3282,16 @@
     const okNow = n => squad.some(p => p.name === n) && !injured[n];
     const kept = ((last && last.order) || []).filter(okNow);
     const [order, setOrder] = R.useState(kept);
-    const [impact, setImpact] = R.useState(last && last.impact && okNow(last.impact) && !kept.includes(last.impact) ? last.impact : null);
     const [saving, setSaving] = R.useState(!1);
     const XI_SIZE = 11;
 
     function autoPick() {
       const a = ENG.pickXI(squad, injured);
-      setOrder(a.order), setImpact(a.impact)
+      setOrder(a.order)
     }
 
     function toggleOrder(name) {
       if (injured[name]) return;
-      if (impact === name) setImpact(null);
       setOrder(o => {
         if (o.includes(name)) return o.filter(x => x !== name);
         if (o.length >= XI_SIZE) return o;
@@ -3303,11 +3301,10 @@
     async function submit() {
       if (order.length !== XI_SIZE) return;
       setSaving(!0);
-      await onSave(order, impact || null);
+      await onSave(order);
       setSaving(!1)
     }
     const pitch = ground && PITCH_DB[ground];
-    const nonXI = squad.filter(p => !order.includes(p.name) && !injured[p.name]);
     const xiPlayers = squad.filter(p => order.includes(p.name));
     const hasWK = xiPlayers.some(p => p.role === "WK" || p.role === "WKB");
     const bowlOptions = xiPlayers.filter(p => p.role === "BOWL" || p.role === "AR").length;
@@ -3427,7 +3424,7 @@
             },
             children: "\u26A1 Auto XI"
           }), (0, f.jsx)("button", {
-            onClick: () => (setOrder([]), setImpact(null)),
+            onClick: () => setOrder([]),
             style: {
               ...B.btn(d.cardHi, d.soft),
               fontSize: 13,
@@ -3530,53 +3527,6 @@
             marginBottom: 8
           }
         }),
-        (0, f.jsx)("div", {
-          style: {
-            ...B.label,
-            marginBottom: 8
-          },
-          children: "IMPACT PLAYER (optional \u2014 must be someone NOT in your XI above)"
-        }),
-        order.length < XI_SIZE ? (0, f.jsx)("div", {
-          style: {
-            fontSize: 12,
-            color: d.muted,
-            marginBottom: 22
-          },
-          children: "Finish picking your XI first"
-        }) : (0, f.jsx)("div", {
-          style: {
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 6,
-            marginBottom: 22
-          },
-          children: nonXI.map(p => (0, f.jsxs)("button", {
-            onClick: () => setImpact(impact === p.name ? null : p.name),
-            style: {
-              ...B.btn(impact === p.name ? `linear-gradient(135deg,${d.purple},#6B21A8)` : d.cardHi, impact === p.name ? "#fff" : d.text),
-              width: "auto",
-              fontSize: 12,
-              padding: "6px 10px",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 2
-            },
-            children: [
-              (0, f.jsx)("span", {
-                children: p.name
-              }),
-              (0, f.jsx)("span", {
-                style: {
-                  fontSize: 11.5,
-                  opacity: .75
-                },
-                children: roleRatingLabel(p)
-              })
-            ]
-          }, p.name))
-        }),
         (0, f.jsx)("button", {
           disabled: order.length !== XI_SIZE || saving,
           onClick: submit,
@@ -3617,61 +3567,61 @@
   };
   const PITCH_DB = {
     "Mumbai Central Ground": {
-      avg: 178,
+      avg: 69,
       pitchType: "flat",
       dew: false,
       note: "Traditionally quick and true, with the best batting strip in the competition. Pace and carry reward genuine fast bowling."
     },
     "Chennai Cricket Ground": {
-      avg: 152,
+      avg: 59,
       pitchType: "dry",
       dew: true,
-      note: "Spin paradise. Dry surface turns square from over 8. Low totals expected."
+      note: "Spin paradise. Dry surface turns square from the third over. Low totals expected."
     },
     "Bengaluru Cricket Ground": {
-      avg: 182,
+      avg: 71,
       pitchType: "flat",
       dew: false,
       note: "High altitude, thin air — the ball carries. A hitter's paradise, chase-friendly under lights."
     },
     "Ahmedabad International Ground": {
-      avg: 168,
+      avg: 66,
       pitchType: "flat",
       dew: false,
       note: "Biggest ground in the world. Good all-round surface — no extreme favours."
     },
     "Kolkata Cricket Ground": {
-      avg: 172,
+      avg: 67,
       pitchType: "spin",
       dew: true,
-      note: "Slow track. Spinners dominate mid-overs. Grip and turn from over 6 onward."
+      note: "Slow track. Spinners dominate the middle overs. Grip and turn from over 3 onward."
     },
     "Delhi Cricket Ground": {
-      avg: 170,
+      avg: 66,
       pitchType: "dry",
       dew: false,
-      note: "Dusty pitch — improves for batting in the death. Pack spinners for overs 7-14."
+      note: "Dusty pitch — improves for batting in the death. Save spinners for overs 3-5."
     },
     "Lucknow Cricket Ground": {
-      avg: 158,
+      avg: 62,
       pitchType: "seam",
       dew: false,
       note: "Fresh, well-grassed square. Historically low-scoring — new-ball swing matters early."
     },
     "Punjab Cricket Ground": {
-      avg: 180,
+      avg: 70,
       pitchType: "flat",
       dew: false,
       note: "Flat, small boundaries. Batting-friendly all through — bowlers need variations to survive."
     },
     "Rajasthan Cricket Ground": {
-      avg: 174,
+      avg: 68,
       pitchType: "flat",
       dew: true,
       note: "Good pace and bounce early, slows down under lights. Chasing sides do well."
     },
     "Hyderabad Cricket Ground": {
-      avg: 184,
+      avg: 72,
       pitchType: "flat",
       dew: false,
       note: "Good, even surface. Historically among the highest-scoring grounds in the competition."
@@ -3839,6 +3789,8 @@
     ]],
     ["Play the season", [
       ["Your 14 matches", "Play them in any order, whenever you like. Several matches can run at the same time without affecting each other, and each result reaches the table when that match ends."],
+      ["7 overs a side", "A batter faces at most 15 balls, then retires and the next one comes in. That is not a wicket. Anyone in your eleven can bowl: any two players can bowl 2 overs, everyone else 1."],
+      ["Injuries", "After any match a player may be injured. That player misses 1 or 2 matches, then returns."],
       ["Every match", "Toss, pick your XI, then play ball by ball. Batting: choose the shot. Bowling: choose the bowler and the delivery. This is the same against a friend or the computer."],
       ["In a hurry?", "Tap Quick Sim and the computer finishes the match for you. The host taps Sim All AI Matches for games between computer teams."]
     ]],
@@ -3917,7 +3869,7 @@
             textAlign: "center",
             marginBottom: 20
           },
-          children: "This holds for the entire season. Batting order and Impact Player are set fresh before each match."
+          children: "This holds for the entire season. You choose the batting order fresh before each match."
         }),
         (0, f.jsx)("div", {
           style: {
