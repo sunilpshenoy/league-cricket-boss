@@ -1,7 +1,8 @@
 // passed players move on, are collected, and go to the computer teams at the end
 const C=require('./common'),L=require('./lib');C.run('auction-unsold',5800,async(b,port,log,ok)=>{const p=await L.phone(b,port,'uidA'),q=await L.phone(b,port,'uidB');for(const x of[p,q])x.on('dialog',d=>d.accept());
 const code=await L.host(p,'Mumbai','Ann');await L.join(q,code,'Chennai','Bob');for(const x of[p,q])await L.click(x,"I'm Ready");await L.click(p,/Start \(/);await Promise.all([p,q].map(x=>L.wait(x,/ON THE BLOCK/)));
-const au=async()=>(await L.db(port)).auction,set=v=>p.evaluate(([c,v])=>firebase.database().ref('sessions/'+c+'/auction').update(v),[code,v]);
+const z=await L.phone(b,port,'uidZ'); // changes made by the test come from outside, never from a playing phone
+const au=async()=>(await L.db(port)).auction,set=v=>z.evaluate(([c,v])=>firebase.database().ref('sessions/'+c+'/auction').update(v),[code,v]);
 const until=async(f,ms,t)=>{const t0=Date.now();while(Date.now()-t0<ms){if(await f())return;await p.waitForTimeout(80)}throw Error('timeout: '+t)};
 await until(async()=>{const x=await au();return x.bidder&&!['MUM','CHN'].includes(x.bidder)},9000,'computer bid');ok((await au()).idx===0,'computer teams bid while both coaches are still deciding');ok((await au()).pool.length===(process.env.YEAR==='2026'?185:249),'all players, no duplicates');
 const names=[];for(let i=0;i<4;i++){names.push((await au()).pool[i].name);await set({bid:60,bidder:null,passed:null,bidAt:{'.sv':'timestamp'}});await Promise.all([p,q].map(x=>L.wait(x,/60Cr/)));await L.click(p,/^Pass$/);await L.wait(p,/Waiting for Bob/);ok((await au()).idx===i,'Bob is still offered '+names[i]);await L.click(q,/^Pass$/);await until(async()=>(await au()).idx===i+1,6000,'next player')}

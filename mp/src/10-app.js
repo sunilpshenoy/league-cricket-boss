@@ -1877,10 +1877,15 @@
           }
         }),
         ct = res.committed && res.snapshot.val();
-      ct && await ytStrict(`sessions/${t}`, {
-        squads: withReserves(squadsFrom(ct)),
-        "auction/done": !0
-      })
+      if (!ct) return;
+      await ytStrict(`sessions/${t}`, {
+        squads: withReserves(squadsFrom(ct))
+      });
+      // Squads first, then the flag. The flag must be a transaction: see report().
+      await Kn(`sessions/${t}/auction`).transaction(x => x ? x.done ? void 0 : {
+        ...x,
+        done: !0
+      } : x)
     }
     // One all-or-nothing save. If a bid arrived or another phone got there first,
     // nothing happens.

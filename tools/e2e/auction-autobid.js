@@ -1,7 +1,8 @@
 // auto-bid works for the player it was set on, then switches off
 const C=require('./common'),L=require('./lib');C.run('auction-autobid',5810,async(b,port,log,ok)=>{const p=await L.phone(b,port,'uidA'),q=await L.phone(b,port,'uidB');
 const code=await L.host(p,'Mumbai','Ann');await L.join(q,code,'Chennai','Bob');for(const x of[p,q])await L.click(x,"I'm Ready");await L.click(p,/Start \(/);await Promise.all([p,q].map(x=>L.wait(x,/ON THE BLOCK/)));
-const au=async()=>(await L.db(port)).auction,set=v=>p.evaluate(([c,v])=>firebase.database().ref('sessions/'+c+'/auction').update(v),[code,v]);
+const z=await L.phone(b,port,'uidZ'); // changes made by the test come from outside, never from a playing phone
+const au=async()=>(await L.db(port)).auction,set=v=>z.evaluate(([c,v])=>firebase.database().ref('sessions/'+c+'/auction').update(v),[code,v]);
 const until=async(f,ms,t)=>{const t0=Date.now();while(Date.now()-t0<ms){if(await f())return;await p.waitForTimeout(80)}throw Error('timeout: '+t)};
 const price=v=>set({bid:v,bidder:null,passed:null,bidAt:{'.sv':'timestamp'}});
 for(const[me,other,T,start]of[[p,q,'MUM',50],[q,p,'CHN',35]]){const at=(await au()).idx;await price(start);await Promise.all([p,q].map(x=>L.wait(x,new RegExp(start+'Cr'))));

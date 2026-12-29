@@ -14,8 +14,19 @@
     }, [path]);
     return s.path === path ? s : { path, ok: false, v: null }
   }
+  // Never write plainly (set/update) to data that is also changed by transactions
+  // (the auction, a match). If the two overlap on one phone, the Firebase library
+  // can keep a refused save for good: that phone then sees a wrong copy, and all
+  // its later saves end in "maxretry". Only a reload clears it, and the game
+  // reopens where it was. At most one reload a minute, so it can never loop.
   function report(err) {
     console.error(err);
+    if (err && err.message === "maxretry") try {
+      if (Date.now() - (+sessionStorage.getItem("lcb_reloaded") || 0) > 6e4) {
+        sessionStorage.setItem("lcb_reloaded", Date.now());
+        return location.reload()
+      }
+    } catch {}
     window.dispatchEvent(new CustomEvent("lcb:writeError", { detail: { message: err && err.message || String(err) } }))
   }
   // Every change to a match goes through here. The database applies it to the
@@ -195,10 +206,17 @@
     // Save the result. Safe to repeat, so it survives a phone dying at the end.
     R.useEffect(() => {
       if (!m || m.phase !== "done" || m.saved) return;
-      const slot = m.knockout ? `playoffs/res/${id}` : `fixtures/${m.fixtureId}`;
-      Kn(`sessions/${code}/${slot}/result`).get().then(x =>
+      const save = async () => {
+        // This phone may be showing a last ball the server has not accepted yet, so
+        // ask for the accepted copy and record that one.
+        const r = await matchRef(code, id).transaction(x => x), v = r.snapshot.val();
+        if (!v || v.phase !== "done" || v.saved) return;
+        const slot = v.knockout ? `playoffs/res/${id}` : `fixtures/${v.fixtureId}`;
         // Already decided elsewhere (e.g. simmed while this coach was away): keep that result.
-        Kn(`sessions/${code}`).update({ ...(x.val() ? {} : resultUpdate(m, m.played)), [`matches/${id}/saved`]: true })).catch(e => { report(e); setTimeout(() => setRetry(x => x + 1), 3e3) })
+        if (!(await Kn(`sessions/${code}/${slot}/result`).get()).val()) await Kn(`sessions/${code}`).update(resultUpdate(v, v.played));
+        await matchRef(code, id).transaction(x => x ? x.saved ? undefined : { ...x, saved: true } : x)
+      };
+      save().catch(e => { report(e); setTimeout(() => setRetry(x => x + 1), 3e3) })
     }, [m && m.phase, m && m.saved, retry]);
     // One tap = one decision, tied to the exact ball it was made for.
     const decide = (key, val) => {

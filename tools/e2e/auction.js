@@ -2,7 +2,8 @@
 const C=require('./common'),L=require('./lib');C.run('auction',5790,async(b,port,log,ok)=>{const p=await L.phone(b,port,'uidA'),q=await L.phone(b,port,'uidB');for(const x of[p,q])x.on('dialog',d=>d.accept());
 await q.context().addInitScript(()=>{const D=Date;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+300000)}static now(){return D.now()+300000}}});await q.reload();await q.waitForTimeout(700); // Bob's clock is five minutes fast
 const code=await L.host(p,'Mumbai','Ann');await L.join(q,code,'Chennai','Bob');for(const x of[p,q])await L.click(x,"I'm Ready");await L.click(p,/Start \(/);await Promise.all([p,q].map(x=>L.wait(x,/ON THE BLOCK/)));
-const clock=async x=>{const[m,s]=(await x.locator('[data-clock=time]').innerText()).split(':');return m*60+ +s},au=async()=>(await L.db(port)).auction,set=v=>p.evaluate(([c,v])=>firebase.database().ref('sessions/'+c+'/auction').update(v),[code,v]);
+const z=await L.phone(b,port,'uidZ'); // changes made by the test come from outside, never from a playing phone
+const clock=async x=>{const[m,s]=(await x.locator('[data-clock=time]').innerText()).split(':');return m*60+ +s},au=async()=>(await L.db(port)).auction,set=v=>z.evaluate(([c,v])=>firebase.database().ref('sessions/'+c+'/auction').update(v),[code,v]);
 const until=async(f,ms,t)=>{const t0=Date.now();while(Date.now()-t0<ms){if(await f())return Date.now()-t0;await p.waitForTimeout(80)}throw Error('timeout: '+t)};
 // a price no computer team will match, so only the two coaches matter
 await set({bid:30,bidder:null,bidAt:{'.sv':'timestamp'},passed:null});await p.waitForTimeout(700);

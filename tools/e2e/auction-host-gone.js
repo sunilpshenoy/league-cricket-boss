@@ -1,7 +1,8 @@
 // the auction must carry on when the host's phone does not
 const C=require('./common'),L=require('./lib');C.run('host-gone',5820,async(b,port,log,ok)=>{let p=await L.phone(b,port,'uidA');const q=await L.phone(b,port,'uidB');for(const x of[p,q])x.on('dialog',d=>d.accept());
 const code=await L.host(p,'Mumbai','Ann');await L.join(q,code,'Chennai','Bob');for(const x of[p,q])await L.click(x,"I'm Ready");
-const au=async()=>(await L.db(port)).auction,put=(path,v)=>q.evaluate(([a,v])=>firebase.database().ref(a).set(v),['sessions/'+code+'/'+path,v]),set=v=>q.evaluate(([c,v])=>firebase.database().ref('sessions/'+c+'/auction').update(v),[code,v]);
+const z=await L.phone(b,port,'uidZ'); // changes made by the test come from outside, never from a playing phone
+const au=async()=>(await L.db(port)).auction,put=(path,v)=>z.evaluate(([a,v])=>firebase.database().ref(a).set(v),['sessions/'+code+'/'+path,v]),set=v=>z.evaluate(([c,v])=>firebase.database().ref('sessions/'+c+'/auction').update(v),[code,v]);
 const now=()=>q.evaluate(()=>firebase.database().ref('.info/serverTimeOffset').once('value').then(x=>Date.now()+x.val()));
 const until=async(f,ms,t)=>{const t0=Date.now();while(Date.now()-t0<ms){if(await f())return ((Date.now()-t0)/1000).toFixed(1);await q.waitForTimeout(80)}throw Error('timeout: '+t)};
 // 1. host leaves the lobby

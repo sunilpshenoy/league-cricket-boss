@@ -50,6 +50,13 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 > - **Invites:** links are `LeagueCricketBoss_MP_v1.5.html?game=CODE`. The code is read once
 >   and removed from the address. The host can remove a player in the lobby; test:
 >   `tools/e2e/invite.js`.
+> - **Saving (multiplayer):** **Never mix plain and protected saves.** Anything changed by a transaction (`auction`,
+>   `matches/{id}`) must not also be written with `set`/`update` from a playing phone, not even
+>   through a parent path. If the two overlap, Firebase 9.23.0 can keep the refused save for
+>   good: that phone sees a wrong copy and every later save ends in "maxretry" (the auction
+>   stuck on "Sharing out the unsold players…"). `report()` reloads the page if it ever
+>   happens. A match result is recorded only from the copy the server accepted. Tests must make
+>   their own changes from an extra page (`uidZ`). Test: `tools/e2e/save-clash.js`.
 > - **Multiplayer auction:** two minutes per player (`LOT_MS`), restarted by every bid and
 >   timed on the server's clock. `auction/log` is the only record of sales; squads and
 >   purses are worked out from it (`squadsFrom()`) and saved to `squads` once, at the end.
