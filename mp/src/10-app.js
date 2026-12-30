@@ -2584,12 +2584,14 @@
     })
   }
 
+  // Playoffs, then the awards. A coach who has just played the final keeps its
+  // result on screen until they tap, even though the season is already over.
   function Rm({
     code: t,
     uid: l,
     myTeamId: a,
     players: e,
-    table: n
+    over
   }) {
     let po = Nt(`sessions/${t}/playoffs`, [t]),
       met = Nt(`sessions/${t}/meta`, [t]),
@@ -2627,13 +2629,19 @@
       }
       setWorking(!1)
     }
-    if (liveId.ok && liveId.v) return (0, f.jsx)(LiveMatch, {
+    if (liveId.ok && liveId.v && (!over || liveId.v === "final")) return (0, f.jsx)(LiveMatch, {
       code: t,
       id: liveId.v,
       myTeamId: a,
       players: e
     }, liveId.v);
-    if (!u) return (0, f.jsxs)("div", {
+    if (over && liveId.ok) return (0, f.jsx)(Cm, {
+      code: t,
+      uid: l,
+      myTeamId: a,
+      players: e
+    });
+    if (!u || over) return (0, f.jsxs)("div", {
       style: {
         ...B.app,
         padding: 24,
@@ -2652,7 +2660,7 @@
           color: d.gold,
           fontWeight: 700
         },
-        children: "Setting up playoffs\u2026"
+        children: over ? "Loading\u2026" : "Setting up playoffs\u2026"
       })]
     });
     let p = [{
@@ -2842,7 +2850,6 @@
   }) {
     let fx = Nt(`sessions/${t}/fixtures`, [t]),
       u = Nt(`sessions/${t}/meta`, [t]),
-      liveId = useLive(`sessions/${t}/live/${a}`),
       lead = ENG.leaders(Nt(`sessions/${t}/stats`, [t])),
       poRaw = Nt(`sessions/${t}/playoffs`, [t]),
       po = ENG.bracket(poRaw),
@@ -2864,24 +2871,6 @@
       }));
       g(z)
     }, [c]);
-    // Let finalists see how their final ended before the awards take over.
-    // (Wait until we know, or the awards flash up and give the result away.)
-    if (!liveId.ok) return (0, f.jsx)("div", {
-      style: {
-        ...B.app,
-        padding: 24,
-        textAlign: "center",
-        color: d.muted,
-        paddingTop: 80
-      },
-      children: "Loading\u2026"
-    });
-    if (liveId.v === "final") return (0, f.jsx)(LiveMatch, {
-      code: t,
-      id: "final",
-      myTeamId: a,
-      players: e
-    });
     let r = ENG.table(fx, mt),
       m = u?.champion || r[0]?.id,
       O = Q[m],
@@ -4166,16 +4155,12 @@
       myTeamId: s,
       players: x,
       routerState: t
-    }) : t === "playoffs" && n && s ? (0, f.jsx)(Rm, {
+    }) : (t === "playoffs" || t === "awards") && n && s ? (0, f.jsx)(Rm, {
       code: n,
       uid: a,
       myTeamId: s,
-      players: x
-    }) : t === "awards" && n && s ? (0, f.jsx)(Cm, {
-      code: n,
-      uid: a,
-      myTeamId: s,
-      players: x
+      players: x,
+      over: t === "awards"
     }) : (0, f.jsxs)("div", {
       style: {
         ...B.app,

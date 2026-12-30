@@ -246,7 +246,7 @@
         H(Scorecard, { m }),
         ...Object.entries(m.hurt || {}).filter(([t]) => t === myTeamId).map(([t, h]) => H("div", { key: t, style: { fontSize: 13, color: d.red, marginBottom: 12 } }, `\u{1F915} ${h.name} is injured \u2014 out for ${h.games} match${h.games > 1 ? "es" : ""}`)),
         H("button", { disabled: leaving || !m.saved, style: { ...B.btn(`linear-gradient(135deg,${d.gold},${d.goldDim})`, "#000", m.saved ? 1 : .6), marginTop: 8 }, onClick: () => { setLeaving(true); Kn(`sessions/${code}/live/${myTeamId}`).set(null).catch(e => { setLeaving(false); report(e) }) } },
-          m.saved ? m.knockout ? "Back to Playoffs \u2192" : "Continue to Season \u2192" : "Saving result\u2026")))
+          m.saved ? id === "final" ? "Season awards \u2192" : m.knockout ? "Back to Playoffs \u2192" : "Continue to Season \u2192" : "Saving result\u2026")))
     }
     if (!(m.sides && m.sides[myTeamId]) && !flags(m)[myTeamId]) return lastXI.ok ? H(PreMatchOrder, {
       key: id, squad: squad(myTeamId), injured: injured(myTeamId), last: lastXI.v, ground: TEAM_GROUND[m.home],

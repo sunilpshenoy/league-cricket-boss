@@ -1340,7 +1340,7 @@ Error generating stack: `+e.message+`
     })
   }
   // Recent trouble on this phone, kept only here until the player sends it.
-  const BUILD_ID = "2026-12-30-A · 7 overs", trouble = [], where = { code: null, screen: "start" };
+  const BUILD_ID = "2026-12-30-B · 7 overs", trouble = [], where = { code: null, screen: "start" };
   const noteTrouble = x => {
     trouble.push(new Date().toISOString().slice(11, 19) + " " + String(x && x.message || x).slice(0, 200)), trouble.length > 8 && trouble.shift()
   };
@@ -3039,12 +3039,14 @@ Error generating stack: `+e.message+`
     })
   }
 
+  // Playoffs, then the awards. A coach who has just played the final keeps its
+  // result on screen until they tap, even though the season is already over.
   function Rm({
     code: t,
     uid: l,
     myTeamId: a,
     players: e,
-    table: n
+    over
   }) {
     let po = Nt(`sessions/${t}/playoffs`, [t]),
       met = Nt(`sessions/${t}/meta`, [t]),
@@ -3082,13 +3084,19 @@ Error generating stack: `+e.message+`
       }
       setWorking(!1)
     }
-    if (liveId.ok && liveId.v) return (0, f.jsx)(LiveMatch, {
+    if (liveId.ok && liveId.v && (!over || liveId.v === "final")) return (0, f.jsx)(LiveMatch, {
       code: t,
       id: liveId.v,
       myTeamId: a,
       players: e
     }, liveId.v);
-    if (!u) return (0, f.jsxs)("div", {
+    if (over && liveId.ok) return (0, f.jsx)(Cm, {
+      code: t,
+      uid: l,
+      myTeamId: a,
+      players: e
+    });
+    if (!u || over) return (0, f.jsxs)("div", {
       style: {
         ...B.app,
         padding: 24,
@@ -3107,7 +3115,7 @@ Error generating stack: `+e.message+`
           color: d.gold,
           fontWeight: 700
         },
-        children: "Setting up playoffs\u2026"
+        children: over ? "Loading\u2026" : "Setting up playoffs\u2026"
       })]
     });
     let p = [{
@@ -3297,7 +3305,6 @@ Error generating stack: `+e.message+`
   }) {
     let fx = Nt(`sessions/${t}/fixtures`, [t]),
       u = Nt(`sessions/${t}/meta`, [t]),
-      liveId = useLive(`sessions/${t}/live/${a}`),
       lead = ENG.leaders(Nt(`sessions/${t}/stats`, [t])),
       poRaw = Nt(`sessions/${t}/playoffs`, [t]),
       po = ENG.bracket(poRaw),
@@ -3319,24 +3326,6 @@ Error generating stack: `+e.message+`
       }));
       g(z)
     }, [c]);
-    // Let finalists see how their final ended before the awards take over.
-    // (Wait until we know, or the awards flash up and give the result away.)
-    if (!liveId.ok) return (0, f.jsx)("div", {
-      style: {
-        ...B.app,
-        padding: 24,
-        textAlign: "center",
-        color: d.muted,
-        paddingTop: 80
-      },
-      children: "Loading\u2026"
-    });
-    if (liveId.v === "final") return (0, f.jsx)(LiveMatch, {
-      code: t,
-      id: "final",
-      myTeamId: a,
-      players: e
-    });
     let r = ENG.table(fx, mt),
       m = u?.champion || r[0]?.id,
       O = Q[m],
@@ -4946,7 +4935,7 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
         H(Scorecard, { m }),
         ...Object.entries(m.hurt || {}).filter(([t]) => t === myTeamId).map(([t, h]) => H("div", { key: t, style: { fontSize: 13, color: d.red, marginBottom: 12 } }, `\u{1F915} ${h.name} is injured \u2014 out for ${h.games} match${h.games > 1 ? "es" : ""}`)),
         H("button", { disabled: leaving || !m.saved, style: { ...B.btn(`linear-gradient(135deg,${d.gold},${d.goldDim})`, "#000", m.saved ? 1 : .6), marginTop: 8 }, onClick: () => { setLeaving(true); Kn(`sessions/${code}/live/${myTeamId}`).set(null).catch(e => { setLeaving(false); report(e) }) } },
-          m.saved ? m.knockout ? "Back to Playoffs \u2192" : "Continue to Season \u2192" : "Saving result\u2026")))
+          m.saved ? id === "final" ? "Season awards \u2192" : m.knockout ? "Back to Playoffs \u2192" : "Continue to Season \u2192" : "Saving result\u2026")))
     }
     if (!(m.sides && m.sides[myTeamId]) && !flags(m)[myTeamId]) return lastXI.ok ? H(PreMatchOrder, {
       key: id, squad: squad(myTeamId), injured: injured(myTeamId), last: lastXI.v, ground: TEAM_GROUND[m.home],
@@ -5610,16 +5599,12 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
       myTeamId: s,
       players: x,
       routerState: t
-    }) : t === "playoffs" && n && s ? (0, f.jsx)(Rm, {
+    }) : (t === "playoffs" || t === "awards") && n && s ? (0, f.jsx)(Rm, {
       code: n,
       uid: a,
       myTeamId: s,
-      players: x
-    }) : t === "awards" && n && s ? (0, f.jsx)(Cm, {
-      code: n,
-      uid: a,
-      myTeamId: s,
-      players: x
+      players: x,
+      over: t === "awards"
     }) : (0, f.jsxs)("div", {
       style: {
         ...B.app,
