@@ -57,7 +57,9 @@ Prepared for migration from Claude (chat) to Claude Code. This document exists s
 >   stuck on "Sharing out the unsold players…"). `report()` reloads the page if it ever
 >   happens. A match result is recorded only from the copy the server accepted. Tests must make
 >   their own changes from an extra page (`uidZ`). Test: `tools/e2e/save-clash.js`.
-> - **Multiplayer auction:** two minutes per player (`LOT_MS`), restarted by every bid and
+> - **Multiplayer auction:** two minutes per player (`LOT_MS`), restarted when a coach taps Bid.
+>   Computer bids and auto-bids do not restart it (it used to stand still at 2:00); they only
+>   top it up to 30 seconds (`keepClock()`). Auto-Complete: host only, with a confirmation. It is
 >   timed on the server's clock. `auction/log` is the only record of sales; squads and
 >   purses are worked out from it (`squadsFrom()`) and saved to `squads` once, at the end.
 >   Every bid, pass and sale is one transaction on `auction`, so any phone may run it.

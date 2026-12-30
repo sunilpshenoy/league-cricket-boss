@@ -10,6 +10,6 @@ if(process.argv[2]){const kind=process.argv[2],year=process.argv[3],port=+proces
  const pool=Object.values((await L.db(port)).auction.pool),has=n=>pool.some(x=>x.name===n);
  ok(pool.length===(want===2027?249:185),'the auction has the right number of players',pool.length);
  ok(has('Ben Stoakes')===(want===2027)&&has('MS Dhonii')===(want===2026),'and they are the right year\u2019s players');
- await L.click(p,'Auto-Complete');await Promise.all([p,q].map(L.leaders));
+ await L.auto(p);await Promise.all([p,q].map(L.leaders));
  const d=await L.db(port),n=Object.values(d.squads).flatMap(x=>Object.values(x.players).map(y=>y.name));ok(new Set(n).size===n.length&&n.length>=pool.length,'everyone is in one squad',n.length);
  ok(!p.errs.length&&!q.errs.length,'no page errors',p.errs+q.errs)},100000)}

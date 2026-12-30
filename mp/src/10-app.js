@@ -517,7 +517,11 @@
   // Phones' clocks disagree, so the countdown runs on the server's.
   let clockOffset = 0;
   const srvNow = () => Date.now() + clockOffset;
-  const LOT_MS = 12e4; // time to decide, restarted by every bid
+  const LOT_MS = 12e4; // time to decide, restarted when a coach taps Bid
+  const LAST_MS = 3e4; // least time left after a computer bid or an auto-bid
+  // Computer bids come about once a second. If they restarted the clock it would
+  // stand still at 2:00, so they only top it up when it is nearly out.
+  const keepClock = lot => Math.max(lot.bidAt || srvNow(), srvNow() - (LOT_MS - LAST_MS));
   const AWAY_MS = 12e3; // how long a coach whose phone is offline can hold things up
   const nextBid = (lot, p) => Ct((lot.bid || p.baseP) + Ka(lot.bid || p.baseP));
   const purseOf = q => q && q.purse != null ? q.purse : Za;
@@ -1733,7 +1737,7 @@
             ...ct,
             bid: Tt,
             bidder: a,
-            bidAt: srvNow(),
+            bidAt: keepClock(ct),
             passed: {
               ...ct.passed,
               [a]: null
@@ -1754,7 +1758,7 @@
             ...ct,
             bid: nextBid(ct, p1),
             bidder: T,
-            bidAt: srvNow()
+            bidAt: keepClock(ct)
           }
         }), 450 + Math.random() * 550 + rank * STANDBY_MS);
         return () => clearTimeout(id)
@@ -1985,7 +1989,7 @@
     return H(AuctionView, {
       n, S, a, v, price: D, leader: N, nextPrice: E, canBid: U, leaderName: Xt(N), message: g, status, over, passed,
       away: hostTeam && hostTeam !== a && isAway(hostTeam) ? `${who(hostTeam)} is away. The auction carries on without them.` : "",
-      spinner: nt, overseas: MP_OVERSEAS.has(S.name), runs: M, resting: r, max: i, autoOn: o,
+      spinner: nt, overseas: MP_OVERSEAS.has(S.name), host: !!met && met.hostUid === l, resting: r, max: i, autoOn: o,
       pausedBy: n.paused ? n.paused.by === a ? "You" : who(n.paused.by) : "", onPause: pauseOrResume,
       onBid: Ye, onPass: pass, onRest: autoComplete,
       onMax: _ => {
@@ -3789,7 +3793,7 @@
       ["Get ready", "Everyone taps I\u2019m Ready, then the host starts the game."]
     ]],
     ["Build your squad", [
-      ["Mega Auction", "Every team has \u20B9120 Cr. You get 2 minutes to decide on each player, and every bid restarts the clock. Bid, pass, set an auto-bid, or pause to think. The host chooses 2027 players (249) or 2026 players (185) when creating the game."],
+      ["Mega Auction", "Every team has \u20B9120 Cr. You get 2 minutes to decide on each player, and the clock starts again when a coach bids. Computer bids don\u2019t restart it, but always leave you at least 30 seconds. Bid, pass, set an auto-bid, or pause to think. The host can also auto-complete the rest of the auction. The host chooses 2027 players (249) or 2026 players (185) when creating the game."],
       ["Choose your leaders", "Name a captain and a vice-captain."]
     ]],
     ["Play the season", [

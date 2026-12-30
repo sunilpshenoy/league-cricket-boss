@@ -1,7 +1,8 @@
   // Multiplayer screens drawn in the new look. Drawings and sounds are in look/look.js.
   // Everything the auction screen shows. The bidding itself lives in _m().
   function AuctionView(P) {
-    const { n, S, a, v, price, leader, nextPrice, canBid, leaderName, message, status, away, over, passed, runs } = P, team = S.team;
+    const { n, S, a, v, price, leader, nextPrice, canBid, leaderName, message, status, away, over, passed, host } = P, team = S.team;
+    const [asking, ask] = R.useState(false), left = (n.pool || []).length - (n.idx || 0);
     const seen = R.useRef(null), total = (n.pool || []).length;
     R.useEffect(() => {
       const was = seen.current; seen.current = { idx: n.idx, name: S.name };
@@ -38,7 +39,11 @@
           H("button", { onClick: () => { LOOK.buzz(20); P.onBid() }, disabled: !canBid, style: { ...B.btn(d.red, "#fff", canBid ? 1 : .55), flex: 2.1, fontSize: 22, minHeight: 58 } }, leader === a ? "Leading" : H("span", null, "Bid ", crore(nextPrice))),
           H("button", { onClick: () => { LOOK.SND.tap(); P.onPass() }, disabled: passed || leader === a, style: { ...B.btn(d.card, d.soft, passed || leader === a ? .55 : 1), flex: 1, fontSize: 19 } }, passed ? "\u2713 Passed" : "Pass")),
         ...[away, n.paused ? "" : status, over ? `${over} unsold ${over === 1 ? "player" : "players"} so far. The computer teams get them at the end.` : ""].filter(Boolean).map((t, i) => H("div", { key: i, className: "lk-note" }, t)),
-        runs && !n.paused ? H("button", { onClick: P.onRest, disabled: P.resting, style: { ...B.btn(d.purple, "#fff", P.resting ? .6 : 1), fontSize: 16 } }, P.resting ? "\u23E9 Auto-completing\u2026" : "\u23E9 Auto-Complete Rest of Auction") : null,
+        // Host only, and never on a single tap: it cannot be undone.
+        host && !n.paused ? asking && !P.resting ? H("div", { className: "lk-paper lk-pause", role: "alertdialog", "aria-label": "Confirm auto-complete" }, lk("div", "lk-d lk-h", "Finish the auction now?"),
+          H("div", null, `The ${left} ${left === 1 ? "player" : "players"} still to go, including ${S.name}, will be shared out among all ten teams, yours and your friends\u2019 too. Nobody can bid after this, and it can\u2019t be undone.`),
+          H("div", { style: { display: "flex", gap: 10, marginTop: 10 } }, H("button", { onClick: () => { LOOK.SND.tap(); ask(false) }, style: { ...B.btn(d.card, d.text), flex: 1 } }, "Keep bidding"),
+            H("button", { onClick: () => { ask(false); P.onRest() }, style: { ...B.btn(d.red, "#fff"), flex: 1 } }, "Yes, finish it"))) : H("button", { onClick: () => { LOOK.SND.tap(); ask(true) }, disabled: P.resting, style: { ...B.btn(d.purple, "#fff", P.resting ? .6 : 1), fontSize: 16 } }, P.resting ? "\u23E9 Auto-completing\u2026" : "\u23E9 Auto-Complete Rest of Auction") : null,
         H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 8 } }, "AUTO-BID (THIS PLAYER ONLY)"),
           H("div", { style: { display: "flex", gap: 10, alignItems: "center" } }, H("input", { type: "number", inputMode: "decimal", placeholder: "Max (\u20B9Cr)", "aria-label": "Highest auto-bid in crore", value: P.max, onChange: P.onMax, style: { ...B.input, flex: 1, minWidth: 0 } }),
             H("button", { onClick: P.onAuto, style: { ...B.btn(P.autoOn ? d.green : d.blue, "#fff"), width: "auto", marginBottom: 4, padding: "9px 16px" } }, P.autoOn ? "\u26A1 ON" : "\u26A1 Set")),

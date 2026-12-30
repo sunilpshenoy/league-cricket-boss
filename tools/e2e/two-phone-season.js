@@ -1,8 +1,9 @@
 // Two people play a whole season to the awards, each at their own pace.
 const C=require('./common'),L=require('./lib');C.run('two-phone-season',5830,async(b,port,log,ok)=>{const p=await L.phone(b,port,'uidA'),q=await L.phone(b,port,'uidB');for(const x of[p,q])x.on('dialog',d=>d.accept());const code=await L.host(p,'Mumbai','Ann');await L.join(q,code,'Chennai','Bob');await C.toSeason([p,q]);
-await L.click(p,'Sim All AI');let end=false;const n={uidA:0,uidB:0};
+await L.click(p,'Sim All AI');let end=false;const n={uidA:0,uidB:0},ended={uidA:new Set,uidB:new Set};
 const drive=async(x,id)=>{let last='',at=Date.now();while(!end){const s=await L.txt(x);if(/SEASON END/.test(s))return;if(s!==last){last=s;at=Date.now()}if(Date.now()-at>45000)throw Error(id+' FROZE: '+s.slice(0,400));const tap=async(t,k=0)=>{const l=x.locator('#root button:enabled',{hasText:t});if(await l.count()<=k)return false;return l.nth(k).click({timeout:1500}).then(()=>true,()=>false)};
-if(/Continue to Season|Back to Playoffs/.test(s)){if(await tap(/Continue to Season|Back to Playoffs/))n[id]++}
+const over=/Continue to Season|Back to Playoffs|Saving result/.test(s);if(over){const m=await x.evaluate(([c,t])=>firebase.database().ref('sessions/'+c+'/live/'+t).once('value').then(v=>v.val()),[code,id==='uidA'?'MUM':'CHN']);if(m)ended[id].add(m);n[id]=ended[id].size} // by match, not by tap: after the final the awards open by themselves
+if(over)await tap(/Continue to Season|Back to Playoffs/)
 else if(/What will you do/.test(s))await tap('Bat First');else if(/Today's Playing XI/.test(s)){if(await tap('Auto XI'))await tap('Confirm & Continue')}
 else if(/INNINGS/.test(s))await tap('Quick Sim');
 else if(/MY FIXTURES|YOUR NEXT MATCH/.test(s)){if(/still in another match/.test(s)&&await tap(/^Play( H2H)?$/,1));else await tap(/Play Match|Start H2H/)}

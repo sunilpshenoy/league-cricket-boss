@@ -24,3 +24,5 @@ exports.set=(p,path,v)=>p.evaluate(([a,b])=>firebase.database().ref(a).update(b)
 
 // During the auction the sales log is the record; squads are saved at the end.
 exports.squads=d=>{if(d.auction.done)return d.squads;const o={};for(const t of 'MUM CHN BNG GJ KOL DEL LKO PJB RJN HYD'.split(' '))o[t]={players:[],purse:120};for(const x of Object.values(d.auction.log||[])){o[x.team].players.push({name:x.name,paid:x.price});o[x.team].purse=Math.round((o[x.team].purse-x.price)*10)/10}return o};
+// The host's Auto-Complete button, then its confirmation.
+exports.auto=async p=>{await click(p,'Auto-Complete');await click(p,'Yes, finish it')};

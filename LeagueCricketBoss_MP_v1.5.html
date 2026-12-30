@@ -972,7 +972,11 @@ Error generating stack: `+e.message+`
   // Phones' clocks disagree, so the countdown runs on the server's.
   let clockOffset = 0;
   const srvNow = () => Date.now() + clockOffset;
-  const LOT_MS = 12e4; // time to decide, restarted by every bid
+  const LOT_MS = 12e4; // time to decide, restarted when a coach taps Bid
+  const LAST_MS = 3e4; // least time left after a computer bid or an auto-bid
+  // Computer bids come about once a second. If they restarted the clock it would
+  // stand still at 2:00, so they only top it up when it is nearly out.
+  const keepClock = lot => Math.max(lot.bidAt || srvNow(), srvNow() - (LOT_MS - LAST_MS));
   const AWAY_MS = 12e3; // how long a coach whose phone is offline can hold things up
   const nextBid = (lot, p) => Ct((lot.bid || p.baseP) + Ka(lot.bid || p.baseP));
   const purseOf = q => q && q.purse != null ? q.purse : Za;
@@ -1336,7 +1340,7 @@ Error generating stack: `+e.message+`
     })
   }
   // Recent trouble on this phone, kept only here until the player sends it.
-  const BUILD_ID = "2026-12-29-B · 7 overs", trouble = [], where = { code: null, screen: "start" };
+  const BUILD_ID = "2026-12-30-A · 7 overs", trouble = [], where = { code: null, screen: "start" };
   const noteTrouble = x => {
     trouble.push(new Date().toISOString().slice(11, 19) + " " + String(x && x.message || x).slice(0, 200)), trouble.length > 8 && trouble.shift()
   };
@@ -2188,7 +2192,7 @@ Error generating stack: `+e.message+`
             ...ct,
             bid: Tt,
             bidder: a,
-            bidAt: srvNow(),
+            bidAt: keepClock(ct),
             passed: {
               ...ct.passed,
               [a]: null
@@ -2209,7 +2213,7 @@ Error generating stack: `+e.message+`
             ...ct,
             bid: nextBid(ct, p1),
             bidder: T,
-            bidAt: srvNow()
+            bidAt: keepClock(ct)
           }
         }), 450 + Math.random() * 550 + rank * STANDBY_MS);
         return () => clearTimeout(id)
@@ -2440,7 +2444,7 @@ Error generating stack: `+e.message+`
     return H(AuctionView, {
       n, S, a, v, price: D, leader: N, nextPrice: E, canBid: U, leaderName: Xt(N), message: g, status, over, passed,
       away: hostTeam && hostTeam !== a && isAway(hostTeam) ? `${who(hostTeam)} is away. The auction carries on without them.` : "",
-      spinner: nt, overseas: MP_OVERSEAS.has(S.name), runs: M, resting: r, max: i, autoOn: o,
+      spinner: nt, overseas: MP_OVERSEAS.has(S.name), host: !!met && met.hostUid === l, resting: r, max: i, autoOn: o,
       pausedBy: n.paused ? n.paused.by === a ? "You" : who(n.paused.by) : "", onPause: pauseOrResume,
       onBid: Ye, onPass: pass, onRest: autoComplete,
       onMax: _ => {
@@ -4635,7 +4639,8 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
   // Multiplayer screens drawn in the new look. Drawings and sounds are in look/look.js.
   // Everything the auction screen shows. The bidding itself lives in _m().
   function AuctionView(P) {
-    const { n, S, a, v, price, leader, nextPrice, canBid, leaderName, message, status, away, over, passed, runs } = P, team = S.team;
+    const { n, S, a, v, price, leader, nextPrice, canBid, leaderName, message, status, away, over, passed, host } = P, team = S.team;
+    const [asking, ask] = R.useState(false), left = (n.pool || []).length - (n.idx || 0);
     const seen = R.useRef(null), total = (n.pool || []).length;
     R.useEffect(() => {
       const was = seen.current; seen.current = { idx: n.idx, name: S.name };
@@ -4672,7 +4677,11 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
           H("button", { onClick: () => { LOOK.buzz(20); P.onBid() }, disabled: !canBid, style: { ...B.btn(d.red, "#fff", canBid ? 1 : .55), flex: 2.1, fontSize: 22, minHeight: 58 } }, leader === a ? "Leading" : H("span", null, "Bid ", crore(nextPrice))),
           H("button", { onClick: () => { LOOK.SND.tap(); P.onPass() }, disabled: passed || leader === a, style: { ...B.btn(d.card, d.soft, passed || leader === a ? .55 : 1), flex: 1, fontSize: 19 } }, passed ? "\u2713 Passed" : "Pass")),
         ...[away, n.paused ? "" : status, over ? `${over} unsold ${over === 1 ? "player" : "players"} so far. The computer teams get them at the end.` : ""].filter(Boolean).map((t, i) => H("div", { key: i, className: "lk-note" }, t)),
-        runs && !n.paused ? H("button", { onClick: P.onRest, disabled: P.resting, style: { ...B.btn(d.purple, "#fff", P.resting ? .6 : 1), fontSize: 16 } }, P.resting ? "\u23E9 Auto-completing\u2026" : "\u23E9 Auto-Complete Rest of Auction") : null,
+        // Host only, and never on a single tap: it cannot be undone.
+        host && !n.paused ? asking && !P.resting ? H("div", { className: "lk-paper lk-pause", role: "alertdialog", "aria-label": "Confirm auto-complete" }, lk("div", "lk-d lk-h", "Finish the auction now?"),
+          H("div", null, `The ${left} ${left === 1 ? "player" : "players"} still to go, including ${S.name}, will be shared out among all ten teams, yours and your friends\u2019 too. Nobody can bid after this, and it can\u2019t be undone.`),
+          H("div", { style: { display: "flex", gap: 10, marginTop: 10 } }, H("button", { onClick: () => { LOOK.SND.tap(); ask(false) }, style: { ...B.btn(d.card, d.text), flex: 1 } }, "Keep bidding"),
+            H("button", { onClick: () => { ask(false); P.onRest() }, style: { ...B.btn(d.red, "#fff"), flex: 1 } }, "Yes, finish it"))) : H("button", { onClick: () => { LOOK.SND.tap(); ask(true) }, disabled: P.resting, style: { ...B.btn(d.purple, "#fff", P.resting ? .6 : 1), fontSize: 16 } }, P.resting ? "\u23E9 Auto-completing\u2026" : "\u23E9 Auto-Complete Rest of Auction") : null,
         H("div", { style: B.card }, H("div", { style: { ...B.label, marginBottom: 8 } }, "AUTO-BID (THIS PLAYER ONLY)"),
           H("div", { style: { display: "flex", gap: 10, alignItems: "center" } }, H("input", { type: "number", inputMode: "decimal", placeholder: "Max (\u20B9Cr)", "aria-label": "Highest auto-bid in crore", value: P.max, onChange: P.onMax, style: { ...B.input, flex: 1, minWidth: 0 } }),
             H("button", { onClick: P.onAuto, style: { ...B.btn(P.autoOn ? d.green : d.blue, "#fff"), width: "auto", marginBottom: 4, padding: "9px 16px" } }, P.autoOn ? "\u26A1 ON" : "\u26A1 Set")),
@@ -5228,7 +5237,7 @@ return{INK,SND,buzz,isMuted,setMuted,boom,ribbon,shake,quiet,pick,sky:t=>html("s
       ["Get ready", "Everyone taps I\u2019m Ready, then the host starts the game."]
     ]],
     ["Build your squad", [
-      ["Mega Auction", "Every team has \u20B9120 Cr. You get 2 minutes to decide on each player, and every bid restarts the clock. Bid, pass, set an auto-bid, or pause to think. The host chooses 2027 players (249) or 2026 players (185) when creating the game."],
+      ["Mega Auction", "Every team has \u20B9120 Cr. You get 2 minutes to decide on each player, and the clock starts again when a coach bids. Computer bids don\u2019t restart it, but always leave you at least 30 seconds. Bid, pass, set an auto-bid, or pause to think. The host can also auto-complete the rest of the auction. The host chooses 2027 players (249) or 2026 players (185) when creating the game."],
       ["Choose your leaders", "Name a captain and a vice-captain."]
     ]],
     ["Play the season", [
